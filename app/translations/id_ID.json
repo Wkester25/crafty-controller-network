@@ -648,12 +648,13 @@
         "virtual_terminal_lines": "Jumlah baris yang disimpan di buffer terminal server Anda",
         "enable_passkey_auth": "Aktifkan autentikasi passkey (WebAuthn)",
         "passkey_rp_name": "Nama relying party passkey (ditampilkan pada info autentikator)",
-        "silent_notif_fields": "Kolom pengguna yang mencatat perubahan secara diam-diam (tanpa notifikasi pop-up)"
+        "silent_notif_fields": "Kolom pengguna yang mencatat perubahan secara diam-diam (tanpa notifikasi pop-up)",
+        "max_image_upload_size_mb": "Ukuran maksimal yang diizinkan untuk gambar panel, seperti logo dan latar belakang (MB)"
     },
     "customLogin": {
         "apply": "Terapkan",
         "backgroundUpload": "Unggah Latar Belakang",
-        "customLoginPage": "Kustom Halaman Login",
+        "customLoginPage": "Penampilan & Branding",
         "delete": "Hapus",
         "labelLoginImage": "Pilih latar belakang login anda",
         "loginBackground": "Gambar latar belakang login",
@@ -662,7 +663,23 @@
         "pageTitle": "Kustom Halaman Login",
         "preview": "Pratinjau",
         "select": "Pilih",
-        "selectImage": "Pilih Gambar"
+        "selectImage": "Pilih Gambar",
+        "backgroundChooseExisting": "Pilih yang sudah ada",
+        "backgroundUploadNew": "Unggah background baru",
+        "changeApplied": "Perubahan telah diterapkan",
+        "embedChooseExisting": "Pilih yang sudah ada",
+        "embedColorField": "Warna aksen",
+        "embedDescriptionField": "Deskripsi sematan",
+        "embedEnabled": "Aktifkan penyematan",
+        "embedHelp": "Sesuaikan tampilan pratinjau link panel Anda saat dibagikan di Discord dan platform lainnya.",
+        "embedImageDefault": "Default (logo Crafty)",
+        "embedImageSelect": "Sematkan gambar",
+        "embedImageUpload": "Unggah gambar sematan",
+        "embedTitle": "Preview Tautan",
+        "embedTitleField": "Sematkan judul",
+        "imageDeleted": "Foto dihapus",
+        "logoDefault": "Default (logo Crafty)",
+        "logoFull": "logo full (lebar)"
     },
     "serverMetrics": {
         "resetZoom": "Atur Ulang Zoom",
