@@ -57,7 +57,7 @@
     "customLogin": {
         "apply": "Appliquer",
         "backgroundUpload": "Charger l'arrière plan",
-        "customLoginPage": "Personnaliser la page de Connexion",
+        "customLoginPage": "Apparence & identité visuelle",
         "delete": "Supprimer",
         "labelLoginImage": "Choisir l'arrière plan de connexion",
         "loginBackground": "Image d'arrière plan de connexion",
@@ -66,7 +66,32 @@
         "pageTitle": "Page de connexion personnalisée",
         "preview": "Aperçu",
         "select": "Sélectionner",
-        "selectImage": "Sélectionner une image"
+        "selectImage": "Sélectionner une image",
+        "backgroundChooseExisting": "Choisir un élément existant",
+        "backgroundUploadNew": "Envoyer un nouvel arrière-plan",
+        "changeApplied": "Modification appliquée",
+        "embedChooseExisting": "Choisir un élément existant",
+        "embedColorField": "Couleur d'accentuation",
+        "embedDescriptionField": "Description du contenu intégré",
+        "embedEnabled": "Activer le contenu intégré",
+        "embedHelp": "Personnalisez l'aperçu des liens de votre panneau lors du partage sur Discord et d'autres plateformes.",
+        "embedImageDefault": "Par défaut (logo Crafty)",
+        "embedImageSelect": "Image d'aperçu",
+        "embedImageUpload": "Importer l'image d'aperçu",
+        "embedTitle": "Aperçu des liens",
+        "embedTitleField": "Titre de l'aperçu",
+        "embedUploadNew": "Importer un nouveau",
+        "imageDeleted": "Image supprimée",
+        "logoChooseExisting": "Choisir un élément existant",
+        "logoDefault": "Par défaut (logo Crafty)",
+        "logoFull": "Logo complet (format large)",
+        "logoSquare": "Logo carré (icône)",
+        "logoUploadNew": "Importer un nouveau logo",
+        "logosTitle": "Importez des logos personnalisés pour votre interface.",
+        "nothingToDelete": "C'est l'image par défaut — il n'y a rien à supprimer.",
+        "recommendedSize": "Taille recommandée :",
+        "unsavedChanges": "Pas encore appliqué. Cliquez sur Appliquer pour enregistrer.",
+        "uploadImage": "Importer un nouveau"
     },
     "dashboard": {
         "actions": "Actions",
@@ -512,8 +537,8 @@
     },
     "serverMetrics": {
         "resetZoom": "Réinitialiser le zoom",
-        "zoomHint1": "Pour zoomer sur le graphique, maintenir la touche SHIFT enfoncée et utiliser la molette de la souris.",
-        "zoomHint2": "Sinon, maintenez la touche SHIFT enfoncée, puis cliquez et faites glisser la zone que vous souhaitez agrandir."
+        "zoomHint1": "Pour zoomer sur le graphique, maintenir la touche shift enfoncée et utiliser la molette de la souris.",
+        "zoomHint2": "Sinon, maintenez la touche shift enfoncée, puis cliquez et faites glisser la zone que vous souhaitez agrandir."
     },
     "serverPlayerManagement": {
         "bannedPlayers": "Joueurs bannis",
@@ -759,7 +784,9 @@
         "insufficientPerms": "Erreur de permission : permissions manquantes pour cette ressource",
         "mfaName": "La saisie doit être une chaîne de caractères d'au moins 3 caractères pour ce champ",
         "passProp": "Le mot de passe doit être une chaîne d'au moins 8 caractères.",
-        "typeEpoch": "doit être une valeur temporelle"
+        "typeEpoch": "doit être une valeur temporelle",
+        "imageTooLarge": "L'image est trop volumineuse. La taille maximale d'importation est de {} Mo.",
+        "invalidImageType": "Type de fichier invalide. Veuillez importer une image (PNG, JPG, GIF, WebP, BMP ou TIFF)."
     },
     "webhooks": {
         "areYouSureDel": "Êtes-vous sûr de vouloir supprimer ce webhook ?",
@@ -851,7 +878,8 @@
         "sampling_fallback_divisor": "Diviseur d'échantillonnage de secours (utilisé pour les plages horaires au-delà du dernier niveau)",
         "enable_passkey_auth": "Activer l'authentification par clé d'accès (WebAuthn)",
         "passkey_rp_name": "Nom de la partie utilisateur de la clé d'accès (affiché dans les invites de l'authentificateur)",
-        "silent_notif_fields": "Champs utilisateur qui enregistrent les modifications silencieusement (sans notification contextuelle)"
+        "silent_notif_fields": "Champs utilisateur qui enregistrent les modifications silencieusement (sans notification contextuelle)",
+        "max_image_upload_size_mb": "Taille maximale autorisée pour l'envoi d'images du panneau, telles que les logos et les arrière-plans (Mo)"
     },
     "serverFilesEditor": {
         "saved": "Enregistré",
