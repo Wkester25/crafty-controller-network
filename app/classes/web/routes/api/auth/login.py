@@ -132,7 +132,7 @@ class ApiAuthLoginHandler(BaseApiHandler):
         global_lang = self.helper.get_setting("language")
         if cooldown:
             err = self.helper.translation.translate("login", "cooldown", global_lang)
-            self.finish_json(
+            return self.finish_json(
                 429,  # HTTP 429 Too Many Requests
                 {
                     "status": "error",
@@ -189,7 +189,8 @@ class ApiAuthLoginHandler(BaseApiHandler):
         # If passkeys are globally disabled, allow password login to prevent lockout.
         if user_data.disable_password_auth and self.controller.passkey.is_enabled():
             auth_log.error(
-                f"Password login attempted for {username} but password auth is disabled."
+                f"Password login attempted for {username} but password auth is"
+                " disabled."
                 f" Remote IP: {self.get_remote_ip()}"
             )
             self.finish_json(
