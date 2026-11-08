@@ -32,7 +32,8 @@
         "yes": "Sì"
     },
     "base": {
-        "doesNotWorkWithoutJavascript": "<strong>Avviso: </strong>Crafty non funziona a dovere se JavaScript è disabilitato!"
+        "doesNotWorkWithoutJavascript": "<strong>Avviso: </strong>Crafty non funziona a dovere se JavaScript è disabilitato!",
+        "getMFA": ""
     },
     "credits": {
         "developmentTeam": "Squadra di Svuluppo",
@@ -65,7 +66,32 @@
         "pageTitle": "Pagina di accesso personalizzata",
         "preview": "Anteprima",
         "select": "Seleziona",
-        "selectImage": "Seleziona un'immagine"
+        "selectImage": "Seleziona un'immagine",
+        "backgroundChooseExisting": "",
+        "embedHelp": "",
+        "embedImageSelect": "",
+        "embedImageUpload": "",
+        "embedTitle": "",
+        "embedTitleField": "",
+        "embedUploadNew": "",
+        "imageDeleted": "",
+        "logoChooseExisting": "",
+        "logoFull": "",
+        "logoSquare": "",
+        "logoUploadNew": "",
+        "logosTitle": "",
+        "nothingToDelete": "",
+        "recommendedSize": "",
+        "unsavedChanges": "",
+        "uploadImage": "",
+        "backgroundUploadNew": "",
+        "changeApplied": "",
+        "embedChooseExisting": "",
+        "embedColorField": "",
+        "embedDescriptionField": "",
+        "embedEnabled": "",
+        "embedImageDefault": "",
+        "logoDefault": ""
     },
     "dashboard": {
         "actions": "Azioni",
@@ -113,7 +139,14 @@
         "stop": "Stop",
         "storage": "Archiviazione",
         "version": "Versione",
-        "welcome": "Benvenuto su Crafty Controller"
+        "welcome": "Benvenuto su Crafty Controller",
+        "stopAll": "",
+        "stopAllConfirm": "",
+        "columnSettings": "",
+        "serverIcon": "",
+        "stopAllServers": "",
+        "stoppingServers": "",
+        "port": ""
     },
     "datatables": {
         "i18n": {
@@ -209,7 +242,11 @@
         "start-error": "Server {} failed to start with error code: {}",
         "superError": "Devi essere un super utente per eseguire questa azione.",
         "terribleFailure": "What a Terrible Failure!",
-        "duplicateId": "La richiesta di token deve includere solo session_id o token_id, non entrambi."
+        "duplicateId": "La richiesta di token deve includere solo session_id o token_id, non entrambi.",
+        "experimental": "",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": ""
     },
     "footer": {
         "allRightsReserved": "Tutti i diritti Riservati",
@@ -233,7 +270,10 @@
         "cooldown": "Tempo di recupero attivo. Riprova tra",
         "totpSelect": "App di autenticazione",
         "passwordRecovery": "Ripristina password",
-        "totp": "Inserisci il codice di autenticazione"
+        "totp": "Inserisci il codice di autenticazione",
+        "accountDisabled": "",
+        "signInWithPasskey": "",
+        "orSeparator": ""
     },
     "notify": {
         "activityLog": "Registri di Attività",
@@ -248,7 +288,9 @@
         "backup_title": "Avviso migrazione di backup",
         "schedule_desc": "Abbiamo rilevato che alcune o tutte le tue attività pianificate non sono state trasferite correttamente durante l'aggiornamento. Conferma le tue pianificazioni nella scheda delle pianificazioni.",
         "accountSettings": "Impostazioni dell'account",
-        "schedule_title": "Avviso di migrazione delle pianificazioni"
+        "schedule_title": "Avviso di migrazione delle pianificazioni",
+        "restoreFailed": "",
+        "restoreSuccess": ""
     },
     "offline": {
         "offline": "Disconnesso",
@@ -308,7 +350,8 @@
         "selectManager": "Seleziona un gestore per questo ruolo",
         "serverAccess": "Abilitato?",
         "serverName": "Nome del Server",
-        "serversDesc": "Server a cui questo ruolo è consentito l'accesso"
+        "serversDesc": "Server a cui questo ruolo è consentito l'accesso",
+        "requireMFA": ""
     },
     "serverBackups": {
         "actions": "Azioni",
@@ -356,7 +399,8 @@
         "storageLocationDesc": "Dove vuoi memorizzare i backup?",
         "radioRequired": "Devi scegliere un'opzione per ripristinare il tuo backup",
         "replace": " Ripristina i file di backup e reimposta la directory del server in modo che sia nella struttura esatta del backup",
-        "inplace": "Ripristina i file di backup in posizione: i file che non sono nello zip di backup rimarranno nella directory del server"
+        "inplace": "Ripristina i file di backup in posizione: i file che non sono nello zip di backup rimarranno nella directory del server",
+        "snapshotDisclaimer": ""
     },
     "serverConfig": {
         "bePatientDelete": "Per favore sii paziente mentre rimuoviamo il tuo server dal pannello di Crafty. Questa schermata si chiuderà in pochi istanti.",
@@ -414,7 +458,14 @@
         "timeoutExplain2": "comando prima di forzare l'arresto del processo.",
         "update": "Aggiorna l'eseguibile",
         "yesDelete": "Sì, elimina",
-        "yesDeleteFiles": "Sì, elimina i files"
+        "yesDeleteFiles": "Sì, elimina i files",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "Qui è dove puoi cambiare la configurazione del tuo server",
@@ -445,7 +496,8 @@
         "reset": "Ripristina scorrimento",
         "schedule": "Programma",
         "serverDetails": "Dettagli del Server",
-        "terminal": "Terminale"
+        "terminal": "Terminale",
+        "logFile": ""
     },
     "serverFiles": {
         "clickUpload": "Clicca qui per selezionare i file",
@@ -476,7 +528,23 @@
         "upload": "Carica",
         "uploadTitle": "Carica i Files su: ",
         "waitUpload": "Per favore aspetta mentre carichiamo i tuoi files... Potrebbe volerci un momento.",
-        "yesDelete": "Sì, conosco le conseguenze"
+        "yesDelete": "Sì, conosco le conseguenze",
+        "move": "",
+        "moving": "",
+        "name": "",
+        "cancel": "",
+        "changeConflict": "",
+        "copy": "",
+        "copying": "",
+        "modified": "",
+        "more": "",
+        "operationStatus": "",
+        "repull": "",
+        "serverModified": "",
+        "type": "",
+        "options": "",
+        "overwrite": "",
+        "permissions": ""
     },
     "serverMetrics": {
         "resetZoom": "Ripristina ingrandimento",
@@ -486,7 +554,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "Giocatori Banditi",
         "loadingBannedPlayers": "Carico i giocatori banditi",
-        "players": "Giocatori"
+        "players": "Giocatori",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "Fai un Backup del Server",
@@ -543,7 +612,12 @@
         "no-schedule": "Non sono attualmente presenti schedari per questo server. Per iniziare, clicca",
         "scheduledTasks": "Attività schedate",
         "yes": "Sì",
-        "backupPol": "Politica di backup"
+        "backupPol": "Politica di backup",
+        "runNowTitle": "",
+        "confirmRunNow": "",
+        "cascadeChildren": "",
+        "taskQueued": "",
+        "runNow": ""
     },
     "serverStats": {
         "cpuUsage": "Utilizzo del Processore",
@@ -574,7 +648,11 @@
         "starting": "Avvio ritardato",
         "stop": "Ferma",
         "stopScroll": "Ferma lo scorrimento automatico",
-        "updating": "Aggiornando..."
+        "updating": "Aggiornando...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "Percorso Assoluto al tuo Server",
@@ -621,7 +699,13 @@
         "unsupported": "Le versioni di Minecraft inferiori alla 1.8 non sono supportate da Crafty. Puoi comunque installarlo. I risultati varieranno.",
         "uploadButton": "Carica",
         "uploadZip": "Carica file zip per l'importazione del server",
-        "zipPath": "Percorso del Server"
+        "zipPath": "Percorso del Server",
+        "authenticate": "",
+        "authenticateAway": "",
+        "experimentalFeature": "",
+        "plugins": "",
+        "zipError": "",
+        "experimental": ""
     },
     "sidebar": {
         "contribute": "Contribuisci",
@@ -687,7 +771,9 @@
         "editTOTP": "Modifica utente MFA",
         "hints": "Abilitare i suggerimenti?",
         "totpIdReq": "ID TOTP necessario per la richiesta",
-        "totpHeader": "Autenticazione a più fattori"
+        "totpHeader": "Autenticazione a più fattori",
+        "selfDisable": "",
+        "passkeyHeader": ""
     },
     "validators": {
         "enumErr": "Validazione fallita. Valori accettabili includono: ",
@@ -710,7 +796,15 @@
         "typeEmail": "deve essere di tipo email.",
         "typeIntMinVal0": "deve essere un numero intero con valore minimo pari a 0.",
         "typeList": "deve essere di tipo elenco/array ",
-        "typeString": "deve essere di tipo stringa."
+        "typeString": "deve essere di tipo stringa.",
+        "additionalProperties": "",
+        "imageTooLarge": "",
+        "invalidImageType": "",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": "",
+        "mfaName": "",
+        "passProp": "",
+        "typeEpoch": ""
     },
     "webhooks": {
         "areYouSureDel": "Sei sicuro di voler eliminare questo webhook?",
@@ -735,7 +829,9 @@
         "type": "Tipo di Webhook",
         "url": "URL del Webhook",
         "webhook_body": "Corpo del Webhook",
-        "webhooks": "Webhook"
+        "webhooks": "Webhook",
+        "documentation": "",
+        "jinja2": ""
     },
     "otp": {
         "newOTP": "Aggiungi nuova autenticazione a più fattori",
@@ -759,7 +855,8 @@
         "otpTitle": "Metodi MFA",
         "verifyTitle": "Verifica il metodo MFA utilizzando l'autenticatore",
         "verify": "Impossibile verificare MFA. Codice inserito non corretto.",
-        "goToPage": "Vai alla pagina MFA"
+        "goToPage": "Vai alla pagina MFA",
+        "otpReq": ""
     },
     "configJson": {
         "virtual_terminal_lines": "Quante righe dobbiamo consentire nel buffer del terminale del server",
@@ -786,6 +883,74 @@
         "show_errors": "Mostra errori di debug del server web",
         "stats_update_frequency_seconds": "Con quale frequenza dobbiamo interrogare il tuo server per le statistiche (secondi)",
         "submit": "Invia",
-        "True": "Vero"
+        "True": "Vero",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": "",
+        "logs": "",
+        "enable_passkey_auth": "",
+        "passkey_rp_name": "",
+        "silent_notif_fields": "",
+        "general": "",
+        "max_image_upload_size_mb": "",
+        "miscellaneous": "",
+        "monitoring": "",
+        "security": "",
+        "experimental": "",
+        "time_range_presets": "",
+        "sampling_tiers": "",
+        "sampling_fallback_divisor": "",
+        "superMFA": ""
+    },
+    "passkey": {
+        "title": "",
+        "backedUp": "",
+        "never": "",
+        "disabled": "",
+        "browserNotSupported": "",
+        "cancelled": "",
+        "insecureContext": "",
+        "passkeyTitle": "",
+        "addNew": "",
+        "newPasskey": "",
+        "newName": "",
+        "registerTitle": "",
+        "defaultName": "",
+        "name": "",
+        "deviceType": "",
+        "createdAt": "",
+        "lastUsed": "",
+        "deleteConfirm": "",
+        "yes": "",
+        "no": "",
+        "singleDevice": "",
+        "multiDevice": "",
+        "registrationFailed": "",
+        "registrationSuccess": "",
+        "success": "",
+        "disablePasswordAuth": "",
+        "disablePasswordAuthDesc": "",
+        "disablePasswordAuthWarning": "",
+        "requiresPasskey": "",
+        "passwordAuthDisabled": "",
+        "deleteFailed": "",
+        "updateFailed": "",
+        "verificationFailed": "",
+        "loginFailed": "",
+        "authFailed": "",
+        "actions": "",
+        "delete": ""
+    },
+    "serverFilesEditor": {
+        "saved": "",
+        "save": "",
+        "unsavedChanges": ""
+    },
+    "serverUpdate": {
+        "monitorUpdate": "",
+        "newVersion": "",
+        "updateCtr": "",
+        "upToDate": ""
     }
 }
