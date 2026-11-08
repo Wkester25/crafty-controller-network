@@ -32,7 +32,8 @@
         "yes": "כן"
     },
     "base": {
-        "doesNotWorkWithoutJavascript": "<strong>אזהרה: </strong>קראפטי לא עובד כשורה כאשר ג'אווה סקריפט אינו מופעל!"
+        "doesNotWorkWithoutJavascript": "<strong>אזהרה: </strong>קראפטי לא עובד כשורה כאשר ג'אווה סקריפט אינו מופעל!",
+        "getMFA": ""
     },
     "credits": {
         "developmentTeam": "צוות פיתוח",
@@ -65,7 +66,32 @@
         "pageTitle": "דף כניסה מותאם אישית",
         "preview": "תצוגה מקדימה",
         "select": "בחר",
-        "selectImage": "בחר תמונה"
+        "selectImage": "בחר תמונה",
+        "backgroundChooseExisting": "",
+        "backgroundUploadNew": "",
+        "changeApplied": "",
+        "embedChooseExisting": "",
+        "embedColorField": "",
+        "embedDescriptionField": "",
+        "embedEnabled": "",
+        "embedHelp": "",
+        "embedImageDefault": "",
+        "embedImageSelect": "",
+        "embedImageUpload": "",
+        "embedTitle": "",
+        "embedTitleField": "",
+        "embedUploadNew": "",
+        "imageDeleted": "",
+        "logoChooseExisting": "",
+        "logoDefault": "",
+        "logoFull": "",
+        "logoSquare": "",
+        "logoUploadNew": "",
+        "logosTitle": "",
+        "nothingToDelete": "",
+        "recommendedSize": "",
+        "unsavedChanges": "",
+        "uploadImage": ""
     },
     "dashboard": {
         "actions": "פעולות",
@@ -113,7 +139,14 @@
         "stop": "עצור",
         "storage": "שטח אחסון",
         "version": "גרסה",
-        "welcome": "ברוכים הבאים ל-פאנל קראפטי"
+        "welcome": "ברוכים הבאים ל-פאנל קראפטי",
+        "stopAll": "",
+        "stopAllConfirm": "",
+        "stopAllServers": "",
+        "stoppingServers": "",
+        "columnSettings": "",
+        "port": "",
+        "serverIcon": ""
     },
     "datatables": {
         "i18n": {
@@ -208,7 +241,12 @@
         "selfHost": "אם אתה מארח בעצמך את הריפו הזה, אנא בדוק את הכתובת שלך או התייעץ עם מדריך פתרון הבעיות שלנו.",
         "start-error": "השרת {} לא הצליח להתחיל עם קוד שגיאה: {}",
         "superError": "חובה להיות משתמש על כדי לבצע פעולה זו.",
-        "terribleFailure": "איזה כישלון נורא!"
+        "terribleFailure": "איזה כישלון נורא!",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": "",
+        "duplicateId": "",
+        "experimental": ""
     },
     "footer": {
         "allRightsReserved": "כל הזכויות שמורות",
@@ -222,7 +260,20 @@
         "login": "התחברות",
         "password": "סיסמה",
         "username": "שם משתמש",
-        "viewStatus": "צפה בדף המצב הציבורי"
+        "viewStatus": "צפה בדף המצב הציבורי",
+        "cancel": "",
+        "cooldown": "",
+        "passwordRecovery": "",
+        "totp": "",
+        "totpSelect": "",
+        "signInWithPasskey": "",
+        "2fa": "",
+        "2faRecovery": "",
+        "accountDisabled": "",
+        "backupCode": "",
+        "backupCodeTitle": "",
+        "burnedBackupCode": "",
+        "orSeparator": ""
     },
     "notify": {
         "activityLog": "יומני פעילות",
@@ -232,7 +283,14 @@
         "finishedPreparing": "סיימנו להכין את יומני התמיכה שלך. אנא לחצו על הורדה כדי להוריד",
         "logout": "להתנתק",
         "preparingLogs": "אנא המתינו בזמן שאנו מכינים את היומנים שלכם... נשלח הודעה כשהם יהיו מוכנים. זה עשוי להימשך זמן מה לפריסות שרתים גדולות.",
-        "supportLogs": "יומני תמיכה"
+        "supportLogs": "יומני תמיכה",
+        "backup_desc": "",
+        "backup_title": "",
+        "restoreFailed": "",
+        "restoreSuccess": "",
+        "schedule_title": "",
+        "schedule_desc": "",
+        "accountSettings": ""
     },
     "offline": {
         "offline": "מנותק",
@@ -292,7 +350,8 @@
         "selectManager": "בחר מנהל לתפקיד זה",
         "serverAccess": "?גישה",
         "serverName": "שם שרת",
-        "serversDesc": "לשרתים מותר לגשת לתפקיד זה"
+        "serversDesc": "לשרתים מותר לגשת לתפקיד זה",
+        "requireMFA": ""
     },
     "serverBackups": {
         "actions": "פעולות",
@@ -337,7 +396,11 @@
         "status": "סטטוס",
         "storage": "מיקום אחסון",
         "storageLocation": "מקום איחסון",
-        "storageLocationDesc": "איפו אתם רוצים לאחסן גיבויים?"
+        "storageLocationDesc": "איפו אתם רוצים לאחסן גיבויים?",
+        "inplace": "",
+        "radioRequired": "",
+        "replace": "",
+        "snapshotDisclaimer": ""
     },
     "serverConfig": {
         "bePatientDelete": "אנא חכו בסבלנות בזמן שאנו מסירים את השרת שלכם מלוח קראפטי. מסך זה ייסגר בעוד מספר רגעים.",
@@ -395,7 +458,14 @@
         "timeoutExplain2": "פקודה לפני שהוא יכריח את התהליך לרדת.",
         "update": "עדכנו את קובץ ההפעלה",
         "yesDelete": "כן, למחוק",
-        "yesDeleteFiles": "כן, מחק קבצים"
+        "yesDeleteFiles": "כן, מחק קבצים",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "כאן אתם יכולים לשנות את הגדרות השרת שלכם",
@@ -426,7 +496,8 @@
         "reset": "אפס גלילה",
         "schedule": "לוח זמנים",
         "serverDetails": "פרטי שרת",
-        "terminal": "מסוף פקודות"
+        "terminal": "מסוף פקודות",
+        "logFile": ""
     },
     "serverFiles": {
         "clickUpload": "לחץ כאן כדי לבחור את הקבצים שלך",
@@ -457,7 +528,23 @@
         "upload": "העלה",
         "uploadTitle": "העלת קבצים אל: ",
         "waitUpload": "אנא המתן בזמן שאנו מעלים את הקבצים שלך... זה עשוי לקחת זמן מה.",
-        "yesDelete": "כן, אני מבין.ה את ההשלכות"
+        "yesDelete": "כן, אני מבין.ה את ההשלכות",
+        "modified": "",
+        "move": "",
+        "moving": "",
+        "name": "",
+        "changeConflict": "",
+        "copy": "",
+        "copying": "",
+        "more": "",
+        "operationStatus": "",
+        "options": "",
+        "overwrite": "",
+        "permissions": "",
+        "repull": "",
+        "serverModified": "",
+        "type": "",
+        "cancel": ""
     },
     "serverMetrics": {
         "resetZoom": "אפס זום",
@@ -467,7 +554,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "שחקנים בבאן",
         "loadingBannedPlayers": "טוען שחקנים שהם בבאן",
-        "players": "שחקנים"
+        "players": "שחקנים",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "גיבוי שרת",
@@ -523,7 +611,13 @@
         "no": "לא",
         "no-schedule": "אין כרגע לוחות זמנים מוגדרים עבור שרת זה. כדי להתחיל, לחץ",
         "scheduledTasks": "משימות מתוזמנות",
-        "yes": "כן"
+        "yes": "כן",
+        "backupPol": "",
+        "runNow": "",
+        "runNowTitle": "",
+        "confirmRunNow": "",
+        "cascadeChildren": "",
+        "taskQueued": ""
     },
     "serverStats": {
         "cpuUsage": "שימוש במעבד",
@@ -554,7 +648,11 @@
         "starting": "התחלה מאוחרת",
         "stop": "עצור",
         "stopScroll": "לעצור את הגלילה האוטומטית",
-        "updating": "...מתעדכן"
+        "updating": "...מתעדכן",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "נתיב מוחלט לשרת שלך",
@@ -601,7 +699,13 @@
         "unsupported": "גרסאות מיינקראפט מתחת ל1.8 לא נתמכות על ידי קראפטי. אפשר להתקין אותם אבל הביצועים לא יהיו עקביים.",
         "uploadButton": "העלה",
         "uploadZip": "העלה קובץ Zip לייבוא שרת",
-        "zipPath": "נתיב שרת"
+        "zipPath": "נתיב שרת",
+        "experimental": "",
+        "plugins": "",
+        "experimentalFeature": "",
+        "zipError": "",
+        "authenticate": "",
+        "authenticateAway": ""
     },
     "sidebar": {
         "contribute": "לתרום",
@@ -610,7 +714,8 @@
         "documentation": "ויקיפדייה",
         "inApp": "מסמכים באפליקציה",
         "newServer": "צור שרת חדש",
-        "servers": "שרתים"
+        "servers": "שרתים",
+        "panelSettings": ""
     },
     "startup": {
         "almost": "מסיימים. תחזיקו חזק...",
@@ -660,7 +765,15 @@
         "userRolesDesc": "תפקידים שמשתמש זה חבר בהם",
         "userSettings": "הגדרות משתמש",
         "userTheme": "ערכת נושא UI",
-        "uses": "מספר השימושים המותרים (-1==ללא הגבלה)"
+        "uses": "מספר השימושים המותרים (-1==ללא הגבלה)",
+        "selfDisable": "",
+        "totpIdReq": "",
+        "editTOTP": "",
+        "totpHeader": "",
+        "passkeyHeader": "",
+        "hints": "",
+        "changePass": "",
+        "changeUser": ""
     },
     "webhooks": {
         "areYouSureDel": "האם אתה בטוח שברצונך למחוק את ה-Webhook הזה?",
@@ -685,6 +798,159 @@
         "type": "סוג ה-Webhook",
         "url": "URL של ה-Webhook",
         "webhook_body": "גוף ה-Webhook",
-        "webhooks": "Webhooks"
+        "webhooks": "Webhooks",
+        "jinja2": "",
+        "documentation": ""
+    },
+    "otp": {
+        "config": "",
+        "backupCodes": "",
+        "2faCreate": "",
+        "otpReq": "",
+        "backupCodesMax": "",
+        "backupOtp": "",
+        "copyBackupCodes": "",
+        "delete": "",
+        "deleteConfirm": "",
+        "id": "",
+        "mfaWarn": "",
+        "name": "",
+        "newOTP": "",
+        "no": "",
+        "otpTitle": "",
+        "renewRecovery": "",
+        "yes": "",
+        "confirm2FA": "",
+        "goToPage": "",
+        "newName": "",
+        "saveWarn": "",
+        "verify": "",
+        "verifyTitle": ""
+    },
+    "validators": {
+        "roleServerPerms": "",
+        "serverCreateName": "",
+        "serverExeCommand": "",
+        "insufficientPerms": "",
+        "imageTooLarge": "",
+        "invalidImageType": "",
+        "passProp": "",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": "",
+        "userName": "",
+        "roleServerId": "",
+        "serverLogPath": "",
+        "totp": "",
+        "typeEpoch": "",
+        "2FAerror": "",
+        "additionalProperties": "",
+        "backupName": "",
+        "enumErr": "",
+        "filesPageLen": "",
+        "mfaName": "",
+        "roleManager": "",
+        "roleName": "",
+        "taskIntervalType": "",
+        "typeBool": "",
+        "typeEmail": "",
+        "typeIntMinVal0": "",
+        "typeInteger": "",
+        "typeList": "",
+        "typeString": ""
+    },
+    "configJson": {
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": "",
+        "silent_notif_fields": "",
+        "max_image_upload_size_mb": "",
+        "sampling_tiers": "",
+        "sampling_fallback_divisor": "",
+        "superMFA": "",
+        "virtual_terminal_lines": "",
+        "enable_passkey_auth": "",
+        "passkey_rp_name": "",
+        "dir_size_poll_freq_minutes": "",
+        "general": "",
+        "stats_update_frequency_seconds": "",
+        "history_max_age": "",
+        "https_port": "",
+        "keywords": "",
+        "language": "",
+        "logs": "",
+        "max_audit_entries": "",
+        "max_log_lines": "",
+        "max_login_attempts": "",
+        "miscellaneous": "",
+        "monitored_mounts": "",
+        "monitoring": "",
+        "reset_secrets_on_next_boot": "",
+        "security": "",
+        "show_contribute_link": "",
+        "show_errors": "",
+        "False": "",
+        "allow_nsfw_profile_pictures": "",
+        "big_bucket_repo": "",
+        "True": "",
+        "submit": "",
+        "cookie_expire": "",
+        "crafty_logs_delete_after_days": "",
+        "delete_default_json": "",
+        "disabled_language_files": "",
+        "enable_otp_skew": "",
+        "enable_user_self_delete": "",
+        "experimental": "",
+        "time_range_presets": ""
+    },
+    "passkey": {
+        "disablePasswordAuth": "",
+        "disablePasswordAuthDesc": "",
+        "disablePasswordAuthWarning": "",
+        "requiresPasskey": "",
+        "passwordAuthDisabled": "",
+        "deleteFailed": "",
+        "updateFailed": "",
+        "verificationFailed": "",
+        "loginFailed": "",
+        "authFailed": "",
+        "cancelled": "",
+        "insecureContext": "",
+        "registrationFailed": "",
+        "registrationSuccess": "",
+        "title": "",
+        "passkeyTitle": "",
+        "addNew": "",
+        "newPasskey": "",
+        "newName": "",
+        "registerTitle": "",
+        "defaultName": "",
+        "name": "",
+        "deviceType": "",
+        "createdAt": "",
+        "lastUsed": "",
+        "actions": "",
+        "delete": "",
+        "deleteConfirm": "",
+        "yes": "",
+        "no": "",
+        "singleDevice": "",
+        "multiDevice": "",
+        "backedUp": "",
+        "never": "",
+        "disabled": "",
+        "browserNotSupported": "",
+        "success": ""
+    },
+    "serverUpdate": {
+        "monitorUpdate": "",
+        "newVersion": "",
+        "updateCtr": "",
+        "upToDate": ""
+    },
+    "serverFilesEditor": {
+        "saved": "",
+        "save": "",
+        "unsavedChanges": ""
     }
 }
