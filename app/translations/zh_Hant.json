@@ -74,7 +74,11 @@
         "enable_passkey_auth": "啟用通行金鑰（WebAuthn）驗證",
         "passkey_rp_name": "通行金鑰信賴方名稱（顯示於驗證器提示中）",
         "silent_notif_fields": "以靜默方式記錄變更的使用者欄位（不顯示通知快顯視窗）",
-        "max_image_upload_size_mb": "面板圖片（例如標誌與背景）的上傳大小上限（MB）"
+        "max_image_upload_size_mb": "面板圖片（例如標誌與背景）的上傳大小上限（MB）",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": ""
     },
     "credits": {
         "developmentTeam": "開發團隊",
@@ -284,7 +288,10 @@
         "selfHost": "若您自行託管此存放庫，請檢查網址或參閱疑難排解指南。",
         "start-error": "伺服器 {} 啟動失敗，錯誤代碼：{}",
         "superError": "您必須是超級使用者才能執行此操作。",
-        "terribleFailure": "發生嚴重錯誤！"
+        "terribleFailure": "發生嚴重錯誤！",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": ""
     },
     "footer": {
         "allRightsReserved": "保留所有權利",
@@ -560,7 +567,14 @@
         "timeoutExplain2": "超過此時間後將強制終止程序。",
         "update": "更新伺服器",
         "yesDelete": "是，刪除",
-        "yesDeleteFiles": "是，刪除檔案"
+        "yesDeleteFiles": "是，刪除檔案",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "您可以在此變更伺服器設定",
@@ -591,7 +605,8 @@
         "reset": "重設捲動位置",
         "schedule": "排程",
         "serverDetails": "伺服器詳細資訊",
-        "terminal": "終端機"
+        "terminal": "終端機",
+        "logFile": ""
     },
     "serverFiles": {
         "cancel": "取消",
@@ -653,7 +668,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "已封鎖的玩家",
         "loadingBannedPlayers": "正在載入已封鎖的玩家",
-        "players": "玩家"
+        "players": "玩家",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "備份伺服器",
@@ -746,7 +762,11 @@
         "starting": "延遲啟動",
         "stop": "停止",
         "stopScroll": "停止自動捲動",
-        "updating": "正在更新……"
+        "updating": "正在更新……",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverUpdate": {
         "monitorUpdate": "有新版本時通知",
@@ -902,7 +922,9 @@
         "typeString": "必須是字串類型。",
         "userName": " 必須是字串、全部使用小寫，且長度介於 4 至 20 個字元之間",
         "imageTooLarge": "圖片太大。上傳大小上限為 {} MB。",
-        "invalidImageType": "檔案類型無效。請上傳圖片（PNG、JPG、GIF、WebP、BMP 或 TIFF）。"
+        "invalidImageType": "檔案類型無效。請上傳圖片（PNG、JPG、GIF、WebP、BMP 或 TIFF）。",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": ""
     },
     "webhooks": {
         "areYouSureDel": "確定要刪除此 Webhook 嗎？",
