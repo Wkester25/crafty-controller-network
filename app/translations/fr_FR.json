@@ -243,7 +243,10 @@
         "superError": "Vous devez être un super-utilisateur pour effectuer cette action.",
         "terribleFailure": "Quelle grave erreur !",
         "duplicateId": "Les tokens de requête doivent spécifier soit session_id, soit token_id, mais pas les deux.",
-        "experimental": "Vous devez activer les fonctionnalités expérimentales pour accéder à cette ressource"
+        "experimental": "Vous devez activer les fonctionnalités expérimentales pour accéder à cette ressource",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": ""
     },
     "footer": {
         "allRightsReserved": "Tous droits réservés",
@@ -455,7 +458,14 @@
         "timeoutExplain2": "commande avant de forcer la fin du processus.",
         "update": "Mettre à jour le serveur",
         "yesDelete": "Oui, supprimer",
-        "yesDeleteFiles": "Oui, supprimer les fichiers"
+        "yesDeleteFiles": "Oui, supprimer les fichiers",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "C'est ici que vous pouvez modifier la configuration de votre serveur",
@@ -486,7 +496,8 @@
         "reset": "Réinitialiser le défilement",
         "schedule": "Tâches planifiées",
         "serverDetails": "Détails du serveur",
-        "terminal": "Terminal"
+        "terminal": "Terminal",
+        "logFile": ""
     },
     "serverFiles": {
         "clickUpload": "Cliquez ici pour sélectionner vos fichiers",
@@ -543,7 +554,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "Joueurs bannis",
         "loadingBannedPlayers": "Chargement des joueurs bannis",
-        "players": "Joueurs"
+        "players": "Joueurs",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "Sauvegarder le serveur",
@@ -636,7 +648,11 @@
         "starting": "Démarrage retardé",
         "stop": "Arrêter",
         "stopScroll": "Stopper le défilement automatique",
-        "updating": "Mise à jour..."
+        "updating": "Mise à jour...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "Chemin absolu de votre serveur",
@@ -786,7 +802,9 @@
         "passProp": "Le mot de passe doit être une chaîne d'au moins 8 caractères.",
         "typeEpoch": "doit être une valeur temporelle",
         "imageTooLarge": "L'image est trop volumineuse. La taille maximale d'importation est de {} Mo.",
-        "invalidImageType": "Type de fichier invalide. Veuillez importer une image (PNG, JPG, GIF, WebP, BMP ou TIFF)."
+        "invalidImageType": "Type de fichier invalide. Veuillez importer une image (PNG, JPG, GIF, WebP, BMP ou TIFF).",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": ""
     },
     "webhooks": {
         "areYouSureDel": "Êtes-vous sûr de vouloir supprimer ce webhook ?",
@@ -879,7 +897,11 @@
         "enable_passkey_auth": "Activer l'authentification par clé d'accès (WebAuthn)",
         "passkey_rp_name": "Nom de la partie utilisateur de la clé d'accès (affiché dans les invites de l'authentificateur)",
         "silent_notif_fields": "Champs utilisateur qui enregistrent les modifications silencieusement (sans notification contextuelle)",
-        "max_image_upload_size_mb": "Taille maximale autorisée pour l'envoi d'images du panneau, telles que les logos et les arrière-plans (Mo)"
+        "max_image_upload_size_mb": "Taille maximale autorisée pour l'envoi d'images du panneau, telles que les logos et les arrière-plans (Mo)",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": ""
     },
     "serverFilesEditor": {
         "saved": "Enregistré",
