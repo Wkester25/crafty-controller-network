@@ -66,7 +66,32 @@
         "pageTitle": "Aangepaste loginpagina",
         "preview": "Voorbeeld",
         "select": "Selecteer",
-        "selectImage": "Selecteer een afbeelding"
+        "selectImage": "Selecteer een afbeelding",
+        "backgroundChooseExisting": "",
+        "backgroundUploadNew": "",
+        "changeApplied": "",
+        "embedChooseExisting": "",
+        "embedColorField": "",
+        "embedDescriptionField": "",
+        "embedEnabled": "",
+        "embedHelp": "",
+        "embedImageDefault": "",
+        "logoChooseExisting": "",
+        "logoDefault": "",
+        "logoFull": "",
+        "logoSquare": "",
+        "logoUploadNew": "",
+        "logosTitle": "",
+        "nothingToDelete": "",
+        "recommendedSize": "",
+        "unsavedChanges": "",
+        "uploadImage": "",
+        "embedImageSelect": "",
+        "embedImageUpload": "",
+        "embedTitle": "",
+        "embedTitleField": "",
+        "embedUploadNew": "",
+        "imageDeleted": ""
     },
     "dashboard": {
         "actions": "Acties",
@@ -114,7 +139,14 @@
         "stop": "Stoppen",
         "storage": "Opslagruimte",
         "version": "Versie",
-        "welcome": "Welkom bij Crafty Controller"
+        "welcome": "Welkom bij Crafty Controller",
+        "columnSettings": "",
+        "stopAll": "",
+        "stopAllConfirm": "",
+        "stopAllServers": "",
+        "stoppingServers": "",
+        "port": "",
+        "serverIcon": ""
     },
     "datatables": {
         "i18n": {
@@ -210,7 +242,11 @@
         "start-error": "Server {} kan niet starten met foutcode: {}",
         "superError": "U moet een supergebruiker zijn om deze actie te voltooien.",
         "terribleFailure": "Wat een verschrikkelijke mislukking!",
-        "duplicateId": "Verzoektokens mogen alleen session_id of token_id specificeren, niet beide."
+        "duplicateId": "Verzoektokens mogen alleen session_id of token_id specificeren, niet beide.",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": "",
+        "experimental": ""
     },
     "footer": {
         "allRightsReserved": "Alle rechten voorbehouden",
@@ -235,7 +271,9 @@
         "cooldown": "Afgkoelperiode actief. Probeer opnieuw over",
         "passwordRecovery": "Wachtwoord herstellen",
         "totp": "Voer authenticatiecode in",
-        "totpSelect": "Authenticator-app"
+        "totpSelect": "Authenticator-app",
+        "signInWithPasskey": "",
+        "orSeparator": ""
     },
     "notify": {
         "activityLog": "Activiteitslogboeken",
@@ -250,7 +288,9 @@
         "schedule_desc": "We hebben gedetecteerd dat sommige of alle geplande taken niet succesvol zijn overgedragen tijdens de upgrade. Controleer uw schema's op het tabblad Schema's.",
         "schedule_title": "Waarschuwing voor schemamigratie",
         "supportLogs": "Ondersteuningslogboeken",
-        "accountSettings": "Accountinstellingen"
+        "accountSettings": "Accountinstellingen",
+        "restoreFailed": "",
+        "restoreSuccess": ""
     },
     "offline": {
         "offline": "Offline",
@@ -418,7 +458,14 @@
         "timeoutExplain2": "opdracht voordat het proces geforceerd wordt beëindigd.",
         "update": "Uitvoerbaar bestand bijwerken",
         "yesDelete": "Ja, verwijderen",
-        "yesDeleteFiles": "Ja, bestanden verwijderen"
+        "yesDeleteFiles": "Ja, bestanden verwijderen",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "Hier kunt u de configuratie van uw server wijzigen",
@@ -449,7 +496,8 @@
         "reset": "Reset scroll",
         "schedule": "Schema",
         "serverDetails": "Server Details",
-        "terminal": "Terminal"
+        "terminal": "Terminal",
+        "logFile": ""
     },
     "serverFiles": {
         "clickUpload": "Klik hier om uw bestanden te selecteren",
@@ -480,7 +528,23 @@
         "upload": "Uploaden",
         "uploadTitle": "Bestanden uploaden naar: ",
         "waitUpload": "Even geduld terwijl we uw bestanden uploaden a.u.b.... Dit kan even duren.",
-        "yesDelete": "Ja, ik begrijp de gevolgen"
+        "yesDelete": "Ja, ik begrijp de gevolgen",
+        "cancel": "",
+        "changeConflict": "",
+        "copy": "",
+        "copying": "",
+        "modified": "",
+        "more": "",
+        "move": "",
+        "moving": "",
+        "name": "",
+        "operationStatus": "",
+        "options": "",
+        "overwrite": "",
+        "permissions": "",
+        "repull": "",
+        "serverModified": "",
+        "type": ""
     },
     "serverMetrics": {
         "resetZoom": "Zoom resetten",
@@ -490,7 +554,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "Verbannen spelers",
         "loadingBannedPlayers": "Verbannen spelers laden",
-        "players": "spelers"
+        "players": "spelers",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "Server back-uppen",
@@ -547,7 +612,12 @@
         "no-schedule": "Er zijn momenteel geen schema's voor deze server. Klik om te beginnen op",
         "scheduledTasks": "Geplande taken",
         "yes": "Ja",
-        "backupPol": "Backup beleid"
+        "backupPol": "Backup beleid",
+        "runNow": "",
+        "runNowTitle": "",
+        "confirmRunNow": "",
+        "cascadeChildren": "",
+        "taskQueued": ""
     },
     "serverStats": {
         "cpuUsage": "CPU gebruik",
@@ -578,7 +648,11 @@
         "starting": "Vertraagde start",
         "stop": "Stoppen",
         "stopScroll": "Automatisch scrollen stoppen",
-        "updating": "Bijwerken..."
+        "updating": "Bijwerken...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "Absoluut pad naar uw server",
@@ -625,7 +699,13 @@
         "unsupported": "Minecraft-versies lager dan 1.8 worden niet ondersteund door Crafty. Je kunt het nog steeds installeren. De resultaten kunnen variëren.",
         "uploadButton": "Uploaden",
         "uploadZip": "Upload zip-bestand voor serverimport",
-        "zipPath": "Serverpad"
+        "zipPath": "Serverpad",
+        "authenticate": "",
+        "authenticateAway": "",
+        "experimental": "",
+        "experimentalFeature": "",
+        "plugins": "",
+        "zipError": ""
     },
     "sidebar": {
         "contribute": "Bijdrage leveren",
@@ -692,7 +772,8 @@
         "hints": "Hints inschakelen?",
         "selfDisable": "Je kunt je eigen account niet uitschakelen",
         "totpHeader": "Multi Factorauthenticatie",
-        "totpIdReq": "MFA ID vereist voor aanvraag"
+        "totpIdReq": "MFA ID vereist voor aanvraag",
+        "passkeyHeader": ""
     },
     "validators": {
         "backupName": "De naam van de back-up moet een string zijn en een minimale lengte van 3 hebben.",
@@ -717,7 +798,13 @@
         "mfaName": "Invoer moet van het type string zijn en minstens 3 tekens bevatten voor dit veld",
         "additionalProperties": "Er mogen geen extra eigenschappen worden meegegeven",
         "totp": "MFA-code moet uit 6 cijfers bestaan",
-        "2FAerror": "Multi-Factor code moet uit 6 cijfers bestaan (bijv. 000000) of een back-upcode van 16 tekens, gescheiden per 4 met een streepje (bijv. ABCD-EFGH-IJKL-MNOP)"
+        "2FAerror": "Multi-Factor code moet uit 6 cijfers bestaan (bijv. 000000) of een back-upcode van 16 tekens, gescheiden per 4 met een streepje (bijv. ABCD-EFGH-IJKL-MNOP)",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": "",
+        "imageTooLarge": "",
+        "invalidImageType": "",
+        "passProp": "",
+        "typeEpoch": ""
     },
     "webhooks": {
         "areYouSureDel": "Weet u zeker dat u deze webhook wilt verwijderen?",
@@ -742,7 +829,9 @@
         "type": "Webhook-type",
         "url": "Webhook-URL",
         "webhook_body": "Webhook-body",
-        "webhooks": "Webhooks"
+        "webhooks": "Webhooks",
+        "documentation": "",
+        "jinja2": ""
     },
     "configJson": {
         "False": "Onwaar",
@@ -775,7 +864,19 @@
         "show_errors": "Toon foutopsporingsfouten van de webserver",
         "submit": "Verzenden",
         "superMFA": "Vereis dat supergebruikers MFA inschakelen",
-        "virtual_terminal_lines": "Hoeveel regels zijn toegestaan in je serverterminalbuffer"
+        "virtual_terminal_lines": "Hoeveel regels zijn toegestaan in je serverterminalbuffer",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": "",
+        "max_image_upload_size_mb": "",
+        "experimental": "",
+        "time_range_presets": "",
+        "sampling_tiers": "",
+        "sampling_fallback_divisor": "",
+        "enable_passkey_auth": "",
+        "passkey_rp_name": "",
+        "silent_notif_fields": ""
     },
     "otp": {
         "verify": "MFA-verificatie mislukt. Verkeerde code ingevoerd.",
@@ -801,5 +902,55 @@
         "saveWarn": "Zorg ervoor dat je deze back-upcodes opslaat, anders kun je de toegang verliezen",
         "verifyTitle": "Verifieer MFA-methode via authenticator",
         "yes": "Ja"
+    },
+    "passkey": {
+        "newName": "",
+        "disablePasswordAuthWarning": "",
+        "requiresPasskey": "",
+        "passwordAuthDisabled": "",
+        "deleteFailed": "",
+        "updateFailed": "",
+        "verificationFailed": "",
+        "loginFailed": "",
+        "authFailed": "",
+        "title": "",
+        "passkeyTitle": "",
+        "addNew": "",
+        "newPasskey": "",
+        "registerTitle": "",
+        "defaultName": "",
+        "name": "",
+        "deviceType": "",
+        "createdAt": "",
+        "lastUsed": "",
+        "actions": "",
+        "delete": "",
+        "deleteConfirm": "",
+        "yes": "",
+        "no": "",
+        "singleDevice": "",
+        "multiDevice": "",
+        "backedUp": "",
+        "never": "",
+        "disabled": "",
+        "browserNotSupported": "",
+        "cancelled": "",
+        "insecureContext": "",
+        "registrationFailed": "",
+        "registrationSuccess": "",
+        "success": "",
+        "disablePasswordAuth": "",
+        "disablePasswordAuthDesc": ""
+    },
+    "serverUpdate": {
+        "monitorUpdate": "",
+        "newVersion": "",
+        "updateCtr": "",
+        "upToDate": ""
+    },
+    "serverFilesEditor": {
+        "saved": "",
+        "save": "",
+        "unsavedChanges": ""
     }
 }
