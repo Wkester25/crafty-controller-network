@@ -66,7 +66,32 @@
         "pageTitle": "Кастомизированная страница входа в систему",
         "preview": "Превью",
         "select": "Выбрать",
-        "selectImage": "Выбрать изображение"
+        "selectImage": "Выбрать изображение",
+        "backgroundChooseExisting": "",
+        "backgroundUploadNew": "",
+        "changeApplied": "",
+        "embedChooseExisting": "",
+        "embedColorField": "",
+        "embedDescriptionField": "",
+        "embedHelp": "",
+        "embedImageDefault": "",
+        "embedImageSelect": "",
+        "embedImageUpload": "",
+        "embedTitle": "",
+        "embedTitleField": "",
+        "embedUploadNew": "",
+        "imageDeleted": "",
+        "logoChooseExisting": "",
+        "logoDefault": "",
+        "logoFull": "",
+        "logoSquare": "",
+        "logoUploadNew": "",
+        "logosTitle": "",
+        "nothingToDelete": "",
+        "recommendedSize": "",
+        "unsavedChanges": "",
+        "uploadImage": "",
+        "embedEnabled": ""
     },
     "dashboard": {
         "actions": "Действия",
@@ -218,7 +243,10 @@
         "superError": "Для выполнения этого действия вы должны быть суперпользователем.",
         "terribleFailure": "Какая ужасная неудача!",
         "duplicateId": "Токены запроса должны указывать только session_id или token_id, а не оба сразу.",
-        "experimental": "Вы должны включить экспериментальные функции, чтобы получить доступ к этому ресурсу"
+        "experimental": "Вы должны включить экспериментальные функции, чтобы получить доступ к этому ресурсу",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": ""
     },
     "footer": {
         "allRightsReserved": "Все права защищены",
@@ -430,7 +458,14 @@
         "timeoutExplain2": "выполните команду до того, как она остановит процесс.",
         "update": "Обновить сервер",
         "yesDelete": "Да, удалить",
-        "yesDeleteFiles": "Да, удалить файлы"
+        "yesDeleteFiles": "Да, удалить файлы",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "Здесь вы можете изменить конфигурацию вашего сервера",
@@ -461,7 +496,8 @@
         "reset": "Сброс прокрутки",
         "schedule": "График",
         "serverDetails": "Сведения о сервере",
-        "terminal": "Терминал"
+        "terminal": "Терминал",
+        "logFile": ""
     },
     "serverFiles": {
         "clickUpload": "Нажмите здесь, чтобы выбрать нужные файлы",
@@ -518,7 +554,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "Забаненные игроки",
         "loadingBannedPlayers": "Загрузка забаненных игроков",
-        "players": "Игроки"
+        "players": "Игроки",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "Резервная копия сервера",
@@ -611,7 +648,11 @@
         "starting": "Отложенный запуск",
         "stop": "Остановить",
         "stopScroll": "Остановить автоматическую прокрутку",
-        "updating": "Обновление..."
+        "updating": "Обновление...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "Абсолютный путь к вашему серверу",
@@ -759,7 +800,11 @@
         "additionalProperties": "Передача дополнительных свойств запрещена",
         "mfaName": "Вводимые данные должны быть строкой и содержать минимум 3 символа для свойства",
         "passProp": "Пароль должен быть строкой и не менее 8 символов.",
-        "typeEpoch": "должно быть значение epoch"
+        "typeEpoch": "должно быть значение epoch",
+        "imageTooLarge": "",
+        "invalidImageType": "",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": ""
     },
     "webhooks": {
         "areYouSureDel": "Вы уверены, что хотите удалить этот вебхук?",
@@ -851,7 +896,12 @@
         "sampling_fallback_divisor": "Резервный делитель выборки (используется для временных диапазонов за пределами последнего уровня)",
         "enable_passkey_auth": "Включить аутентификацию по ключу доступа (WebAuthn)",
         "passkey_rp_name": "Имя проверяющей стороны с ключом доступа (отображается в запросах аутентификатора)",
-        "silent_notif_fields": "Пользовательские поля, которые автоматически регистрируют изменения (без всплывающего уведомления)"
+        "silent_notif_fields": "Пользовательские поля, которые автоматически регистрируют изменения (без всплывающего уведомления)",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": "",
+        "max_image_upload_size_mb": ""
     },
     "serverFilesEditor": {
         "saved": "Сохранено",
