@@ -204,7 +204,10 @@
         "return": "Terugkeren naar Dashboard",
         "superError": "Je moet supergebruiker zijn om deze actie te voltooien.",
         "duplicateId": "Verzoektokens moeten alleen session_id of token_id specificeren, niet beide.",
-        "experimental": "Je moet experimentele instellingen inschakelen om toegang te krijgen tot deze bron"
+        "experimental": "Je moet experimentele instellingen inschakelen om toegang te krijgen tot deze bron",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": ""
     },
     "footer": {
         "allRightsReserved": "Alle rechten voorbehouden",
@@ -412,7 +415,14 @@
         "javaVersion": "Overschrijf Huidige Java Versie",
         "shutdownTimeout": "Afsluittimeout",
         "statsHint2": "Dit veranderd niet de poort van jouw server. Je moet nog steeds de poort van je server aanpassen in het configuratiebestand.",
-        "timeoutExplain2": "opdracht voordat het proces geforceerd wordt beëindigd."
+        "timeoutExplain2": "opdracht voordat het proces geforceerd wordt beëindigd.",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "Hier kan je de configuratie van de server veranderen",
@@ -443,7 +453,8 @@
         "filter": "Logs Filteren",
         "filterList": "Gefilterde Woorden",
         "metrics": "Metrieken",
-        "reset": "Scroll Resetten"
+        "reset": "Scroll Resetten",
+        "logFile": ""
     },
     "serverFiles": {
         "clickUpload": "Klik hier om je bestanden te selecteren",
@@ -495,7 +506,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "Verbannen spelers",
         "loadingBannedPlayers": "Verbannen spelers aan het laden",
-        "players": "Spelers"
+        "players": "Spelers",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "Maak server back-up",
@@ -588,7 +600,11 @@
         "stopScroll": "Stop automatisch scrollen",
         "updating": "Aan het updaten...",
         "importing": "Importeren...",
-        "installing": "Installeren..."
+        "installing": "Installeren...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "Absoluut pad naar de server",
@@ -771,7 +787,9 @@
         "passProp": "Wachtwoord moet tekst zijn met een minimale lengte van 8 karakters.",
         "typeEpoch": "moet een epoch-waarde zijn",
         "invalidImageType": "Onjuiste bestandstype. Gelieve een afbeelding uploaden (PNG, JPG, GIF, WebP, BMP of TIFF).",
-        "imageTooLarge": "Afbeelding is te groot. De maximum uploadgrootte is {} MB."
+        "imageTooLarge": "Afbeelding is te groot. De maximum uploadgrootte is {} MB.",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": ""
     },
     "serverMetrics": {
         "zoomHint1": "Om in te zoomen op de grafiek, houdt je de shift-toets ingedrukt en gebruik je vervolgens je scrollwiel.",
@@ -879,7 +897,11 @@
         "enable_passkey_auth": "Passkey-authenticatie (WebAuthn) inschakelen",
         "passkey_rp_name": "Passkey-vertrouwende partijnaam (weergegeven in prompts van de authenticator)",
         "silent_notif_fields": "Gebruikersvelden dat stilletjes wijzigingen bijhouden in het logboek (geen notificatie-popup)",
-        "max_image_upload_size_mb": "Maximale grootte toegestaan voor afbeeldingsuploads via het paneel, zoals voor logo's en achtergronden (MB)"
+        "max_image_upload_size_mb": "Maximale grootte toegestaan voor afbeeldingsuploads via het paneel, zoals voor logo's en achtergronden (MB)",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": ""
     },
     "serverFilesEditor": {
         "saved": "Opgeslagen",
