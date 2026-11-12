@@ -75,10 +75,10 @@
         "passkey_rp_name": "通行金鑰信賴方名稱（顯示於驗證器提示中）",
         "silent_notif_fields": "以靜默方式記錄變更的使用者欄位（不顯示通知快顯視窗）",
         "max_image_upload_size_mb": "面板圖片（例如標誌與背景）的上傳大小上限（MB）",
-        "trusted_proxies": "",
-        "ansi_terminal_colors": "",
-        "ansi_terminal_prefix_colors": "",
-        "terminal_clickable_links": ""
+        "trusted_proxies": "受信任的 Proxy 位址（以逗號分隔多個位址；留空則接受所有來源的標頭）",
+        "ansi_terminal_colors": "顯示伺服器原有的終端機色彩（ANSI）",
+        "ansi_terminal_prefix_colors": "時間戳記前綴維持使用 Crafty 的記錄等級色彩",
+        "terminal_clickable_links": "讓伺服器終端機中的連結可供點選"
     },
     "credits": {
         "developmentTeam": "開發團隊",
@@ -289,9 +289,9 @@
         "start-error": "伺服器 {} 啟動失敗，錯誤代碼：{}",
         "superError": "您必須是超級使用者才能執行此操作。",
         "terribleFailure": "發生嚴重錯誤！",
-        "hytaleAuthExpired": "",
-        "hytaleAuthNotCompleted": "",
-        "hytaleDownloadFailed": ""
+        "hytaleAuthExpired": "Hytale 下載失敗，因為儲存的登入資訊已過期且無法更新。請重試以重新登入。",
+        "hytaleAuthNotCompleted": "Hytale 登入尚未完成，因此已取消下載。請重試並依照驗證連結的指示完成登入。",
+        "hytaleDownloadFailed": "Hytale 下載失敗。請查看伺服器終端機與 Crafty 記錄以取得詳細資訊。"
     },
     "footer": {
         "allRightsReserved": "保留所有權利",
@@ -568,13 +568,13 @@
         "update": "更新伺服器",
         "yesDelete": "是，刪除",
         "yesDeleteFiles": "是，刪除檔案",
-        "pingMode": "",
-        "pingModeAuto": "",
-        "pingModeDesc": "",
-        "pingModeJava": "",
-        "pingModeNethernet": "",
-        "pingModeNitrado": "",
-        "pingModeRaknet": ""
+        "pingMode": "統計資料查詢模式",
+        "pingModeAuto": "自動（依伺服器類型）",
+        "pingModeDesc": "Crafty 用來查詢伺服器統計資料的通訊協定",
+        "pingModeJava": "Java 版（TCP 狀態查詢）",
+        "pingModeNethernet": "基岩版 NetherNet（HTTP）",
+        "pingModeNitrado": "Hytale（Nitrado 查詢外掛程式）",
+        "pingModeRaknet": "基岩版 RakNet（UDP）"
     },
     "serverConfigHelp": {
         "desc": "您可以在此變更伺服器設定",
@@ -606,7 +606,7 @@
         "schedule": "排程",
         "serverDetails": "伺服器詳細資訊",
         "terminal": "終端機",
-        "logFile": ""
+        "logFile": "Log檔案"
     },
     "serverFiles": {
         "cancel": "取消",
@@ -669,7 +669,7 @@
         "bannedPlayers": "已封鎖的玩家",
         "loadingBannedPlayers": "正在載入已封鎖的玩家",
         "players": "玩家",
-        "reasonPrompt": ""
+        "reasonPrompt": "原因（選填）"
     },
     "serverScheduleConfig": {
         "backup": "備份伺服器",
@@ -763,10 +763,10 @@
         "stop": "停止",
         "stopScroll": "停止自動捲動",
         "updating": "正在更新……",
-        "externalLinkCancel": "",
-        "externalLinkMsg": "",
-        "externalLinkOpen": "",
-        "externalLinkTitle": ""
+        "externalLinkCancel": "取消",
+        "externalLinkMsg": "此連結來自伺服器的輸出內容，將開啟 Crafty 以外的網站。請確認您信任此連結後再繼續。",
+        "externalLinkOpen": "開啟連結",
+        "externalLinkTitle": "即將離開 Crafty"
     },
     "serverUpdate": {
         "monitorUpdate": "有新版本時通知",
@@ -923,8 +923,8 @@
         "userName": " 必須是字串、全部使用小寫，且長度介於 4 至 20 個字元之間",
         "imageTooLarge": "圖片太大。上傳大小上限為 {} MB。",
         "invalidImageType": "檔案類型無效。請上傳圖片（PNG、JPG、GIF、WebP、BMP 或 TIFF）。",
-        "sessionOnly": "",
-        "sessionOnlyCredentials": ""
+        "sessionOnly": "權限錯誤：API 金鑰無法管理 API 金鑰。請登入面板，或使用從 /api/v2/auth/login 取得的工作階段權杖。",
+        "sessionOnlyCredentials": "權限錯誤：API 金鑰無法變更其所屬帳號的密碼、密碼登入設定、MFA 或通行金鑰。請登入面板，或使用從 /api/v2/auth/login 取得的工作階段權杖。"
     },
     "webhooks": {
         "areYouSureDel": "確定要刪除此 Webhook 嗎？",
