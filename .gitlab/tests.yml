@@ -11,8 +11,6 @@
   parallel:
     matrix:
       # Keep in sync with sonar.python.version in sonar-project.properties.
-      - PYTHON_VERSION: "3.10"
-        PYTHON_IMAGE: "python:3.10-trixie"
       - PYTHON_VERSION: "3.11"
         PYTHON_IMAGE: "python:3.11-trixie"
       - PYTHON_VERSION: "3.12"
@@ -115,10 +113,10 @@ crafty-startup-healthcheck:
   script:
     - pytest
 
-unit:py310:coverage:
+unit:py311:coverage:
   extends: .test_template
   variables:
-    PYTHON_VERSION: "3.10"
+    PYTHON_VERSION: "3.11"
   script:
     - pytest --cov=app --cov-report term --cov-report xml:coverage.xml
   artifacts:
@@ -131,11 +129,6 @@ unit:py310:coverage:
     when: always
     expire_in: 1 week
   coverage: '/TOTAL\s+\d+\s+\d+\s+(\d+%)/'
-
-unit:py311:
-  extends: .test_template
-  variables:
-    PYTHON_VERSION: "3.11"
 
 unit:py312:
   extends: .test_template
@@ -161,7 +154,7 @@ sonarcloud-check:
   tags:
     - saas-linux-medium-amd64
   needs:
-    - job: unit:py310:coverage
+    - job: unit:py311:coverage
       artifacts: true
   rules:
     - if: "$SONAR_TOKEN == null"
