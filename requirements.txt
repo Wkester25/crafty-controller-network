@@ -16,7 +16,7 @@ peewee==3.13
 packaging==24.2
 pillow==13.0.0
 prometheus-client==0.17.1
-psutil==5.9.5
+psutil==5.9.6
 pyjwt==2.15.0
 pyotp==2.9.0
 webauthn==2.0.0
