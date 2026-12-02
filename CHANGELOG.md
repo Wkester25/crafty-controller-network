@@ -3,7 +3,7 @@
 ### New features
 TBD
 ### Bug fixes
-TBD
+- Bump Crafty deps to resolve upstream CVEs ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1124))
 ### Tweaks
 TBD
 <br><br>
