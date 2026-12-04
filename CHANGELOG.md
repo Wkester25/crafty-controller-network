@@ -4,6 +4,7 @@
 TBD
 ### Bug fixes
 - Bump Crafty deps to resolve upstream CVEs ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1124))
+- Fall back to English for empty translation strings ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1131))
 ### Tweaks
 - Add Shared Test Fixtures and Update Contributing Policy ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1125))
 <br><br>
