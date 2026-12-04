@@ -5,7 +5,7 @@ TBD
 ### Bug fixes
 - Bump Crafty deps to resolve upstream CVEs ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1124))
 ### Tweaks
-TBD
+- Add Shared Test Fixtures and Update Contributing Policy ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1125))
 <br><br>
 
 ## --- [4.11.1] - 2026/11/18
