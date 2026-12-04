@@ -7,6 +7,7 @@ TBD
 - Fall back to English for empty translation strings ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1131))
 ### Tweaks
 - Add Shared Test Fixtures and Update Contributing Policy ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1125))
+- Replace Patreon widget with a static button ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1123))
 <br><br>
 
 ## --- [4.11.1] - 2026/11/18
