@@ -41,6 +41,47 @@ If you're feeling inclined and want to help us with our workload you can have a 
 > 🧑‍🎓 If you are using **VSCODE** you can follow this [handy dandy tiny guide](https://marcobelo.medium.com/setting-up-python-black-on-visual-studio-code-5318eba4cd00) on how to setup formatting on save.<br>
 This will allow you to write your code without having to think about ⬛**black**, and then when you press `ctrl+s` black will immediately format your code!
 
+6. Add or update tests for the code you changed. See [Testing](#testing) below.
+
+
+### Testing
+
+All code changes should include new or updated tests where applicable. Tests help prevent regressions and ensure Crafty continues working as expected.
+
+#### Running tests
+
+Run tests from the repository root:
+
+```bash
+pip3 install pytest pytest-cov
+pytest
+```
+
+To check test coverage and identify untested code:
+
+```bash
+pytest --cov=app --cov-report=term-missing
+```
+
+Tests run automatically in CI for every merge request. Coverage results are available in the `unit:py310:coverage` job.
+
+#### Writing tests
+
+- **Location:** Place tests under `tests/`, following the same directory structure as `app/`. For example, tests for `app/classes/models/users.py` belong in `tests/classes/models/test_users.py`.
+- **Existing tests:** Extend existing test files when possible rather than creating duplicates.
+- **Naming:** Use descriptive names that identify the behavior being tested, such as `test_api_key_cannot_create_a_key`. Avoid issue or merge request numbers.
+- **Fixtures:** Use the shared fixtures in `tests/conftest.py` for common setup, including database access, users, servers, controllers, and API requests. See `tests/classes/web/api/test_user_api_keys.py` for examples.
+- **Mocks:** Prefer testing real application code using the provided fixtures. Use mocks or `monkeypatch` only when necessary to isolate external dependencies, such as network services, operating system features, or game server processes. Do not mock the functionality being tested.
+- **Isolation:** Use `tmp_path` for temporary files instead of modifying `app/config`. Tests must be independent and pass regardless of execution order.
+- **Coverage:** Test both successful operations and expected failures, particularly for permissions, authentication, and input validation.
+
+If multiple tests require the same setup, consider adding a reusable fixture to `tests/conftest.py`.
+
+#### Expectations
+
+New features and bug fixes should include tests covering the relevant behavior. Bug fixes should include a regression test that would have caught the original issue.
+
+Before submitting a merge request, run the relevant tests and verify they pass.
 
 ### Commit your update
 
