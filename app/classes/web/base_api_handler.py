@@ -35,6 +35,27 @@ def _parse_json_integer(value: str):
     return _parse_finite_float(value)
 
 
+def _validate_json_structure(data):
+    """Validate Unicode and nesting iteratively before schema validation."""
+    pending = [(data, 0)]
+    while pending:
+        value, depth = pending.pop()
+        if isinstance(value, str):
+            value.encode("utf-8")
+            continue
+        if not isinstance(value, (dict, list)):
+            continue
+        if depth >= 128:
+            raise ValueError("JSON nesting exceeds 128 levels")
+        if isinstance(value, dict):
+            for key in value:
+                key.encode("utf-8")
+            children = value.values()
+        else:
+            children = value
+        pending.extend((item, depth + 1) for item in children)
+
+
 class BaseApiHandler(BaseHandler):
     # {{{ Disable XSRF protection on API routes
     def check_xsrf_cookie(self) -> None:
@@ -233,22 +254,7 @@ class BaseApiHandler(BaseHandler):
                 parse_float=_parse_finite_float,
                 parse_int=_parse_json_integer,
             )
-            # Iterative validation avoids another recursion limit while checking
-            # escaped Unicode and nesting before schema validation or mutation.
-            pending = [(data, 0)]
-            while pending:
-                value, depth = pending.pop()
-                if isinstance(value, str):
-                    value.encode("utf-8")
-                elif isinstance(value, (dict, list)):
-                    if depth >= 128:
-                        raise ValueError("JSON nesting exceeds 128 levels")
-                    if isinstance(value, dict):
-                        for key, item in value.items():
-                            key.encode("utf-8")
-                            pending.append((item, depth + 1))
-                    else:
-                        pending.extend((item, depth + 1) for item in value)
+            _validate_json_structure(data)
         except (ValueError, RecursionError) as error:
             # UnicodeDecodeError/UnicodeEncodeError also inherit ValueError.
             self.finish_json(
