@@ -1,9 +1,10 @@
+import json
 import logging
+import math
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from typing import Awaitable, Callable, Optional
 import aiofiles
-import orjson
 from jsonschema import ValidationError, validate
 from tornado.iostream import StreamClosedError
 from app.classes.models.crafty_permissions import EnumPermissionsCrafty
@@ -11,6 +12,27 @@ from app.classes.web.base_handler import BaseHandler
 
 logger = logging.getLogger(__name__)
 executor = ThreadPoolExecutor(max_workers=4)
+
+
+def _reject_json_constant(value: str):
+    """Reject the non-standard NaN and Infinity tokens accepted by json."""
+    raise ValueError(f"Unsupported JSON number: {value}")
+
+
+def _parse_finite_float(value: str) -> float:
+    """Reject exponent overflow as well as explicit non-finite constants."""
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError("JSON number is outside the finite float range")
+    return number
+
+
+def _parse_json_integer(value: str):
+    """Keep the previous parser's 64-bit integers and finite-float fallback."""
+    number = int(value)
+    if -(1 << 63) <= number < (1 << 64):
+        return number
+    return _parse_finite_float(value)
 
 
 class BaseApiHandler(BaseHandler):
@@ -196,6 +218,50 @@ class BaseApiHandler(BaseHandler):
             return True
         return self.require_session_auth(auth_data, "sessionOnlyCredentials")
 
+    def parse_json_body(self) -> tuple[bool, object]:
+        """Return ``(success, value)`` after parsing a UTF-8 JSON request.
+
+        Failure sends HTTP 400 INVALID_JSON. The success flag distinguishes a
+        valid JSON null from a parse error, so schema validation still runs.
+        Reject non-finite numbers, lone surrogates and containers nested more
+        than 128 levels. Duplicate keys retain the existing last-value behavior.
+        """
+        try:
+            data = json.loads(
+                self.request.body.decode("utf-8"),
+                parse_constant=_reject_json_constant,
+                parse_float=_parse_finite_float,
+                parse_int=_parse_json_integer,
+            )
+            # Iterative validation avoids another recursion limit while checking
+            # escaped Unicode and nesting before schema validation or mutation.
+            pending = [(data, 0)]
+            while pending:
+                value, depth = pending.pop()
+                if isinstance(value, str):
+                    value.encode("utf-8")
+                elif isinstance(value, (dict, list)):
+                    if depth >= 128:
+                        raise ValueError("JSON nesting exceeds 128 levels")
+                    if isinstance(value, dict):
+                        for key, item in value.items():
+                            key.encode("utf-8")
+                            pending.append((item, depth + 1))
+                    else:
+                        pending.extend((item, depth + 1) for item in value)
+        except (ValueError, RecursionError) as error:
+            # UnicodeDecodeError/UnicodeEncodeError also inherit ValueError.
+            self.finish_json(
+                400,
+                {
+                    "status": "error",
+                    "error": "INVALID_JSON",
+                    "error_data": str(error),
+                },
+            )
+            return False, None
+        return True, data
+
     def load_and_validate(self, schema: dict):
         """Parse the JSON request body and validate it against ``schema``.
 
@@ -210,14 +276,9 @@ class BaseApiHandler(BaseHandler):
         Returns:
             Optional[object]: The validated request body, or ``None`` on failure.
         """
-        try:
-            data = orjson.loads(self.request.body)
-        except orjson.JSONDecodeError as e:
-            self.finish_json(
-                400,
-                {"status": "error", "error": "INVALID_JSON", "error_data": str(e)},
-            )
-            return None
+        valid_json, data = self.parse_json_body()
+        if not valid_json:
+            return
         try:
             validate(data, schema)
         except ValidationError as e:

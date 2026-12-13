@@ -1,7 +1,6 @@
 import os
 import json
 from jsonschema import ValidationError, validate
-import orjson
 from playhouse.shortcuts import model_to_dict
 from app.classes.helpers.file_helpers import FileHelpers
 from app.classes.web.base_api_handler import BaseApiHandler
@@ -318,13 +317,9 @@ class ApiCraftyConfigIndexHandler(BaseApiHandler):
         if not self.require_superuser(auth_data):
             return
 
-        try:
-            data = orjson.loads(self.request.body)
-        except orjson.JSONDecodeError as why:
-            return self.finish_json(
-                400,
-                {"status": "error", "error": "INVALID_JSON", "error_data": str(why)},
-            )
+        valid_json, data = self.parse_json_body()
+        if not valid_json:
+            return
 
         try:
             validate(data, config_json_schema)
@@ -394,12 +389,9 @@ class ApiCraftyCustomizeIndexHandler(BaseApiHandler):
         if not self.require_superuser(auth_data):
             return
 
-        try:
-            data = orjson.loads(self.request.body)
-        except orjson.JSONDecodeError as e:
-            return self.finish_json(
-                400, {"status": "error", "error": "INVALID_JSON", "error_data": str(e)}
-            )
+        valid_json, data = self.parse_json_body()
+        if not valid_json:
+            return
 
         try:
             validate(data, customize_json_schema)

@@ -1,7 +1,6 @@
 import logging
 
 from jsonschema import ValidationError, validate
-import orjson
 from app.classes.models.crafty_permissions import EnumPermissionsCrafty
 from app.classes.web.base_api_handler import BaseApiHandler
 
@@ -942,12 +941,9 @@ class ApiServersIndexHandler(BaseApiHandler):
                 },
             )
 
-        try:
-            data = orjson.loads(self.request.body)
-        except orjson.JSONDecodeError as e:
-            return self.finish_json(
-                400, {"status": "error", "error": "INVALID_JSON", "error_data": str(e)}
-            )
+        valid_json, data = self.parse_json_body()
+        if not valid_json:
+            return
         try:
             validate(data, new_server_schema)
         except ValidationError as why:
