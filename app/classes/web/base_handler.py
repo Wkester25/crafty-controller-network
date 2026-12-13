@@ -2,13 +2,13 @@ import logging
 import ipaddress
 import re
 import typing as t
-import orjson
 import nh3
 import tornado.web
 
 from app.classes.models.crafty_permissions import EnumPermissionsCrafty
 from app.classes.models.server_permissions import EnumPermissionsServer
 from app.classes.models.users import ApiKeys
+from app.classes.helpers.json_helpers import encode_json_response
 from app.classes.helpers.helpers import Helpers
 from app.classes.helpers.file_helpers import FileHelpers
 from app.classes.helpers.embed_helpers import build_embed_meta
@@ -445,4 +445,4 @@ class BaseHandler(tornado.web.RequestHandler):
     def finish_json(self, status: int, data: t.Dict[str, t.Any]):
         self.set_status(status)
         self.set_header("Content-Type", "application/json")
-        self.finish(orjson.dumps(data))
+        self.finish(encode_json_response(data))
