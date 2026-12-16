@@ -63,7 +63,7 @@ To check test coverage and identify untested code:
 pytest --cov=app --cov-report=term-missing
 ```
 
-Tests run automatically in CI for every merge request. Coverage results are available in the `unit:py310:coverage` job.
+Tests run automatically in CI for every merge request. Coverage results are available in the `unit:py311:coverage` job.
 
 #### Writing tests
 
