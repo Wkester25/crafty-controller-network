@@ -1,7 +1,5 @@
 # Changelog
-## --- [4.11.2] - 2026/TBD
-### New features
-TBD
+## --- [4.11.2] - 2026/12/16
 ### Bug fixes
 - Bump Crafty deps to resolve upstream CVEs ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1124))
 - Fall back to English for empty translation strings ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1131))
