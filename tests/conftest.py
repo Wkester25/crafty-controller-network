@@ -199,7 +199,9 @@ class ApiClient:
         extra = {"token_id": api_key.token_id} if api_key else {}
         return self._controller.authentication.generate(user_id, extra)
 
-    def request(self, method, path, *, token=None, body=None) -> ApiResponse:
+    def request(
+        self, method, path, *, token=None, body=None, raw_body=None
+    ) -> ApiResponse:
         """Send one request and wait for the response.
 
         Args:
@@ -207,17 +209,25 @@ class ApiClient:
             path (str): The path, starting with ``/api/v2``.
             token (Optional[str]): A bearer token from ``token``.
             body (Optional[dict]): A JSON body.
+            raw_body (Optional[bytes]): Exact bytes, for invalid request tests.
 
         Returns:
             ApiResponse: The status code and decoded JSON body.
         """
+        if body is not None and raw_body is not None:
+            raise ValueError("Use either body or raw_body")
+        request_body = (
+            raw_body
+            if raw_body is not None
+            else (None if body is None else json.dumps(body))
+        )
         headers = {"Authorization": f"Bearer {token}"} if token else {}
         response = self._loop.run_until_complete(
             self._client.fetch(
                 self._base_url + path,
                 method=method,
                 headers=headers,
-                body=None if body is None else json.dumps(body),
+                body=request_body,
                 allow_nonstandard_methods=True,
                 raise_error=False,
             )
