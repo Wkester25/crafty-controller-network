@@ -243,7 +243,10 @@
         "superError": "Bu işlemi tamamlamak için süper kullanıcı olmanız gerekir.",
         "terribleFailure": "Ne Korkunç Bir Hata!",
         "duplicateId": "Talep tokenleri yalnızca session_id veya token_id belirtmelidir, her ikisini birden belirtmemelidir.",
-        "experimental": "Bu kaynağa erişmek için deneysel özellikleri etkinleştirmeniz gerekir"
+        "experimental": "Bu kaynağa erişmek için deneysel özellikleri etkinleştirmeniz gerekir",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": ""
     },
     "footer": {
         "allRightsReserved": "Tüm hakları saklıdır",
@@ -455,7 +458,14 @@
         "timeoutExplain2": "komutunu çalıştırdıktan sonra sunucuyu kapatmaya zorlamadan önce sunucunuzun kapanmasını ne kadar bekleyeceği.",
         "update": "Sunucuyu Güncelle",
         "yesDelete": "Evet, sil",
-        "yesDeleteFiles": "Evet, dosyaları sil"
+        "yesDeleteFiles": "Evet, dosyaları sil",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "Sunucunuzun konfigürasyonu buradan değiştirebilirsiniz",
@@ -486,7 +496,8 @@
         "reset": "Kaydırmayı Sıfırla",
         "schedule": "Zamanlama",
         "serverDetails": "Sunucu Detayları",
-        "terminal": "Terminal"
+        "terminal": "Terminal",
+        "logFile": ""
     },
     "serverFiles": {
         "clickUpload": "Dosyalarınızı seçmek için buraya tıklayın",
@@ -543,7 +554,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "Yasaklanmış Oyuncular",
         "loadingBannedPlayers": "Yasaklanmış Oyuncular Yükleniyor",
-        "players": "Oyuncular"
+        "players": "Oyuncular",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "Sunucuyu Yedekle",
@@ -636,7 +648,11 @@
         "starting": "Gecikmeli Başlangıç",
         "stop": "Durdur",
         "stopScroll": "Otomatik Kaydırmayı Durdur",
-        "updating": "Güncelleniyor..."
+        "updating": "Güncelleniyor...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "Sunucunuzun mutlak konumu",
@@ -786,7 +802,9 @@
         "passProp": "Şifre en az 8 karakterden oluşan bir dize olmalıdır.",
         "typeEpoch": "bir epoch değeri olmalıdır",
         "imageTooLarge": "Resim çok büyük. Maksimum yükleme boyutu {} MB'dir.",
-        "invalidImageType": "Geçersiz dosya türü. Lütfen bir resim yükleyin (PNG, JPG, GIF, WebP, BMP veya TIFF)."
+        "invalidImageType": "Geçersiz dosya türü. Lütfen bir resim yükleyin (PNG, JPG, GIF, WebP, BMP veya TIFF).",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": ""
     },
     "webhooks": {
         "areYouSureDel": "Bu webhooku silmek istediğinizden emin misiniz?",
@@ -879,7 +897,11 @@
         "enable_passkey_auth": "Geçiş anahtarı (WebAuthn) kimlik doğrulamasını etkinleştir",
         "sampling_fallback_divisor": "Yedek örnekleme bölücü (son kademe dışındaki zaman aralıkları için kullanılır)",
         "sampling_tiers": "Grafik verisi örnekleme kademeleri (zaman aralığı başına veri noktası yoğunluğunu kontrol eder)",
-        "max_image_upload_size_mb": "Logo ve arka plan gibi panel resimlerinin yüklenmesi için izin verilen maksimum boyut (MB)"
+        "max_image_upload_size_mb": "Logo ve arka plan gibi panel resimlerinin yüklenmesi için izin verilen maksimum boyut (MB)",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": ""
     },
     "serverFilesEditor": {
         "saved": "Kaydedildi",

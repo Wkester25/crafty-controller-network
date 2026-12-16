@@ -66,7 +66,32 @@
         "pageTitle": "หน้าเข้าสู่ระบบที่กำหนดเอง",
         "preview": "ดูตัวอย่าง",
         "select": "เลือก",
-        "selectImage": "เลือกรูปภาพ"
+        "selectImage": "เลือกรูปภาพ",
+        "embedDescriptionField": "",
+        "embedEnabled": "",
+        "embedHelp": "",
+        "embedImageDefault": "",
+        "embedImageSelect": "",
+        "embedImageUpload": "",
+        "embedTitle": "",
+        "embedTitleField": "",
+        "embedUploadNew": "",
+        "imageDeleted": "",
+        "logoChooseExisting": "",
+        "logoDefault": "",
+        "logoFull": "",
+        "logoSquare": "",
+        "logoUploadNew": "",
+        "logosTitle": "",
+        "nothingToDelete": "",
+        "recommendedSize": "",
+        "unsavedChanges": "",
+        "uploadImage": "",
+        "backgroundChooseExisting": "",
+        "backgroundUploadNew": "",
+        "changeApplied": "",
+        "embedChooseExisting": "",
+        "embedColorField": ""
     },
     "dashboard": {
         "actions": "การดำเนินการ",
@@ -114,7 +139,14 @@
         "stop": "หยุดการทำงาน",
         "storage": "พื้นที่จัดเก็บ",
         "version": "เวอร์ชั่น",
-        "welcome": "ยินดีต้อนรับสู่ Crafty Controller"
+        "welcome": "ยินดีต้อนรับสู่ Crafty Controller",
+        "columnSettings": "",
+        "port": "",
+        "serverIcon": "",
+        "stopAll": "",
+        "stopAllConfirm": "",
+        "stopAllServers": "",
+        "stoppingServers": ""
     },
     "datatables": {
         "i18n": {
@@ -210,7 +242,11 @@
         "start-error": "เซิร์ฟเวอร์ {} ไม่สามารถเริ่มต้นได้เนื่องจากรหัสข้อผิดพลาด: {}",
         "superError": "คุณต้องเป็น Super User จึงจะดำเนินการนี้ได้",
         "terribleFailure": "นี่มันเป็นความล้มเหลวครั้งยิ่งใหญ่!",
-        "duplicateId": "การร้องขอโทเค็นจะต้องระบุ session_id หรือ token_id เท่านั้น ไม่ใช่ทั้งสองอย่าง"
+        "duplicateId": "การร้องขอโทเค็นจะต้องระบุ session_id หรือ token_id เท่านั้น ไม่ใช่ทั้งสองอย่าง",
+        "experimental": "",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": ""
     },
     "footer": {
         "allRightsReserved": "สงวนลิขสิทธิ์ทั้งหมด",
@@ -235,7 +271,9 @@
         "cooldown": "กำลังใช้งานการคูลดาวน์ ลองอีกครั้งใน",
         "totpSelect": "แอปตรวจสอบสิทธิ์",
         "passwordRecovery": "กู้คืนรหัสผ่าน",
-        "accountDisabled": "บัญชีผู้ใช้ของคุณถูกปิดใช้งานโดยผู้ดูแลระบบ โปรดติดต่อผู้ดูแลระบบของคุณสำหรับรายละเอียดเพิ่มเติม"
+        "accountDisabled": "บัญชีผู้ใช้ของคุณถูกปิดใช้งานโดยผู้ดูแลระบบ โปรดติดต่อผู้ดูแลระบบของคุณสำหรับรายละเอียดเพิ่มเติม",
+        "signInWithPasskey": "",
+        "orSeparator": ""
     },
     "notify": {
         "activityLog": "บันทึกกิจกรรม",
@@ -420,7 +458,14 @@
         "timeoutExplain2": "คำสั่งก่อนที่จะบังคับให้กระบวนการหยุดทำงาน",
         "update": "อัปเดตการดำเนินการ",
         "yesDelete": "ใช่, ลบ",
-        "yesDeleteFiles": "ใช่, ลบไฟล์"
+        "yesDeleteFiles": "ใช่, ลบไฟล์",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "ที่นี่คุณสามารถเปลี่ยนการตั้งค่าเซิร์ฟเวอร์ของคุณได้",
@@ -451,7 +496,8 @@
         "reset": "รีเซ็ตการเลื่อน",
         "schedule": "กำหนดการ",
         "serverDetails": "รายละเอียดเซิร์ฟเวอร์",
-        "terminal": "เทอร์มินัล"
+        "terminal": "เทอร์มินัล",
+        "logFile": ""
     },
     "serverFiles": {
         "clickUpload": "คลิกที่นี่เพื่อเลือกไฟล์ของคุณ",
@@ -491,7 +537,14 @@
         "move": "ย้าย",
         "moving": "กำลังย้าย",
         "name": "ชื่อ",
-        "options": "ตัวเลือก"
+        "options": "ตัวเลือก",
+        "changeConflict": "",
+        "operationStatus": "",
+        "overwrite": "",
+        "permissions": "",
+        "repull": "",
+        "serverModified": "",
+        "type": ""
     },
     "serverMetrics": {
         "resetZoom": "รีเซ็ตการซูม",
@@ -501,7 +554,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "ผู้เล่นที่ถูกแบน",
         "loadingBannedPlayers": "กำลังโหลดผู้เล่นที่ถูกแบน",
-        "players": "ผู้เล่น"
+        "players": "ผู้เล่น",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "สำรองข้อมูลเซิร์ฟเวอร์",
@@ -558,7 +612,12 @@
         "no-schedule": "ขณะนี้ไม่มีกำหนดการสำหรับเซิร์ฟเวอร์นี้ หากต้องการเริ่มต้น คลิก",
         "scheduledTasks": "งานที่กำหนดเวลาไว้",
         "yes": "ใช่",
-        "backupPol": "นโยบายการสำรองข้อมูล"
+        "backupPol": "นโยบายการสำรองข้อมูล",
+        "runNow": "",
+        "runNowTitle": "",
+        "confirmRunNow": "",
+        "cascadeChildren": "",
+        "taskQueued": ""
     },
     "serverStats": {
         "cpuUsage": "การใช้งานซีพียู",
@@ -589,7 +648,11 @@
         "starting": "ชะลอการเริ่มต้น",
         "stop": "หยุด",
         "stopScroll": "หยุดการเลื่อนอัตโนมัติ",
-        "updating": "กำลังอัปเดต..."
+        "updating": "กำลังอัปเดต...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "เส้นทางที่แน่นอนไปยังเซิร์ฟเวอร์ของคุณ",
@@ -636,7 +699,13 @@
         "unsupported": "Crafty ไม่รองรับ Minecraft เวอร์ชั่นต่ำกว่า 1.8 คุณยังสามารถติดตั้งได้ ผลลัพธ์จะแตกต่างกันออกไป",
         "uploadButton": "อัปโหลด",
         "uploadZip": "อัปโหลดไฟล์ซิปสำหรับการนำเข้าเซิร์ฟเวอร์",
-        "zipPath": "เส้นทางเซิร์ฟเวอร์"
+        "zipPath": "เส้นทางเซิร์ฟเวอร์",
+        "authenticate": "",
+        "authenticateAway": "",
+        "experimental": "",
+        "experimentalFeature": "",
+        "plugins": "",
+        "zipError": ""
     },
     "sidebar": {
         "contribute": "สนับสนุนเรา",
@@ -703,7 +772,8 @@
         "changeUser": "เปลี่ยนชื่อผู้ใช้",
         "editTOTP": "แก้ไข MFA ของผู้ใช้",
         "totpIdReq": "จำเป็นต้องใช้ ID MFA สำหรับการร้องขอนี้",
-        "selfDisable": "คุณไม่สามารถปิดใช้งานบัญชีของคุณเองได้"
+        "selfDisable": "คุณไม่สามารถปิดใช้งานบัญชีของคุณเองได้",
+        "passkeyHeader": ""
     },
     "validators": {
         "roleManager": "ผู้จัดการบทบาทต้องเป็นประเภทจำนวนเต็ม (ID ผู้จัดการ) หรือเป็น None",
@@ -729,7 +799,12 @@
         "totp": "รหัส MFA ต้องเป็นตัวเลข 6 หลัก",
         "additionalProperties": "ไม่อนุญาตให้ส่งผ่านคุณสมบัติเพิ่มเติม",
         "mfaName": "ข้อมูลที่ป้อนต้องเป็นประเภทสตริงและมีอย่างน้อย 3 ตัวอักษรสำหรับคุณสมบัติ",
-        "passProp": "รหัสผ่านต้องเป็นสตริงที่มีความยาวอย่างน้อย 8 ตัวอักษร"
+        "passProp": "รหัสผ่านต้องเป็นสตริงที่มีความยาวอย่างน้อย 8 ตัวอักษร",
+        "imageTooLarge": "",
+        "invalidImageType": "",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": "",
+        "typeEpoch": ""
     },
     "webhooks": {
         "areYouSureDel": "คุณแน่ใจหรือไม่ว่าต้องการลบ Webhook นี้?",
@@ -816,6 +891,66 @@
         "security": "ความปลอดภัย",
         "superMFA": "กำหนดให้ผู้ใช้ระดับสูง (superusers) ต้องเปิดใช้การยืนยันตัวตนหลายขั้นตอน (MFA)",
         "experimental": "เปิดใช้งานฟีเจอร์ในขั้นทดลอง",
-        "time_range_presets": "ค่าขอบเขตเวลาที่ตั้งไว้ล่วงหน้า สำหรับตัวเลือกวันที่ของตัวชี้วัด"
+        "time_range_presets": "ค่าขอบเขตเวลาที่ตั้งไว้ล่วงหน้า สำหรับตัวเลือกวันที่ของตัวชี้วัด",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": "",
+        "sampling_tiers": "",
+        "sampling_fallback_divisor": "",
+        "enable_passkey_auth": "",
+        "passkey_rp_name": "",
+        "silent_notif_fields": "",
+        "max_image_upload_size_mb": ""
+    },
+    "passkey": {
+        "title": "",
+        "passkeyTitle": "",
+        "addNew": "",
+        "newPasskey": "",
+        "newName": "",
+        "registerTitle": "",
+        "defaultName": "",
+        "name": "",
+        "deviceType": "",
+        "createdAt": "",
+        "lastUsed": "",
+        "actions": "",
+        "delete": "",
+        "deleteConfirm": "",
+        "yes": "",
+        "no": "",
+        "singleDevice": "",
+        "multiDevice": "",
+        "backedUp": "",
+        "never": "",
+        "disabled": "",
+        "browserNotSupported": "",
+        "cancelled": "",
+        "insecureContext": "",
+        "registrationFailed": "",
+        "registrationSuccess": "",
+        "success": "",
+        "disablePasswordAuth": "",
+        "disablePasswordAuthDesc": "",
+        "disablePasswordAuthWarning": "",
+        "requiresPasskey": "",
+        "passwordAuthDisabled": "",
+        "deleteFailed": "",
+        "updateFailed": "",
+        "verificationFailed": "",
+        "loginFailed": "",
+        "authFailed": ""
+    },
+    "serverFilesEditor": {
+        "saved": "",
+        "save": "",
+        "unsavedChanges": ""
+    },
+    "serverUpdate": {
+        "monitorUpdate": "",
+        "newVersion": "",
+        "updateCtr": "",
+        "upToDate": ""
     }
 }

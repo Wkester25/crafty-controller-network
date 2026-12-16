@@ -1,5 +1,4 @@
 from jsonschema import ValidationError, validate
-import orjson
 from playhouse.shortcuts import model_to_dict
 from app.classes.web.base_api_handler import BaseApiHandler
 
@@ -67,13 +66,9 @@ class ApiCraftyConfigServerDirHandler(BaseApiHandler):
         if self.helper.is_env_docker():
             raise NotImplementedError
 
-        try:
-            data = orjson.loads(self.request.body)
-        except orjson.JSONDecodeError as why:
-            return self.finish_json(
-                400,
-                {"status": "error", "error": "INVALID_JSON", "error_data": str(why)},
-            )
+        valid_json, data = self.parse_json_body()
+        if not valid_json:
+            return
 
         try:
             validate(data, server_dir_schema)

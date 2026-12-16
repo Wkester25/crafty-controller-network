@@ -178,7 +178,7 @@
         "contact": "Neem contact op met Crafty Control Support via Discord",
         "embarassing": "Oh, oeps, dit is gÃªnant.",
         "error": "Error!",
-        "eulaAgree": "Stem je in met de EULA?",
+        "eulaAgree": "Stem je hiermee in?",
         "eulaMsg": "Je moet instemmen met de ",
         "eulaTitle": "Instemmen met de EULA",
         "hereIsTheError": "Hier is de error",
@@ -204,7 +204,10 @@
         "return": "Terugkeren naar Dashboard",
         "superError": "Je moet supergebruiker zijn om deze actie te voltooien.",
         "duplicateId": "Verzoektokens moeten alleen session_id of token_id specificeren, niet beide.",
-        "experimental": "Je moet experimentele instellingen inschakelen om toegang te krijgen tot deze bron"
+        "experimental": "Je moet experimentele instellingen inschakelen om toegang te krijgen tot deze bron",
+        "hytaleAuthExpired": "De Hytale-download is mislukt omdat de opgeslagen inloginformatie verlopen is en niet kon worden vernieuwd. Probeer opnieuw om in te loggen.",
+        "hytaleAuthNotCompleted": "Hytale-login is niet afgerond, dus de download was geannuleerd. Probeer opnieuw en volg de verificatielink.",
+        "hytaleDownloadFailed": "De Hytale-download is mislukt. Controleer de serverterminal en de Crafty-logs voor details."
     },
     "footer": {
         "allRightsReserved": "Alle rechten voorbehouden",
@@ -412,7 +415,14 @@
         "javaVersion": "Overschrijf Huidige Java Versie",
         "shutdownTimeout": "Afsluittimeout",
         "statsHint2": "Dit veranderd niet de poort van jouw server. Je moet nog steeds de poort van je server aanpassen in het configuratiebestand.",
-        "timeoutExplain2": "opdracht voordat het proces geforceerd wordt beëindigd."
+        "timeoutExplain2": "opdracht voordat het proces geforceerd wordt beëindigd.",
+        "pingMode": "Statistieken Ping-modus",
+        "pingModeAuto": "Automatisch (op basis van servertype)",
+        "pingModeDesc": "Protocol dat Crafty gebruikt om je server te vragen om statistieken",
+        "pingModeJava": "Java (TCP-status)",
+        "pingModeNethernet": "Bedrock NetherNet (HTTP)",
+        "pingModeNitrado": "Hytale (Nitrado-query plugin)",
+        "pingModeRaknet": "Bedrock RakNet (UDP)"
     },
     "serverConfigHelp": {
         "desc": "Hier kan je de configuratie van de server veranderen",
@@ -443,7 +453,8 @@
         "filter": "Logs Filteren",
         "filterList": "Gefilterde Woorden",
         "metrics": "Metrieken",
-        "reset": "Scroll Resetten"
+        "reset": "Scroll Resetten",
+        "logFile": "Logbestand"
     },
     "serverFiles": {
         "clickUpload": "Klik hier om je bestanden te selecteren",
@@ -495,7 +506,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "Verbannen spelers",
         "loadingBannedPlayers": "Verbannen spelers aan het laden",
-        "players": "Spelers"
+        "players": "Spelers",
+        "reasonPrompt": "Reden (optioneel)"
     },
     "serverScheduleConfig": {
         "backup": "Maak server back-up",
@@ -588,7 +600,11 @@
         "stopScroll": "Stop automatisch scrollen",
         "updating": "Aan het updaten...",
         "importing": "Importeren...",
-        "installing": "Installeren..."
+        "installing": "Installeren...",
+        "externalLinkCancel": "Annuleren",
+        "externalLinkMsg": "Deze link kwam van je server-output en opent een website buiten Crafty. Ga alleen door als je de link vertrouwd.",
+        "externalLinkOpen": "Open link",
+        "externalLinkTitle": "Crafty verlaten"
     },
     "serverWizard": {
         "absoluteServerPath": "Absoluut pad naar de server",
@@ -604,7 +620,7 @@
         "explainRoot": "Klik hieronder om je server's root-map in het archief te selecteren",
         "importServer": "Bestaande server importeren",
         "importServerButton": "Importeer server!",
-        "importZip": "Importeren vanuit ZIP-bestand",
+        "importZip": "Importeren vanuit ZIP-Bestand",
         "importing": "Server is aan het importeren...",
         "maxMem": "Maximum werkgeheugen",
         "minMem": "Minimum werkgeheugen",
@@ -619,7 +635,7 @@
         "selectType": "Selecteer een type",
         "selectVersion": "Selecteer een versie",
         "selectZipDir": "Selecteer de map in het archief waarvan je ons de bestanden wil laten uitpakken",
-        "serverJar": "Server JAR-bestand",
+        "serverJar": "Server Uitvoerbaar Bestand",
         "serverName": "Servernaam",
         "serverPath": "Serverpad",
         "serverPort": "Serverpoort",
@@ -771,7 +787,9 @@
         "passProp": "Wachtwoord moet tekst zijn met een minimale lengte van 8 karakters.",
         "typeEpoch": "moet een epoch-waarde zijn",
         "invalidImageType": "Onjuiste bestandstype. Gelieve een afbeelding uploaden (PNG, JPG, GIF, WebP, BMP of TIFF).",
-        "imageTooLarge": "Afbeelding is te groot. De maximum uploadgrootte is {} MB."
+        "imageTooLarge": "Afbeelding is te groot. De maximum uploadgrootte is {} MB.",
+        "sessionOnly": "Permissiefoutmelding: API-sleutels kunnen geen API-sleutels beheren. Log in op het paneel, of gebruik een sessietoken van /api/v2/auth/login.",
+        "sessionOnlyCredentials": "Permissiefoutmelding: API-sleutels kunnen niet het wachtwoord, wachtwoord-inloginstellingen, MFA of passkeys van hun eigen account wijzigen. Log in op het paneel, of gebruik een sessietoken van /api/v2/auth/login."
     },
     "serverMetrics": {
         "zoomHint1": "Om in te zoomen op de grafiek, houdt je de shift-toets ingedrukt en gebruik je vervolgens je scrollwiel.",
@@ -879,7 +897,11 @@
         "enable_passkey_auth": "Passkey-authenticatie (WebAuthn) inschakelen",
         "passkey_rp_name": "Passkey-vertrouwende partijnaam (weergegeven in prompts van de authenticator)",
         "silent_notif_fields": "Gebruikersvelden dat stilletjes wijzigingen bijhouden in het logboek (geen notificatie-popup)",
-        "max_image_upload_size_mb": "Maximale grootte toegestaan voor afbeeldingsuploads via het paneel, zoals voor logo's en achtergronden (MB)"
+        "max_image_upload_size_mb": "Maximale grootte toegestaan voor afbeeldingsuploads via het paneel, zoals voor logo's en achtergronden (MB)",
+        "trusted_proxies": "Vertrouwde proxyadressen (lijst met tekenreeksen, gescheiden door komma's) - (laat leeg om headers van alle adressen te accepteren)",
+        "ansi_terminal_colors": "Toon de server's eigen terminalkleuren (ANSI)",
+        "ansi_terminal_prefix_colors": "Crafty's kleuren voor logniveau behouden op de tijdstempelvoorvoegsel",
+        "terminal_clickable_links": "Maak links in de serverterminal klikbaar"
     },
     "serverFilesEditor": {
         "saved": "Opgeslagen",
