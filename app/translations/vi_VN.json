@@ -73,7 +73,12 @@
         "virtual_terminal_lines": "Cho phép bao nhiêu dòng trong terminal máy chủ của bạn",
         "enable_passkey_auth": "Kích hoạt xác thực bằng mật khẩu (WebAuthn)",
         "passkey_rp_name": "Tên dựa vào Passkey (hiển thị trong lời nhắc xác thực)",
-        "silent_notif_fields": "Các trường người dùng tự động ghi lại thay đổi mà không hiển thị thông báo (không có cửa sổ bật lên)."
+        "silent_notif_fields": "Các trường người dùng tự động ghi lại thay đổi mà không hiển thị thông báo (không có cửa sổ bật lên).",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": "",
+        "max_image_upload_size_mb": ""
     },
     "credits": {
         "developmentTeam": "Nhóm phát triển",
@@ -106,7 +111,32 @@
         "pageTitle": "Trang đăng nhập tùy chỉnh",
         "preview": "Xem trước",
         "select": "Lựa chọn",
-        "selectImage": "Chọn một hình ảnh"
+        "selectImage": "Chọn một hình ảnh",
+        "backgroundChooseExisting": "",
+        "backgroundUploadNew": "",
+        "changeApplied": "",
+        "embedChooseExisting": "",
+        "embedColorField": "",
+        "embedDescriptionField": "",
+        "embedEnabled": "",
+        "embedHelp": "",
+        "embedImageDefault": "",
+        "embedImageSelect": "",
+        "embedImageUpload": "",
+        "embedTitle": "",
+        "embedTitleField": "",
+        "embedUploadNew": "",
+        "imageDeleted": "",
+        "logoChooseExisting": "",
+        "logoDefault": "",
+        "logoFull": "",
+        "logoSquare": "",
+        "logoUploadNew": "",
+        "logosTitle": "",
+        "nothingToDelete": "",
+        "recommendedSize": "",
+        "unsavedChanges": "",
+        "uploadImage": ""
     },
     "dashboard": {
         "actions": "Hành động",
@@ -258,7 +288,10 @@
         "selfHost": "Nếu bạn tự lưu trữ kho mã nguồn này, vui lòng kiểm tra địa chỉ máy chủ hoặc tham khảo hướng dẫn khắc phục sự cố của chúng tôi.",
         "start-error": "Máy chủ {} không khởi động được với mã lỗi: {}",
         "superError": "Bạn phải là người dùng có quyền quản trị cao nhất mới có thể thực hiện thao tác này.",
-        "terribleFailure": "Thật là một thất bại thảm hại!"
+        "terribleFailure": "Thật là một thất bại thảm hại!",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": ""
     },
     "footer": {
         "allRightsReserved": "Mọi quyền được bảo lưu",
@@ -534,7 +567,14 @@
         "timeoutExplain2": "lệnh trước khi nó buộc quá trình phải dừng lại.",
         "update": "Cập nhật máy chủ",
         "yesDelete": "Có, xóa",
-        "yesDeleteFiles": "Có, xóa tập tin"
+        "yesDeleteFiles": "Có, xóa tập tin",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "Đây là nơi bạn có thể thay đổi cấu hình máy chủ của mình",
@@ -565,7 +605,8 @@
         "reset": "Đặt lại cuộn",
         "schedule": "Lịch trình",
         "serverDetails": "Chi tiết máy chủ",
-        "terminal": "Terminal"
+        "terminal": "Terminal",
+        "logFile": ""
     },
     "serverFiles": {
         "cancel": "Hủy bỏ",
@@ -627,7 +668,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "Người chơi bị cấm",
         "loadingBannedPlayers": "Đang tải danh sách người chơi bị cấm",
-        "players": "Người chơi"
+        "players": "Người chơi",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "Sao lưu máy chủ",
@@ -720,7 +762,11 @@
         "starting": "Trì hoãn-Bắt đầu",
         "stop": "Dừng lại",
         "stopScroll": "Dừng cuộn tự động",
-        "updating": "Đang cập nhật..."
+        "updating": "Đang cập nhật...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverUpdate": {
         "monitorUpdate": "Thông báo về phiên bản mới",
@@ -874,7 +920,11 @@
         "typeInteger": "Phải là một số.",
         "typeList": "phải thuộc kiểu danh sách/mảng ",
         "typeString": "Phải có kiểu dữ liệu chuỗi.",
-        "userName": " Phải thuộc loại chuỗi ký tự, viết thường, tối thiểu 4 ký tự và tối đa 20 ký tự"
+        "userName": " Phải thuộc loại chuỗi ký tự, viết thường, tối thiểu 4 ký tự và tối đa 20 ký tự",
+        "imageTooLarge": "",
+        "invalidImageType": "",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": ""
     },
     "webhooks": {
         "areYouSureDel": "Bạn có chắc chắn muốn xóa webhook này không?",

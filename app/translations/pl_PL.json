@@ -66,7 +66,32 @@
         "pageTitle": "Własna strona logowania",
         "preview": "Podgląd",
         "select": "Zaznacz",
-        "selectImage": "Zaznacz zdjęcie"
+        "selectImage": "Zaznacz zdjęcie",
+        "backgroundChooseExisting": "",
+        "backgroundUploadNew": "",
+        "changeApplied": "",
+        "embedChooseExisting": "",
+        "embedColorField": "",
+        "embedDescriptionField": "",
+        "embedEnabled": "",
+        "embedHelp": "",
+        "embedImageDefault": "",
+        "embedImageSelect": "",
+        "embedImageUpload": "",
+        "embedTitle": "",
+        "embedTitleField": "",
+        "embedUploadNew": "",
+        "imageDeleted": "",
+        "logoChooseExisting": "",
+        "logoDefault": "",
+        "logoFull": "",
+        "logoSquare": "",
+        "logoUploadNew": "",
+        "logosTitle": "",
+        "nothingToDelete": "",
+        "recommendedSize": "",
+        "unsavedChanges": "",
+        "uploadImage": ""
     },
     "dashboard": {
         "actions": "Akcje",
@@ -114,7 +139,14 @@
         "stop": "Zatrzymaj",
         "storage": "Przestrzeń dyskowa",
         "version": "Wersja",
-        "welcome": "Witamy w Crafty Controller"
+        "welcome": "Witamy w Crafty Controller",
+        "columnSettings": "",
+        "port": "",
+        "serverIcon": "",
+        "stopAll": "",
+        "stopAllConfirm": "",
+        "stopAllServers": "",
+        "stoppingServers": ""
     },
     "datatables": {
         "i18n": {
@@ -210,7 +242,11 @@
         "start-error": "Serwer {} nie mógł się odpalić z powodu: {}",
         "superError": "Potrzebujesz uprawnienie Adminitsratora aby zakończyć tę akcję.",
         "terribleFailure": "Okropny błąd!",
-        "duplicateId": "Żądanie tokenów może zawierać tylko session_id lub token_id, nie oba jednocześnie."
+        "duplicateId": "Żądanie tokenów może zawierać tylko session_id lub token_id, nie oba jednocześnie.",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": "",
+        "experimental": ""
     },
     "footer": {
         "allRightsReserved": "Wszelkie Prawa zastrzeżone",
@@ -235,7 +271,9 @@
         "totpSelect": "Aplikacja do logowania wieloskładnikowego",
         "passwordRecovery": "Odzyskaj hasło",
         "accountDisabled": "Twoje konto zostało wyłączone przez administratora. Skontaktuj się z administratorem systemu w celu uzyskania dalszych informacji.",
-        "totp": "Wprowadź kod wieloskładnikowy"
+        "totp": "Wprowadź kod wieloskładnikowy",
+        "signInWithPasskey": "",
+        "orSeparator": ""
     },
     "notify": {
         "activityLog": "Logi Aktywności",
@@ -247,7 +285,12 @@
         "preparingLogs": " Poczekaj kiedy my przygotowujemy twoje logi ... Wyślemy ci powiadomienie kiedy będą gotowe. To trochę zajmie na dużych serwerach.",
         "supportLogs": "Logi Pomocnicze",
         "backup_desc": "Wykryliśmy, że migracja kopii zapasowych nie powiodła się, lub mogła zostać uszkodzona. Sprawdź status kopii sekcji backupów.",
-        "accountSettings": "Ustawienia konta"
+        "accountSettings": "Ustawienia konta",
+        "backup_title": "",
+        "restoreFailed": "",
+        "restoreSuccess": "",
+        "schedule_desc": "",
+        "schedule_title": ""
     },
     "offline": {
         "offline": "Offline",
@@ -307,7 +350,8 @@
         "selectManager": "Wybierz zarządce dla tej roli",
         "serverAccess": "Dostęp?",
         "serverName": "Nazwa serwera",
-        "serversDesc": "Serwery które mają tą role mają dostęp"
+        "serversDesc": "Serwery które mają tą role mają dostęp",
+        "requireMFA": ""
     },
     "serverBackups": {
         "actions": "Akcje",
@@ -352,7 +396,11 @@
         "status": "Status",
         "storage": "Lokalizacja kopii zapasowych",
         "storageLocation": "Ścieżka zapisywania",
-        "storageLocationDesc": "Gdzie chcesz trzymać backupy?"
+        "storageLocationDesc": "Gdzie chcesz trzymać backupy?",
+        "snapshotDisclaimer": "",
+        "inplace": "",
+        "radioRequired": "",
+        "replace": ""
     },
     "serverConfig": {
         "bePatientDelete": "Poczekaj, aż usuniemy twój serwer. Strona za chwilę się zamknie.",
@@ -410,7 +458,14 @@
         "timeoutExplain2": "aby wymusić zamknięcie.",
         "update": "Aktualizuj plik serwera",
         "yesDelete": "Tak, usuń",
-        "yesDeleteFiles": "Tak, usuń pliki"
+        "yesDeleteFiles": "Tak, usuń pliki",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "Tutaj możesz zmienić konfigurację serwera",
@@ -441,7 +496,8 @@
         "reset": "Resetuj Scrolla",
         "schedule": "Harmonogram",
         "serverDetails": "Detale serwera",
-        "terminal": "Konsola"
+        "terminal": "Konsola",
+        "logFile": ""
     },
     "serverFiles": {
         "clickUpload": "Kliknij tutaj, aby wybrać twoje pliki",
@@ -472,7 +528,23 @@
         "upload": "Wyślij plik",
         "uploadTitle": "Wyślij pliki do: ",
         "waitUpload": "Poczekaj, aż wyślemy twoje pliki... To może chwilkę zająć.",
-        "yesDelete": "Tak, zdaję sobie sprawę z konsekfencji"
+        "yesDelete": "Tak, zdaję sobie sprawę z konsekfencji",
+        "cancel": "",
+        "changeConflict": "",
+        "copy": "",
+        "copying": "",
+        "modified": "",
+        "more": "",
+        "move": "",
+        "moving": "",
+        "name": "",
+        "operationStatus": "",
+        "options": "",
+        "overwrite": "",
+        "permissions": "",
+        "repull": "",
+        "serverModified": "",
+        "type": ""
     },
     "serverMetrics": {
         "resetZoom": "Zresetuj Przybliżenie",
@@ -482,7 +554,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "Zbanowani gracze",
         "loadingBannedPlayers": "Wczytuję zbanowanych graczy",
-        "players": "Gracze"
+        "players": "Gracze",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "Backup Serwera",
@@ -538,7 +611,13 @@
         "no": "Nie",
         "no-schedule": "Nie posiadasz aktualnie żadnych zadań dla tego serwera. Aby dodać zadanie kliknij na",
         "scheduledTasks": "Zaplanowane zadania",
-        "yes": "Tak"
+        "yes": "Tak",
+        "runNow": "",
+        "runNowTitle": "",
+        "confirmRunNow": "",
+        "cascadeChildren": "",
+        "taskQueued": "",
+        "backupPol": ""
     },
     "serverStats": {
         "cpuUsage": "Użycie procesora",
@@ -569,7 +648,11 @@
         "starting": "Opóźniony-Start",
         "stop": "Zatrzymaj",
         "stopScroll": "Zatrzymaj Auto-przewijanie",
-        "updating": "Aktualizowanie..."
+        "updating": "Aktualizowanie...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "Pełna ścieżka serwera",
@@ -616,7 +699,13 @@
         "unsupported": "Wersje Minecrafta poniżej 1.8 nie są wspierane przez Crafty. Mimo to możesz je zainstalować - jednakże nie jesteśmy w stanie zagwarantować ich działanie.",
         "uploadButton": "Wgraj",
         "uploadZip": "Wgraj plik Zip pod importowanie serwera",
-        "zipPath": "Ścieżka serwera"
+        "zipPath": "Ścieżka serwera",
+        "authenticate": "",
+        "authenticateAway": "",
+        "experimental": "",
+        "experimentalFeature": "",
+        "plugins": "",
+        "zipError": ""
     },
     "sidebar": {
         "contribute": "Wspomóż nas",
@@ -625,7 +714,8 @@
         "documentation": "Dokumentacja",
         "inApp": "Dokumentacja w Aplikacji",
         "newServer": "Stwórz nowy serwer",
-        "servers": "Serwery"
+        "servers": "Serwery",
+        "panelSettings": ""
     },
     "startup": {
         "almost": "Prawie gotowe! Jeszcze tylko chwilka...",
@@ -679,7 +769,11 @@
         "totpHeader": "Logowanie wieloskładnikowe",
         "hints": "Włącz porady?",
         "changePass": "Zmień hasło",
-        "changeUser": "Zmień nazwę użytkownika"
+        "changeUser": "Zmień nazwę użytkownika",
+        "selfDisable": "",
+        "editTOTP": "",
+        "passkeyHeader": "",
+        "totpIdReq": ""
     },
     "webhooks": {
         "areYouSureDel": "Usunąć ten webhook?",
@@ -704,7 +798,9 @@
         "type": "Typ Webhooka",
         "url": "Link Webhooka",
         "webhook_body": "Treść Webhooka",
-        "webhooks": "Webhooki"
+        "webhooks": "Webhooki",
+        "documentation": "",
+        "jinja2": ""
     },
     "otp": {
         "name": "Nazwa",
@@ -721,7 +817,15 @@
         "newOTP": "Dodaj nowy autoryzator logowania wieloskładnikowego",
         "2faCreate": "Dodaj nową metodę logowania wieloskładnikowego",
         "verify": "Nie udało się zweryfikować kodu wieloskładnikowego. Kod jest niepoprawny.",
-        "backupOtp": "Metoda logowania wieloskładnikowego jest potrzebna aby uzyskać kody zapasowe/przywracania"
+        "backupOtp": "Metoda logowania wieloskładnikowego jest potrzebna aby uzyskać kody zapasowe/przywracania",
+        "confirm2FA": "",
+        "mfaWarn": "",
+        "newName": "",
+        "otpReq": "",
+        "otpTitle": "",
+        "verifyTitle": "",
+        "goToPage": "",
+        "config": ""
     },
     "configJson": {
         "general": "Ogólne",
@@ -732,6 +836,121 @@
         "disabled_language_files": "Systemowo wyłączone języki",
         "enable_user_self_delete": "Zezwalaj użytkownikom na usuwanie ich własnego konta",
         "True": "Prawda",
-        "False": "Fałsz"
+        "False": "Fałsz",
+        "allow_nsfw_profile_pictures": "",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": "",
+        "big_bucket_repo": "",
+        "cookie_expire": "",
+        "crafty_logs_delete_after_days": "",
+        "delete_default_json": "",
+        "dir_size_poll_freq_minutes": "",
+        "enable_otp_skew": "",
+        "experimental": "",
+        "time_range_presets": "",
+        "sampling_tiers": "",
+        "sampling_fallback_divisor": "",
+        "submit": "",
+        "superMFA": "",
+        "history_max_age": "",
+        "https_port": "",
+        "keywords": "",
+        "max_log_lines": "",
+        "language": "",
+        "max_audit_entries": "",
+        "max_login_attempts": "",
+        "monitored_mounts": "",
+        "reset_secrets_on_next_boot": "",
+        "show_contribute_link": "",
+        "show_errors": "",
+        "stats_update_frequency_seconds": "",
+        "max_image_upload_size_mb": "",
+        "virtual_terminal_lines": "",
+        "enable_passkey_auth": "",
+        "passkey_rp_name": "",
+        "silent_notif_fields": ""
+    },
+    "passkey": {
+        "title": "",
+        "passkeyTitle": "",
+        "addNew": "",
+        "newPasskey": "",
+        "newName": "",
+        "singleDevice": "",
+        "multiDevice": "",
+        "backedUp": "",
+        "never": "",
+        "disabled": "",
+        "browserNotSupported": "",
+        "cancelled": "",
+        "insecureContext": "",
+        "registrationFailed": "",
+        "registrationSuccess": "",
+        "success": "",
+        "disablePasswordAuth": "",
+        "disablePasswordAuthDesc": "",
+        "disablePasswordAuthWarning": "",
+        "requiresPasskey": "",
+        "registerTitle": "",
+        "defaultName": "",
+        "name": "",
+        "deviceType": "",
+        "createdAt": "",
+        "passwordAuthDisabled": "",
+        "deleteFailed": "",
+        "updateFailed": "",
+        "verificationFailed": "",
+        "loginFailed": "",
+        "authFailed": "",
+        "lastUsed": "",
+        "actions": "",
+        "delete": "",
+        "deleteConfirm": "",
+        "yes": "",
+        "no": ""
+    },
+    "serverUpdate": {
+        "monitorUpdate": "",
+        "newVersion": "",
+        "updateCtr": "",
+        "upToDate": ""
+    },
+    "validators": {
+        "2FAerror": "",
+        "additionalProperties": "",
+        "backupName": "",
+        "enumErr": "",
+        "filesPageLen": "",
+        "insufficientPerms": "",
+        "imageTooLarge": "",
+        "invalidImageType": "",
+        "mfaName": "",
+        "passProp": "",
+        "roleManager": "",
+        "roleName": "",
+        "roleServerId": "",
+        "roleServerPerms": "",
+        "serverCreateName": "",
+        "serverExeCommand": "",
+        "serverLogPath": "",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": "",
+        "taskIntervalType": "",
+        "totp": "",
+        "typeBool": "",
+        "typeEmail": "",
+        "typeEpoch": "",
+        "typeIntMinVal0": "",
+        "typeInteger": "",
+        "typeList": "",
+        "typeString": "",
+        "userName": ""
+    },
+    "serverFilesEditor": {
+        "saved": "",
+        "save": "",
+        "unsavedChanges": ""
     }
 }

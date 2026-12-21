@@ -42,12 +42,12 @@ if helper.check_root():
     time.sleep(5)
     Console.critical("Crafty shutting down. Root/Admin access denied.")
     sys.exit(0)
-if not (sys.version_info.major == 3 and sys.version_info.minor >= 9):
+if not (sys.version_info.major == 3 and sys.version_info.minor >= 11):
     Console.critical(
         "Python version mismatch. Python "
         f"{sys.version_info.major}.{sys.version_info.minor} detected."
     )
-    Console.critical("Crafty requires Python 3.9 or above. Please upgrade python.")
+    Console.critical("Crafty requires Python 3.11 or above. Please upgrade Python.")
     time.sleep(5)
     Console.critical("Crafty shutting down.")
     time.sleep(3)

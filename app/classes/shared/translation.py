@@ -24,7 +24,7 @@ class Translation:
         fallback_language = "en_EN"
 
         translated_word = self.translate_inner(page, word, language, error)
-        if translated_word is None:
+        if not translated_word:
             translated_word = self.translate_inner(page, word, fallback_language, error)
 
         if translated_word:
