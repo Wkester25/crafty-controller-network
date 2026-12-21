@@ -1,7 +1,6 @@
 import os
 import json
 from jsonschema import ValidationError, validate
-import orjson
 from playhouse.shortcuts import model_to_dict
 from app.classes.helpers.file_helpers import FileHelpers
 from app.classes.web.base_api_handler import BaseApiHandler
@@ -132,6 +131,21 @@ config_json_schema = {
         "max_login_attempts": {"type": "integer", "error": "typeInt", "fill": True},
         "superMFA": {"type": "boolean", "error": "typeBool", "fill": True},
         "general_user_log_access": {
+            "type": "boolean",
+            "error": "typeBool",
+            "fill": True,
+        },
+        "ansi_terminal_colors": {
+            "type": "boolean",
+            "error": "typeBool",
+            "fill": True,
+        },
+        "ansi_terminal_prefix_colors": {
+            "type": "boolean",
+            "error": "typeBool",
+            "fill": True,
+        },
+        "terminal_clickable_links": {
             "type": "boolean",
             "error": "typeBool",
             "fill": True,
@@ -274,29 +288,11 @@ class ApiCraftyConfigIndexHandler(BaseApiHandler):
         auth_data = self.authenticate_user()
         if not auth_data:
             return
-        (
-            _,
-            _,
-            _,
-            superuser,
-            _,
-            _,
-        ) = auth_data
-
         # GET /api/v2/roles?ids=true
         get_only_ids = self.get_query_argument("ids", None) == "true"
 
-        if not superuser:
-            return self.finish_json(
-                400,
-                {
-                    "status": "error",
-                    "error": "NOT_AUTHORIZED",
-                    "error_data": self.helper.translation.translate(
-                        "validators", "insufficientPerms", auth_data[4]["lang"]
-                    ),
-                },
-            )
+        if not self.require_superuser(auth_data):
+            return
 
         self.finish_json(
             200,
@@ -316,27 +312,14 @@ class ApiCraftyConfigIndexHandler(BaseApiHandler):
         auth_data = self.authenticate_user()
         if not auth_data:
             return
-        _, _, _, superuser, user, _ = auth_data
+        _, _, _, _, user, _, _ = auth_data
 
-        if not superuser:
-            return self.finish_json(
-                400,
-                {
-                    "status": "error",
-                    "error": "NOT_AUTHORIZED",
-                    "error_data": self.helper.translation.translate(
-                        "validators", "insufficientPerms", auth_data[4]["lang"]
-                    ),
-                },
-            )
+        if not self.require_superuser(auth_data):
+            return
 
-        try:
-            data = orjson.loads(self.request.body)
-        except orjson.JSONDecodeError as why:
-            return self.finish_json(
-                400,
-                {"status": "error", "error": "INVALID_JSON", "error_data": str(why)},
-            )
+        valid_json, data = self.parse_json_body()
+        if not valid_json:
+            return
 
         try:
             validate(data, config_json_schema)
@@ -378,29 +361,11 @@ class ApiCraftyCustomizeIndexHandler(BaseApiHandler):
         auth_data = self.authenticate_user()
         if not auth_data:
             return
-        (
-            _,
-            _,
-            _,
-            superuser,
-            _,
-            _,
-        ) = auth_data
-
         # GET /api/v2/roles?ids=true
         get_only_ids = self.get_query_argument("ids", None) == "true"
 
-        if not superuser:
-            return self.finish_json(
-                400,
-                {
-                    "status": "error",
-                    "error": "NOT_AUTHORIZED",
-                    "error_data": self.helper.translation.translate(
-                        "validators", "insufficientPerms", auth_data[4]["lang"]
-                    ),
-                },
-            )
+        if not self.require_superuser(auth_data):
+            return
 
         self.finish_json(
             200,
@@ -420,32 +385,13 @@ class ApiCraftyCustomizeIndexHandler(BaseApiHandler):
         auth_data = self.authenticate_user()
         if not auth_data:
             return
-        (
-            _,
-            _,
-            _,
-            superuser,
-            user,
-            _,
-        ) = auth_data
-        if not superuser:
-            return self.finish_json(
-                400,
-                {
-                    "status": "error",
-                    "error": "NOT_AUTHORIZED",
-                    "error_data": self.helper.translation.translate(
-                        "validators", "insufficientPerms", auth_data[4]["lang"]
-                    ),
-                },
-            )
+        _, _, _, _, user, _, _ = auth_data
+        if not self.require_superuser(auth_data):
+            return
 
-        try:
-            data = orjson.loads(self.request.body)
-        except orjson.JSONDecodeError as e:
-            return self.finish_json(
-                400, {"status": "error", "error": "INVALID_JSON", "error_data": str(e)}
-            )
+        valid_json, data = self.parse_json_body()
+        if not valid_json:
+            return
 
         try:
             validate(data, customize_json_schema)
@@ -458,7 +404,7 @@ class ApiCraftyCustomizeIndexHandler(BaseApiHandler):
                     "error_data": str(e),
                 },
             )
-        if not self.helper.validate_traversal(
+        if not self.reject_traversal(
             os.path.join(
                 self.controller.project_root,
                 "app/frontend/static/assets/images/auth/",
@@ -468,15 +414,7 @@ class ApiCraftyCustomizeIndexHandler(BaseApiHandler):
                 f"app/frontend/static/assets/images/auth/{data['photo']}",
             ),
         ):
-            return self.finish_json(
-                400,
-                {
-                    "status": "error",
-                    "error": "TRAVERSAL DETECTED",
-                    "error_data": "TRIED TO REACH FILES THAT ARE"
-                    " NOT SUPPOSED TO BE ACCESSIBLE",
-                },
-            )
+            return None
         self.controller.management.add_to_audit_log(
             user["user_id"],
             f"customized login photo: {data['photo']}/{data['opacity']}",
@@ -503,17 +441,8 @@ class ApiCraftyCustomizeIndexHandler(BaseApiHandler):
         if not auth_data:
             return
 
-        if not auth_data[4]["superuser"]:
-            return self.finish_json(
-                400,
-                {
-                    "status": "error",
-                    "error": "NOT_AUTHORIZED",
-                    "error_data": self.helper.translation.translate(
-                        "validators", "insufficientPerms", auth_data[4]["lang"]
-                    ),
-                },
-            )
+        if not self.require_superuser(auth_data):
+            return
 
         try:
             data = json.loads(self.request.body)
@@ -532,7 +461,7 @@ class ApiCraftyCustomizeIndexHandler(BaseApiHandler):
                     "error_data": str(e),
                 },
             )
-        if not self.helper.validate_traversal(
+        if not self.reject_traversal(
             os.path.join(
                 self.controller.project_root,
                 "app",
@@ -547,15 +476,7 @@ class ApiCraftyCustomizeIndexHandler(BaseApiHandler):
                 data["photo"],
             ),
         ):
-            return self.finish_json(
-                400,
-                {
-                    "status": "error",
-                    "error": "TRAVERSAL DETECTED",
-                    "error_data": "TRIED TO REACH FILES THAT ARE"
-                    " NOT SUPPOSED TO BE ACCESSIBLE",
-                },
-            )
+            return None
         if data["photo"] == DEFAULT_PHOTO:
             return self.finish_json(
                 400,

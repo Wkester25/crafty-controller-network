@@ -1,9 +1,10 @@
+import json
 import logging
+import math
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from typing import Awaitable, Callable, Optional
 import aiofiles
-import orjson
 from jsonschema import ValidationError, validate
 from tornado.iostream import StreamClosedError
 from app.classes.models.crafty_permissions import EnumPermissionsCrafty
@@ -11,6 +12,48 @@ from app.classes.web.base_handler import BaseHandler
 
 logger = logging.getLogger(__name__)
 executor = ThreadPoolExecutor(max_workers=4)
+
+
+def _reject_json_constant(value: str):
+    """Reject the non-standard NaN and Infinity tokens accepted by json."""
+    raise ValueError(f"Unsupported JSON number: {value}")
+
+
+def _parse_finite_float(value: str) -> float:
+    """Reject exponent overflow as well as explicit non-finite constants."""
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError("JSON number is outside the finite float range")
+    return number
+
+
+def _parse_json_integer(value: str):
+    """Keep the previous parser's 64-bit integers and finite-float fallback."""
+    number = int(value)
+    if -(1 << 63) <= number < (1 << 64):
+        return number
+    return _parse_finite_float(value)
+
+
+def _validate_json_structure(data):
+    """Validate Unicode and nesting iteratively before schema validation."""
+    pending = [(data, 0)]
+    while pending:
+        value, depth = pending.pop()
+        if isinstance(value, str):
+            value.encode("utf-8")
+            continue
+        if not isinstance(value, (dict, list)):
+            continue
+        if depth >= 128:
+            raise ValueError("JSON nesting exceeds 128 levels")
+        if isinstance(value, dict):
+            for key in value:
+                key.encode("utf-8")
+            children = value.values()
+        else:
+            children = value
+        pending.extend((item, depth + 1) for item in children)
 
 
 class BaseApiHandler(BaseHandler):
@@ -105,9 +148,13 @@ class BaseApiHandler(BaseHandler):
         Returns:
             bool: Returns true if user can edit target user
         """
-        if int(auth_data[4]["user_id"]) == int(user_id) or str(user_id) == "@me":
-            return True
-        if auth_data[4]["superuser"]:
+        if str(user_id) in ["@me", str(auth_data[4]["user_id"])]:
+            # An API key edits its own account only when it holds User Config.
+            return (
+                not auth_data[6]
+                or EnumPermissionsCrafty.USER_CONFIG in exec_user_crafty_permissions
+            )
+        if self.is_superuser(auth_data):
             return True
         if EnumPermissionsCrafty.USER_CONFIG in exec_user_crafty_permissions and int(
             user_id
@@ -118,19 +165,19 @@ class BaseApiHandler(BaseHandler):
     def require_superuser(self, auth_data: tuple) -> bool:
         """Guard an endpoint behind superuser access.
 
-        Writes a 400 ``NOT_AUTHORIZED`` response and returns ``False`` when the
-        authenticated user is not a superuser; returns ``True`` otherwise.
+        Writes a 403 ``NOT_AUTHORIZED`` response and returns ``False`` when the
+        caller does not have superuser authority; returns ``True`` otherwise.
 
         Args:
             auth_data (tuple): Authenticated user information from the auth check.
 
         Returns:
-            bool: ``True`` if the user is a superuser, else ``False``.
+            bool: ``True`` if the caller is a superuser, else ``False``.
         """
-        if auth_data[4]["superuser"]:
+        if self.is_superuser(auth_data):
             return True
         self.finish_json(
-            400,
+            403,
             {
                 "status": "error",
                 "error": "NOT_AUTHORIZED",
@@ -140,6 +187,86 @@ class BaseApiHandler(BaseHandler):
             },
         )
         return False
+
+    def require_session_auth(
+        self, auth_data: tuple, reason: str = "sessionOnly"
+    ) -> bool:
+        """Guard an endpoint against being reached with an API key.
+
+        An API key carries a fixed permission set, so a key that can manage
+        credentials is not limited by that set: it mints a second key, sets a
+        password, or registers a passkey, and then signs in as the whole account.
+        Credential management is therefore restricted to an interactive session.
+        Writes a 403 ``NOT_AUTHORIZED`` response and returns ``False`` when the
+        request authenticated with a key; returns ``True`` otherwise.
+
+        Args:
+            auth_data (tuple): Authenticated user information from the auth check.
+            reason (str): The ``validators`` translation key for the error text.
+
+        Returns:
+            bool: ``True`` if the caller is a logged in user, else ``False``.
+        """
+        if self.api_key is None:
+            return True
+        self.finish_json(
+            403,
+            {
+                "status": "error",
+                "error": "NOT_AUTHORIZED",
+                "error_data": self.helper.translation.translate(
+                    "validators", reason, auth_data[4]["lang"]
+                ),
+            },
+        )
+        return False
+
+    def require_session_for_self(self, auth_data: tuple, user_id: str) -> bool:
+        """Guard a credential change on the caller's own account.
+
+        A key that changes its own account's sign-in credentials then signs in as
+        that account, beyond the key's permissions. Changing another user's
+        credentials is user management, which ``can_modify_user`` governs.
+
+        Args:
+            auth_data (tuple): Authenticated user information from the auth check.
+            user_id (str): The target user ID from the route, or ``@me``.
+
+        Returns:
+            bool: ``False`` if a key targets its own account, else ``True``.
+        """
+        if str(user_id) not in ["@me", str(auth_data[4]["user_id"])]:
+            return True
+        return self.require_session_auth(auth_data, "sessionOnlyCredentials")
+
+    def parse_json_body(self) -> tuple[bool, object]:
+        """Return ``(success, value)`` after parsing a UTF-8 JSON request.
+
+        Failure sends HTTP 400 INVALID_JSON. The success flag distinguishes a
+        valid JSON null from a parse error, so schema validation still runs.
+        Reject non-finite numbers, lone surrogates and containers nested more
+        than 128 levels. Duplicate keys retain the existing last-value behavior.
+        """
+        try:
+            data = json.loads(
+                self.request.body.decode("utf-8"),
+                parse_constant=_reject_json_constant,
+                parse_float=_parse_finite_float,
+                parse_int=_parse_json_integer,
+            )
+            _validate_json_structure(data)
+        except (ValueError, RecursionError) as error:
+            # UnicodeDecodeError/UnicodeEncodeError also inherit ValueError.
+            self.finish_json(
+                400,
+                {
+                    "status": "error",
+                    "error": "INVALID_JSON",
+                    "error_data": str(error),
+                },
+            )
+            return False, None
+        return True, data
 
     def load_and_validate(self, schema: dict):
         """Parse the JSON request body and validate it against ``schema``.
@@ -155,14 +282,9 @@ class BaseApiHandler(BaseHandler):
         Returns:
             Optional[object]: The validated request body, or ``None`` on failure.
         """
-        try:
-            data = orjson.loads(self.request.body)
-        except orjson.JSONDecodeError as e:
-            self.finish_json(
-                400,
-                {"status": "error", "error": "INVALID_JSON", "error_data": str(e)},
-            )
-            return None
+        valid_json, data = self.parse_json_body()
+        if not valid_json:
+            return
         try:
             validate(data, schema)
         except ValidationError as e:
@@ -180,7 +302,7 @@ class BaseApiHandler(BaseHandler):
     def reject_traversal(self, base_dir: str, target_path: str) -> bool:
         """Guard a filesystem path against directory traversal.
 
-        Writes a 400 ``TRAVERSAL DETECTED`` response and returns ``False`` when
+        Writes a 403 ``TRAVERSAL DETECTED`` response and returns ``False`` when
         ``target_path`` escapes ``base_dir``; returns ``True`` when the path is safe.
 
         Args:
@@ -190,10 +312,10 @@ class BaseApiHandler(BaseHandler):
         Returns:
             bool: ``True`` if the path is safe, else ``False``.
         """
-        if self.helper.validate_traversal(base_dir, target_path):
+        if self.helper.is_path_within(base_dir, target_path):
             return True
         self.finish_json(
-            400,
+            403,
             {
                 "status": "error",
                 "error": "TRAVERSAL DETECTED",
