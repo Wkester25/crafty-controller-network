@@ -1,7 +1,4 @@
 # Runs the full test suite on every pull request and every push to main.
-#
-# Events made with GITHUB_TOKEN don't start this normally, so
-# sync-upstream.yml starts it with workflow_dispatch after each sync.
 name: Tests
 
 on:
@@ -26,7 +23,6 @@ jobs:
         with:
           persist-credentials: false
 
-      # Keep the Python version in step with sync-upstream.yml
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
