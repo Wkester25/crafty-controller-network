@@ -10,8 +10,8 @@ that adds a **Network** page (Panel Config → Network) and automatic ports:
 - **Cloudflare DNS**: each server gets its own subdomain (A record, plus an SRV
   record for Minecraft Java so players don't type a port), kept up to date if
   your IP changes.
-- **Automatic ports**: a new server whose port belongs to another Crafty server
-  gets the next free one.
+- **Automatic ports**: a new or cloned server whose port belongs to another Crafty
+  server gets the next free one.
 - **Cloudflare Tunnel** for the web UI on its own subdomain, with Crafty
   running and supervising `cloudflared`.
 
