@@ -985,7 +985,10 @@ class ApiServersIndexHandler(BaseApiHandler):
             )
             return
         try:
-            new_server_id = self.controller.create_api_server(data, user["user_id"])
+            port_assignment = self.controller.assign_server_port(data)
+            new_server_id = self.controller.create_api_server(
+                data, user["user_id"], port_assignment
+            )
         except Exception as e:
             self.controller.servers.stats.record_stats()
 
@@ -1011,13 +1014,12 @@ class ApiServersIndexHandler(BaseApiHandler):
             source_ip=self.get_remote_ip(),
         )
 
-        self.finish_json(
-            201,
-            {
-                "status": "ok",
-                "data": {
-                    "new_server_id": str(new_server_id),
-                    "new_server_uuid": new_server_id,
-                },
-            },
-        )
+        response = {
+            "new_server_id": str(new_server_id),
+            "new_server_uuid": new_server_id,
+        }
+        if port_assignment:
+            # These differ if the requested port belonged to another server
+            response["requested_port"] = port_assignment.requested
+            response["port"] = port_assignment.port
+        self.finish_json(201, {"status": "ok", "data": response})

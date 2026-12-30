@@ -10,6 +10,11 @@ from app.classes.big_bucket.bigbucket import BigBucket
 from app.classes.controllers.servers_controller import ServersController
 from app.classes.helpers.helpers import Helpers
 from app.classes.helpers.file_helpers import FileHelpers
+from app.classes.shared.server_ports import (
+    PortAssignment,
+    apply_after_unpack,
+    write_port,
+)
 from app.classes.shared.websocket_manager import WebSocketManager
 from app.classes.steamcmd.steamcmd import SteamCMD
 from app.classes.installers.modded import ModdedInstaller
@@ -49,6 +54,7 @@ class ImportHelpers:
         new_id,
         server_type,
         full_exe_path=None,
+        port_assignment=None,
     ):
         import_thread = threading.Thread(
             target=self.import_threaded_zipped_server,
@@ -61,6 +67,7 @@ class ImportHelpers:
                 new_id,
                 server_type,
                 full_exe_path,
+                port_assignment,
             ),
             name=f"{new_id}_import",
         )
@@ -75,6 +82,7 @@ class ImportHelpers:
         new_id,
         server_type,
         full_exe_path,
+        port_assignment=None,
     ):
         try:
             self.file_helper.unzip_file(
@@ -110,9 +118,29 @@ class ImportHelpers:
             ) as file:
                 file.write(f"server-port={port}")
                 file.close()
+        self._apply_port(new_server_dir, server_type, new_id, port_assignment)
         time.sleep(5)
         ServersController.finish_import(new_id)
         WebSocketManager().broadcast_to_server_users(new_id, "send_start_reload", {})
+
+    @staticmethod
+    def _apply_port(
+        server_dir, create_type, server_id, port_assignment: PortAssignment | None
+    ):
+        """Keep an unpacked server.properties from bringing back a taken port."""
+        if port_assignment is None:
+            return
+        others = [
+            server
+            for server in ServersController.get_all_defined_servers()
+            if str(server["server_id"]) != str(server_id)
+        ]
+        try:
+            apply_after_unpack(
+                server_dir, create_type.replace("_", "-"), port_assignment, others
+            )
+        except OSError as why:
+            logger.exception(f"Could not set the port of server {server_id}: {why}")
 
     def download_steam_server(self, app_id, server_id, server_dir, server_exe):
         download_thread = threading.Thread(
@@ -159,23 +187,32 @@ class ImportHelpers:
         ServersController.finish_import(server_id)
         WebSocketManager().broadcast_to_server_users(server_id, "send_start_reload", {})
 
-    def download_threaded_bedrock_server(self, path, new_id):
+    def download_threaded_bedrock_server(self, path, new_id, port_assignment=None):
         bedrock_url = Helpers.get_latest_bedrock_url()
         download_thread = threading.Thread(
             target=self._download_bedrock_server,
             daemon=True,
             args=(path, new_id, bedrock_url),
+            kwargs={"port_assignment": port_assignment},
             name=f"{new_id}_download",
         )
         download_thread.start()
 
-    def _download_bedrock_server(self, path, new_id, bedrock_url, server_update=False):
+    def _download_bedrock_server(
+        self,
+        path,
+        new_id,
+        bedrock_url,
+        server_update=False,
+        port_assignment=None,
+    ):
         """
         Downloads the latest Bedrock server, unzips it, sets necessary permissions.
 
         Parameters:
             path (str): The directory path to download and unzip the Bedrock server.
             new_id (str): The identifier for the new server import operation.
+            port_assignment (PortAssignment): Port for a new server. None on updates.
 
         This method handles exceptions and logs errors for each step of the process.
         """
@@ -207,6 +244,9 @@ class ImportHelpers:
                     )
                 except OSError as why:
                     logger.exception(f"Error unzipping file: {why}")
+                if port_assignment:
+                    # The download always comes with the default port
+                    write_port(path, "minecraft-bedrock", port_assignment.port)
                 # adjusts permissions for execution if os is not windows
 
                 if not self.helper.is_os_windows():

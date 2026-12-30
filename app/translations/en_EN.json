@@ -801,6 +801,8 @@
         "newServer": "Create New Server",
         "noRole": "No role found with current search parameter",
         "noneRoles": "No Roles Selected",
+        "portChanged": "Another server already uses port {requested}, so your new server uses port {port}.",
+        "portChangedTitle": "Port changed",
         "plugins": "Crafty will automatically install the following plugins for the stats features in Crafty to operate:",
         "quickSettings": "Quick Settings",
         "quickSettingsDescription": "Don't worry, you can change these later",

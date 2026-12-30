@@ -162,6 +162,7 @@ class ServerHandler(BaseHandler):
             if page_data["server_types"] is None:
                 page_data["server_types"] = []
                 page_data["js_server_types"] = []
+            page_data["suggested_port"] = self.controller.suggest_port("minecraft-java")
             template = "server/wizard.html"
 
         if page == "bedrock_step1":
@@ -171,6 +172,9 @@ class ServerHandler(BaseHandler):
                 self.redirect(SERVER_CREATOR_ERROR)
                 return
             page_data["server_api"] = True
+            page_data["suggested_port"] = self.controller.suggest_port(
+                "minecraft-bedrock"
+            )
             template = "server/bedrock_wizard.html"
 
         if page == "steam_cmd_step1":
@@ -207,6 +211,7 @@ class ServerHandler(BaseHandler):
                 self.redirect(SERVER_CREATOR_ERROR)
                 return
             page_data["server_api"] = True
+            page_data["suggested_port"] = self.controller.suggest_port("hytale")
             template = "server/hytale_wizard.html"
 
         self.render(

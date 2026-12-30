@@ -4,12 +4,14 @@
 
 ## About this fork
 An unofficial fork of [Crafty Controller](https://gitlab.com/crafty-controller/crafty-4)
-that adds a **Network** page (Panel Config → Network):
+that adds a **Network** page (Panel Config → Network) and automatic ports:
 
 - **UPnP port forwarding** for each server's ports, optionally only while it runs.
 - **Cloudflare DNS**: each server gets its own subdomain (A record, plus an SRV
   record for Minecraft Java so players don't type a port), kept up to date if
   your IP changes.
+- **Automatic ports**: a new server whose port belongs to another Crafty server
+  gets the next free one.
 - **Cloudflare Tunnel** for the web UI on its own subdomain, with Crafty
   running and supervising `cloudflared`.
 
