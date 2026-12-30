@@ -299,6 +299,8 @@
     const tiles = [
       ["Public IP", esc(st.public_ip || up.external_ip || "Unknown")],
       ["UPnP router", up.router ? `${esc(up.router)}<br><small class="text-muted">this machine: ${esc(up.local_ip)}</small>`
+        // The status still says "off" until the first sync after UPnP is turned on
+        : NET.config.upnp.enabled && !up.enabled ? "Checking"
         : state(false, "", NET.config.upnp.enabled ? "Not found" : "UPnP off", NET.config.upnp.enabled)],
       ["Forwarded ports", esc(mappings || "None")],
       ["Tunnel", tunnel],

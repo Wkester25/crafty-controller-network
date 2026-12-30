@@ -374,8 +374,10 @@ class NetworkManager:
                     wanted.setdefault((int(port), proto), []).append(server_id)
         desired = self._resolve_port_owners(servers, wanted)
 
-        if not desired and not tracked:
-            self.status["upnp"] = {"enabled": upnp_cfg["enabled"], "error": None}
+        # With UPnP on, look for the router even when there is no port to open, so
+        # the Network page can say whether it was found
+        if not upnp_cfg["enabled"] and not tracked:
+            self.status["upnp"] = {"enabled": False, "error": None}
             return
 
         try:
