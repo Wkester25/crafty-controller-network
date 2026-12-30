@@ -127,6 +127,17 @@ jobs:
           gh pr create --base main --head "${{ steps.fetch.outputs.branch }}" \
             --title "Update to official Crafty ${{ steps.merge.outputs.version }}" --body-file body.md
 
+      - name: Start the test check
+        if: steps.merge.outputs.conflict == 'false'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ steps.publish.outcome == 'success' && 'main' || steps.fetch.outputs.branch }}
+        run: |
+          # GitHub holds or skips checks for pushes and pull requests made with
+          # this token. workflow_dispatch always runs and reports on the commit.
+          gh workflow run tests.yml --ref "$REF"
+
       - name: Keep the schedule alive
         if: always()
         continue-on-error: true

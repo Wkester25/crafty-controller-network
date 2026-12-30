@@ -1,0 +1,40 @@
+# Runs the full test suite on every pull request and every push to main.
+#
+# Events made with GITHUB_TOKEN don't start this normally, so
+# sync-upstream.yml starts it with workflow_dispatch after each sync.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Keep the Python version in step with sync-upstream.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # Only requirements.txt plus pytest, so a missing requirement fails here
+      - name: Install requirements
+        run: python -m pip install -r requirements.txt pytest
+
+      - name: Run tests
+        run: python -m pytest -q
