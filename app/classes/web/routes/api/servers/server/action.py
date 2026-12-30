@@ -4,6 +4,11 @@ import json
 from app.classes.models.server_permissions import EnumPermissionsServer
 from app.classes.models.servers import Servers
 from app.classes.helpers.file_helpers import FileHelpers
+from app.classes.shared.server_ports import (
+    ports_for_clone,
+    ports_in_use,
+    write_properties,
+)
 from app.classes.web.base_api_handler import BaseApiHandler
 
 logger = logging.getLogger(__name__)
@@ -62,8 +67,7 @@ class ApiServersServerActionHandler(BaseApiHandler):
                             "error": "Server Running!",
                         },
                     )
-                self._clone_server(server_id, auth_data[4]["user_id"])
-                return self.finish_json(200, {"status": "ok"})
+                return self._clone_server(server_id, auth_data[4]["user_id"])
             return self.finish_json(
                 200,
                 {
@@ -118,9 +122,11 @@ class ApiServersServerActionHandler(BaseApiHandler):
             "status": json.dumps({"status": "Standby", "message": ""}),
             "enabled": True,
         }
-        new_server_command = str(server_data.get("execution_command")).replace(
-            server_id, new_server_id
+        ports = ports_for_clone(
+            server_data,
+            ports_in_use(self.controller.servers.get_all_defined_servers()),
         )
+        new_server_command = ports.execution_command.replace(server_id, new_server_id)
         new_server_log_path = server_data.get("log_path").replace(
             server_id, new_server_id
         )
@@ -133,7 +139,7 @@ class ApiServersServerActionHandler(BaseApiHandler):
             server_data.get("executable"),
             new_server_log_path,
             server_data.get("stop_command"),
-            server_data.get("server_port"),
+            ports.server_port,
             user_id,
             server_data.get("type"),
         )
@@ -149,6 +155,9 @@ class ApiServersServerActionHandler(BaseApiHandler):
 
         # copy the old server
         FileHelpers.copy_dir(server_data.get("path"), new_server_path)
+        if ports.properties:
+            # The copy brought the original's ports along
+            write_properties(new_server_path, ports.properties)
 
         for role in self.controller.server_perms.get_server_roles(server_id):
             mask = self.controller.server_perms.get_permissions_mask(

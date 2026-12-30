@@ -34,6 +34,15 @@ class NoFreePortError(Exception):
 
 
 @dataclass(frozen=True)
+class ClonePorts:
+    """What has to differ from the original for a clone to run next to it."""
+
+    server_port: int
+    execution_command: str
+    properties: t.Dict[str, int]
+
+
+@dataclass(frozen=True)
 class PortAssignment:
     """The port that was asked for and the one the server gets."""
 
@@ -107,10 +116,20 @@ def next_free_port(server_type: str, port: int, used: t.Set[int]) -> int:
 
 
 def write_port(server_dir: t.Union[str, Path], server_type: str, port: int) -> None:
-    """Set the port in server.properties and leave every other line alone."""
-    wanted = {"server-port": port}
+    """Set the port players connect to in server.properties."""
+    write_properties(server_dir, _port_properties(server_type, port))
+
+
+def _port_properties(server_type: str, port: int) -> t.Dict[str, int]:
+    properties = {"server-port": port}
     if server_type == "minecraft-bedrock":
-        wanted["server-portv6"] = port + 1
+        properties["server-portv6"] = port + 1
+    return properties
+
+
+def write_properties(server_dir: t.Union[str, Path], values: t.Dict[str, int]) -> None:
+    """Set these keys in server.properties and leave every other line alone."""
+    wanted = dict(values)
     path = Path(server_dir, PROPERTIES_FILE)
     # Work on bytes so the line endings and encoding stay as they were
     lines = path.read_bytes().splitlines(keepends=True) if path.exists() else []
@@ -146,3 +165,56 @@ def apply_after_unpack(
     ):
         logger.info(f"Setting port {assignment.port} in {server_dir}")
         write_port(server_dir, server_type, assignment.port)
+
+
+def ports_for_clone(server: dict, used: t.Set[int]) -> ClonePorts:
+    """Choose free ports for a clone of ``server``.
+
+    Args:
+        server: The row of the server that is cloned.
+        used: Every port in use, including the original's.
+
+    Returns:
+        The clone's settings. They equal the original's for server types whose port
+        Crafty does not set, such as SteamCMD.
+
+    Raises:
+        NoFreePortError: If nothing is free above the original's port.
+    """
+    server_type = server["type"]
+    monitoring_port = int(server["server_port"])
+    command = server["execution_command"] or ""
+
+    if server_type == "hytale":
+        bind = HYTALE_BIND_RE.search(command)
+        if not bind:
+            return ClonePorts(monitoring_port, command, {})
+        old_port = int(bind.group(2))
+        port = next_free_port(server_type, old_port, used)
+        if monitoring_port == old_port + HYTALE_QUERY_OFFSET:
+            monitoring_port = port + HYTALE_QUERY_OFFSET
+        return ClonePorts(
+            monitoring_port, HYTALE_BIND_RE.sub(rf"\g<1>{port}", command), {}
+        )
+
+    if server_type not in DEFAULT_PORTS:
+        return ClonePorts(monitoring_port, command, {})
+
+    current = read_properties(server["path"])
+    old_port = monitoring_port
+    if current.get("server-port", "").isdigit():
+        old_port = int(current["server-port"])
+    port = next_free_port(server_type, old_port, used)
+    properties = _port_properties(server_type, port)
+    moved = {old_port: port}
+    taken = used | ports_needed(server_type, port)
+    for enabled, key in (("enable-query", "query.port"), ("enable-rcon", "rcon.port")):
+        if current.get(enabled) != "true" or not current.get(key, "").isdigit():
+            continue
+        old_extra = int(current[key])
+        # Query normally shares the game port's number, so it moves along with it
+        if old_extra not in moved:
+            moved[old_extra] = next_free_port("", old_extra, taken)
+            taken = taken | {moved[old_extra]}
+        properties[key] = moved[old_extra]
+    return ClonePorts(moved.get(monitoring_port, monitoring_port), command, properties)
