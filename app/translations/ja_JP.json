@@ -28,7 +28,11 @@
         "start-error": "サーバー {} は起動に失敗しました。エラーコード: {}",
         "superError": "この動作を実行するには管理者である必要があります。",
         "terribleFailure": "深刻なエラーが発生しました！",
-        "duplicateId": "リクエストトークンは、特定のセッションID、またはトークンIDである必要があります。"
+        "duplicateId": "リクエストトークンは、特定のセッションID、またはトークンIDである必要があります。",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": "",
+        "experimental": ""
     },
     "serverDetails": {
         "terminal": "ターミナル",
@@ -42,7 +46,8 @@
         "playerControls": "プレイヤー管理",
         "reset": "スクロールをリセット",
         "schedule": "スケジュール",
-        "serverDetails": "サーバー情報"
+        "serverDetails": "サーバー情報",
+        "logFile": ""
     },
     "webhooks": {
         "name": "名前",
@@ -67,7 +72,9 @@
         "jar_update": "サーバーの実行ファイルがアップデートされました",
         "kill": "サーバーが終了しました",
         "webhook_body": "ウェブフックの本文",
-        "webhooks": "すべてのウェブフック"
+        "webhooks": "すべてのウェブフック",
+        "documentation": "",
+        "jinja2": ""
     },
     "404": {
         "contact": "DiscordでCraftyサポートに連絡",
@@ -102,7 +109,8 @@
         "yes": "はい"
     },
     "base": {
-        "doesNotWorkWithoutJavascript": "<strong>警告: </strong>JavaScriptが無効の状態では、Craftyは正常に動作しない恐れがあります!"
+        "doesNotWorkWithoutJavascript": "<strong>警告: </strong>JavaScriptが無効の状態では、Craftyは正常に動作しない恐れがあります!",
+        "getMFA": ""
     },
     "credits": {
         "developmentTeam": "開発チーム",
@@ -135,7 +143,32 @@
         "pageTitle": "ログインページをカスタマイズ",
         "preview": "プレビュー",
         "select": "選択",
-        "selectImage": "画像を選択"
+        "selectImage": "画像を選択",
+        "backgroundChooseExisting": "",
+        "backgroundUploadNew": "",
+        "changeApplied": "",
+        "embedChooseExisting": "",
+        "embedColorField": "",
+        "embedDescriptionField": "",
+        "embedEnabled": "",
+        "embedHelp": "",
+        "embedImageDefault": "",
+        "embedImageSelect": "",
+        "embedImageUpload": "",
+        "embedTitle": "",
+        "embedTitleField": "",
+        "embedUploadNew": "",
+        "imageDeleted": "",
+        "logoChooseExisting": "",
+        "logoDefault": "",
+        "logoFull": "",
+        "logoSquare": "",
+        "logoUploadNew": "",
+        "logosTitle": "",
+        "nothingToDelete": "",
+        "recommendedSize": "",
+        "unsavedChanges": "",
+        "uploadImage": ""
     },
     "dashboard": {
         "actions": "操作",
@@ -183,7 +216,14 @@
         "stop": "終了",
         "storage": "ストレージ",
         "version": "バージョン",
-        "welcome": "Craftyコントローラーへようこそ"
+        "welcome": "Craftyコントローラーへようこそ",
+        "stopAll": "",
+        "stopAllConfirm": "",
+        "stopAllServers": "",
+        "stoppingServers": "",
+        "port": "",
+        "serverIcon": "",
+        "columnSettings": ""
     },
     "datatables": {
         "i18n": {
@@ -272,7 +312,10 @@
         "cooldown": "クールダウンが有効です。一定時間後に再度入力してください",
         "totpSelect": "認証アプリ",
         "passwordRecovery": "復旧用のパスワード",
-        "totp": "認証コードを入力"
+        "totp": "認証コードを入力",
+        "accountDisabled": "",
+        "signInWithPasskey": "",
+        "orSeparator": ""
     },
     "notify": {
         "activityLog": "アクティブログ",
@@ -287,7 +330,9 @@
         "backup_title": "バックアップの移行についての警告",
         "schedule_desc": "スケジュールタスクがアップグレード中に完全に移行できなかったことを検知しました。スケジュールタブからスケジュールを確認してください。",
         "schedule_title": "スケジュールの移行についての警告",
-        "accountSettings": "アカウント設定"
+        "accountSettings": "アカウント設定",
+        "restoreFailed": "",
+        "restoreSuccess": ""
     },
     "offline": {
         "offline": "オフライン",
@@ -347,7 +392,8 @@
         "selectManager": "このロールのマネージャーを選択",
         "serverAccess": "閲覧可能か",
         "serverName": "サーバー名",
-        "serversDesc": "アクセスを許可するサーバーを選択してください"
+        "serversDesc": "アクセスを許可するサーバーを選択してください",
+        "requireMFA": ""
     },
     "serverBackups": {
         "actions": "操作",
@@ -392,7 +438,11 @@
         "status": "ステータス",
         "storage": "バックアップ保存場所",
         "storageLocation": "保存場所",
-        "storageLocationDesc": "バックアップを保存する場所を選択してください"
+        "storageLocationDesc": "バックアップを保存する場所を選択してください",
+        "inplace": "",
+        "snapshotDisclaimer": "",
+        "radioRequired": "",
+        "replace": ""
     },
     "serverConfig": {
         "bePatientDelete": "サーバーをCraftyパネルから削除する間、しばらくお待ちください。この画面はしばらくした後に閉じられます。",
@@ -450,7 +500,14 @@
         "update": "実行ファイルをアップデート",
         "yesDelete": "はい、削除してください",
         "yesDeleteFiles": "はい、ファイルを削除してください",
-        "timeoutExplain2": "実行する前のコマンド"
+        "timeoutExplain2": "実行する前のコマンド",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "ここではサーバーの設定を帰ることができます",
@@ -498,7 +555,23 @@
         "upload": "アップロード",
         "uploadTitle": "アップロード先: ",
         "waitUpload": "ファイルをアップロードしています。しばらくお待ちください。この処理には時間がかかることがあります。",
-        "yesDelete": "はい、この状況を理解しています"
+        "yesDelete": "はい、この状況を理解しています",
+        "serverModified": "",
+        "modified": "",
+        "more": "",
+        "move": "",
+        "moving": "",
+        "name": "",
+        "overwrite": "",
+        "permissions": "",
+        "repull": "",
+        "type": "",
+        "changeConflict": "",
+        "copy": "",
+        "copying": "",
+        "cancel": "",
+        "operationStatus": "",
+        "options": ""
     },
     "serverMetrics": {
         "resetZoom": "ズームをリセット",
@@ -508,7 +581,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "アクセスが禁止されたプレイヤー",
         "loadingBannedPlayers": "アクセスが禁止されたプレイヤーを表示中",
-        "players": "プレイヤー"
+        "players": "プレイヤー",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "サーバーをバックアップ",
@@ -564,7 +638,13 @@
         "no": "いいえ",
         "no-schedule": "このサーバーには現在スケジュールがありません。クリックして作成してください",
         "scheduledTasks": "スケジュールされたタスク",
-        "yes": "はい"
+        "yes": "はい",
+        "backupPol": "",
+        "runNow": "",
+        "runNowTitle": "",
+        "taskQueued": "",
+        "confirmRunNow": "",
+        "cascadeChildren": ""
     },
     "serverStats": {
         "cpuUsage": "CPU使用率",
@@ -595,7 +675,11 @@
         "starting": "遅延起動",
         "stop": "停止",
         "stopScroll": "自動スクロールを停止",
-        "updating": "更新中..."
+        "updating": "更新中...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "サーバーファイルの絶対パス",
@@ -642,7 +726,13 @@
         "unsupported": "バージョン1.8未満のマインクラフトはCraftyでサポートされていません。インストールした場合、正常に動作しないかもしれません。",
         "uploadButton": "アップロード",
         "uploadZip": "サーバーをインポートするためにzipファイルをアップロード",
-        "zipPath": "サーバーファイルのパス"
+        "zipPath": "サーバーファイルのパス",
+        "authenticate": "",
+        "zipError": "",
+        "authenticateAway": "",
+        "experimental": "",
+        "experimentalFeature": "",
+        "plugins": ""
     },
     "sidebar": {
         "contribute": "貢献",
@@ -651,7 +741,8 @@
         "documentation": "ドキュメント",
         "inApp": "アプリ内ドキュメント",
         "newServer": "新しいサーバーを作成",
-        "servers": "サーバー"
+        "servers": "サーバー",
+        "panelSettings": ""
     },
     "startup": {
         "almost": "もうすぐ完了します。",
@@ -701,7 +792,15 @@
         "userRolesDesc": "ユーザーの属しているロール",
         "userSettings": "ユーザー設定",
         "userTheme": "UIテーマ",
-        "uses": "許可されている使用回数 (-1で無制限)"
+        "uses": "許可されている使用回数 (-1で無制限)",
+        "changePass": "",
+        "changeUser": "",
+        "editTOTP": "",
+        "hints": "",
+        "selfDisable": "",
+        "totpHeader": "",
+        "passkeyHeader": "",
+        "totpIdReq": ""
     },
     "validators": {
         "backupName": "バックアップ名は3文字以上の文字列である必要があります。",
@@ -722,7 +821,17 @@
         "typeInteger": "数値である必要があります。",
         "typeList": "リストか配列である必要があります ",
         "typeString": "文字列である必要があります。",
-        "userName": " すべて小文字の文字列で、4文字以上20文字以下の文字列である必要があります"
+        "userName": " すべて小文字の文字列で、4文字以上20文字以下の文字列である必要があります",
+        "2FAerror": "",
+        "additionalProperties": "",
+        "imageTooLarge": "",
+        "invalidImageType": "",
+        "mfaName": "",
+        "passProp": "",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": "",
+        "typeEpoch": "",
+        "totp": ""
     },
     "otp": {
         "name": "名前",
@@ -738,6 +847,110 @@
         "backupCodesMax": "バックアップコードが最大数の6個に達しています。",
         "backupOtp": "多段階認証がバックアップコードを要求するために必要です",
         "saveWarn": "管理画面にアクセスできるようにするために、バックアップコードを必ず保存してください",
-        "confirm2FA": "認証コードを確認してください"
+        "confirm2FA": "認証コードを確認してください",
+        "renewRecovery": "",
+        "goToPage": "",
+        "mfaWarn": "",
+        "newName": "",
+        "newOTP": "",
+        "otpReq": "",
+        "otpTitle": "",
+        "verify": "",
+        "verifyTitle": ""
+    },
+    "configJson": {
+        "False": "",
+        "allow_nsfw_profile_pictures": "",
+        "True": "",
+        "big_bucket_repo": "",
+        "cookie_expire": "",
+        "crafty_logs_delete_after_days": "",
+        "delete_default_json": "",
+        "dir_size_poll_freq_minutes": "",
+        "disabled_language_files": "",
+        "general": "",
+        "history_max_age": "",
+        "https_port": "",
+        "logs": "",
+        "miscellaneous": "",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": "",
+        "keywords": "",
+        "language": "",
+        "max_audit_entries": "",
+        "max_log_lines": "",
+        "max_login_attempts": "",
+        "monitored_mounts": "",
+        "monitoring": "",
+        "reset_secrets_on_next_boot": "",
+        "security": "",
+        "show_contribute_link": "",
+        "show_errors": "",
+        "max_image_upload_size_mb": "",
+        "stats_update_frequency_seconds": "",
+        "submit": "",
+        "superMFA": "",
+        "virtual_terminal_lines": "",
+        "enable_otp_skew": "",
+        "enable_user_self_delete": "",
+        "experimental": "",
+        "time_range_presets": "",
+        "sampling_tiers": "",
+        "sampling_fallback_divisor": "",
+        "enable_passkey_auth": "",
+        "passkey_rp_name": "",
+        "silent_notif_fields": ""
+    },
+    "passkey": {
+        "disabled": "",
+        "browserNotSupported": "",
+        "deleteFailed": "",
+        "updateFailed": "",
+        "verificationFailed": "",
+        "loginFailed": "",
+        "authFailed": "",
+        "title": "",
+        "passkeyTitle": "",
+        "addNew": "",
+        "newPasskey": "",
+        "newName": "",
+        "registerTitle": "",
+        "defaultName": "",
+        "name": "",
+        "deviceType": "",
+        "createdAt": "",
+        "lastUsed": "",
+        "actions": "",
+        "delete": "",
+        "deleteConfirm": "",
+        "yes": "",
+        "no": "",
+        "singleDevice": "",
+        "multiDevice": "",
+        "backedUp": "",
+        "never": "",
+        "cancelled": "",
+        "insecureContext": "",
+        "registrationFailed": "",
+        "registrationSuccess": "",
+        "success": "",
+        "disablePasswordAuth": "",
+        "disablePasswordAuthDesc": "",
+        "disablePasswordAuthWarning": "",
+        "requiresPasskey": "",
+        "passwordAuthDisabled": ""
+    },
+    "serverFilesEditor": {
+        "saved": "",
+        "save": "",
+        "unsavedChanges": ""
+    },
+    "serverUpdate": {
+        "monitorUpdate": "",
+        "newVersion": "",
+        "updateCtr": "",
+        "upToDate": ""
     }
 }

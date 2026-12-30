@@ -44,7 +44,13 @@
         "serverPort": "서버 포트",
         "serverSelect": "서버 선택",
         "serverType": "서버 타입",
-        "serverUpload": "ZIP으로 압축된 서버파일 업로드"
+        "serverUpload": "ZIP으로 압축된 서버파일 업로드",
+        "experimental": "",
+        "experimentalFeature": "",
+        "zipError": "",
+        "authenticate": "",
+        "authenticateAway": "",
+        "plugins": ""
     },
     "sidebar": {
         "contribute": "기여자",
@@ -111,7 +117,8 @@
         "changeUser": "사용자 이름 변경",
         "hints": "힌트 활성화",
         "totpHeader": "멀티 팩터 인증(MFA)",
-        "selfDisable": "자신의 계정을 비활성화할 수 없습니다"
+        "selfDisable": "자신의 계정을 비활성화할 수 없습니다",
+        "passkeyHeader": ""
     },
     "validators": {
         "taskIntervalType": "작업 반복 유형은 다음 중 하나여야 합니다: ",
@@ -137,7 +144,12 @@
         "totp": "MFA 코드는 6자리 숫자여야 합니다.",
         "additionalProperties": "추가 속성을 전달할 수 없습니다",
         "mfaName": "속성 입력은 문자열 유형과 3자 이상이어야 합니다",
-        "passProp": "비밀번호는 최소 길이가 8자인 문자열이어야 합니다."
+        "passProp": "비밀번호는 최소 길이가 8자인 문자열이어야 합니다.",
+        "imageTooLarge": "",
+        "invalidImageType": "",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": "",
+        "typeEpoch": ""
     },
     "webhooks": {
         "trigger": "트리거",
@@ -233,7 +245,32 @@
         "pageTitle": "로그인 페이지 사용자 지정",
         "preview": "미리보기",
         "select": "선택",
-        "selectImage": "이미지 선택"
+        "selectImage": "이미지 선택",
+        "recommendedSize": "",
+        "unsavedChanges": "",
+        "uploadImage": "",
+        "logoChooseExisting": "",
+        "logoDefault": "",
+        "logoFull": "",
+        "logoSquare": "",
+        "logoUploadNew": "",
+        "logosTitle": "",
+        "nothingToDelete": "",
+        "backgroundChooseExisting": "",
+        "backgroundUploadNew": "",
+        "changeApplied": "",
+        "embedChooseExisting": "",
+        "embedColorField": "",
+        "embedDescriptionField": "",
+        "embedEnabled": "",
+        "embedHelp": "",
+        "embedImageDefault": "",
+        "embedImageSelect": "",
+        "embedImageUpload": "",
+        "embedTitle": "",
+        "embedTitleField": "",
+        "embedUploadNew": "",
+        "imageDeleted": ""
     },
     "dashboard": {
         "actions": "동작",
@@ -281,7 +318,14 @@
         "stop": "정지",
         "storage": "저장공간",
         "version": "버전",
-        "welcome": "Crafty Controller에 오신걸 환영합니다"
+        "welcome": "Crafty Controller에 오신걸 환영합니다",
+        "port": "",
+        "serverIcon": "",
+        "stopAll": "",
+        "stopAllConfirm": "",
+        "stopAllServers": "",
+        "stoppingServers": "",
+        "columnSettings": ""
     },
     "datatables": {
         "i18n": {
@@ -377,7 +421,11 @@
         "start-error": "서버 {} 시작에 실패했습니다. 오류 코드: {}",
         "superError": "이 작업을 수행할려면 'Super User' 이어야 합니다.",
         "terribleFailure": "끔직한 실패에요!",
-        "duplicateId": "요청 토큰에서 session_id와 token_id는 둘 중 하나만 선택해야 해요."
+        "duplicateId": "요청 토큰에서 session_id와 token_id는 둘 중 하나만 선택해야 해요.",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": "",
+        "experimental": ""
     },
     "footer": {
         "allRightsReserved": "All rights reserved",
@@ -402,7 +450,9 @@
         "totpSelect": "인증 앱",
         "passwordRecovery": "비밀번호 재설정",
         "totp": "인증 앱에서 생성된 코드를 입력하세요.",
-        "accountDisabled": "사용자 계정이 관리적으로 비활성화되었습니다. 자세한 내용은 시스템 관리자에게 문의하세요."
+        "accountDisabled": "사용자 계정이 관리적으로 비활성화되었습니다. 자세한 내용은 시스템 관리자에게 문의하세요.",
+        "signInWithPasskey": "",
+        "orSeparator": ""
     },
     "notify": {
         "activityLog": "활동 로그",
@@ -587,7 +637,14 @@
         "timeoutExplain2": "이 시간이 지나면 프로세스를 강제로 종료합니다.",
         "update": "실행 파일 업데이트",
         "yesDelete": "네, 삭제합니다",
-        "yesDeleteFiles": "모든 파일을 삭제합니다"
+        "yesDeleteFiles": "모든 파일을 삭제합니다",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "여기에서 서버의 설정을 변경할 수 있습니다",
@@ -618,7 +675,8 @@
         "reset": "스크롤 초기화",
         "schedule": "스케줄",
         "serverDetails": "서버 상세정보",
-        "terminal": "터미널"
+        "terminal": "터미널",
+        "logFile": ""
     },
     "serverFiles": {
         "clickUpload": "파일을 선택하려면 여기를 클릭하세요",
@@ -649,7 +707,23 @@
         "upload": "업로드",
         "uploadTitle": "파일 업로드: ",
         "waitUpload": "파일을 업로드하는 동안 잠시 기다려 주세요... 시간이 걸릴 수 있습니다.",
-        "yesDelete": "네, 결과를 이해했습니다"
+        "yesDelete": "네, 결과를 이해했습니다",
+        "modified": "",
+        "more": "",
+        "moving": "",
+        "name": "",
+        "operationStatus": "",
+        "options": "",
+        "overwrite": "",
+        "permissions": "",
+        "repull": "",
+        "serverModified": "",
+        "type": "",
+        "move": "",
+        "cancel": "",
+        "changeConflict": "",
+        "copy": "",
+        "copying": ""
     },
     "serverMetrics": {
         "resetZoom": "확대 초기화",
@@ -659,7 +733,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "차단된 플레이어",
         "loadingBannedPlayers": "차단된 플레이어를 불러오는 중",
-        "players": "플레이어"
+        "players": "플레이어",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "서버 백업",
@@ -716,7 +791,12 @@
         "no-schedule": "현재 서버에 대한 예약이 없습니다. 시작하려면 다음을 클릭합니다",
         "scheduledTasks": "스케줄 작업",
         "yes": "예",
-        "backupPol": "백업 정책"
+        "backupPol": "백업 정책",
+        "runNow": "",
+        "runNowTitle": "",
+        "confirmRunNow": "",
+        "cascadeChildren": "",
+        "taskQueued": ""
     },
     "serverStats": {
         "cpuUsage": "CPU 사용량",
@@ -747,7 +827,11 @@
         "starting": "시작 지연",
         "stop": "정지",
         "stopScroll": "자동 스크롤 중지",
-        "updating": "업데이트 중..."
+        "updating": "업데이트 중...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "otp": {
         "deleteConfirm": "이 MFA 메서드를 삭제하시겠습니까?",
@@ -805,6 +889,68 @@
         "security": "보안",
         "logs": "로그",
         "monitoring": "모니터링",
-        "miscellaneous": "기타"
+        "miscellaneous": "기타",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": "",
+        "max_image_upload_size_mb": "",
+        "time_range_presets": "",
+        "sampling_tiers": "",
+        "sampling_fallback_divisor": "",
+        "enable_passkey_auth": "",
+        "passkey_rp_name": "",
+        "silent_notif_fields": "",
+        "experimental": ""
+    },
+    "passkey": {
+        "newPasskey": "",
+        "newName": "",
+        "registerTitle": "",
+        "defaultName": "",
+        "name": "",
+        "deviceType": "",
+        "requiresPasskey": "",
+        "passwordAuthDisabled": "",
+        "deleteFailed": "",
+        "updateFailed": "",
+        "verificationFailed": "",
+        "loginFailed": "",
+        "authFailed": "",
+        "multiDevice": "",
+        "backedUp": "",
+        "title": "",
+        "passkeyTitle": "",
+        "addNew": "",
+        "createdAt": "",
+        "lastUsed": "",
+        "actions": "",
+        "delete": "",
+        "deleteConfirm": "",
+        "yes": "",
+        "no": "",
+        "singleDevice": "",
+        "never": "",
+        "disabled": "",
+        "browserNotSupported": "",
+        "cancelled": "",
+        "insecureContext": "",
+        "registrationFailed": "",
+        "registrationSuccess": "",
+        "success": "",
+        "disablePasswordAuth": "",
+        "disablePasswordAuthDesc": "",
+        "disablePasswordAuthWarning": ""
+    },
+    "serverFilesEditor": {
+        "saved": "",
+        "save": "",
+        "unsavedChanges": ""
+    },
+    "serverUpdate": {
+        "monitorUpdate": "",
+        "newVersion": "",
+        "updateCtr": "",
+        "upToDate": ""
     }
 }

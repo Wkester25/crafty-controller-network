@@ -32,7 +32,8 @@
         "yes": "Ano"
     },
     "base": {
-        "doesNotWorkWithoutJavascript": "<strong>Varování: </strong>Crafty nefunguje správně, pokud není povolen JavaScript!"
+        "doesNotWorkWithoutJavascript": "<strong>Varování: </strong>Crafty nefunguje správně, pokud není povolen JavaScript!",
+        "getMFA": ""
     },
     "credits": {
         "developmentTeam": "Vývojový tým",
@@ -65,7 +66,32 @@
         "pageTitle": "Vlastní přihlašovací stránka",
         "preview": "Náhled",
         "select": "Vybrat",
-        "selectImage": "Vybrat obrázek"
+        "selectImage": "Vybrat obrázek",
+        "embedImageDefault": "",
+        "embedImageSelect": "",
+        "embedImageUpload": "",
+        "backgroundChooseExisting": "",
+        "backgroundUploadNew": "",
+        "changeApplied": "",
+        "embedChooseExisting": "",
+        "embedColorField": "",
+        "embedDescriptionField": "",
+        "embedEnabled": "",
+        "embedHelp": "",
+        "embedTitle": "",
+        "embedTitleField": "",
+        "embedUploadNew": "",
+        "imageDeleted": "",
+        "logoChooseExisting": "",
+        "logoDefault": "",
+        "logoFull": "",
+        "logoSquare": "",
+        "logoUploadNew": "",
+        "logosTitle": "",
+        "nothingToDelete": "",
+        "recommendedSize": "",
+        "unsavedChanges": "",
+        "uploadImage": ""
     },
     "dashboard": {
         "actions": "Akce",
@@ -113,7 +139,14 @@
         "stop": "Zastavit",
         "storage": "úložiště",
         "version": "Verze",
-        "welcome": "Vítejte v Crafty Controlleru"
+        "welcome": "Vítejte v Crafty Controlleru",
+        "columnSettings": "",
+        "port": "",
+        "serverIcon": "",
+        "stopAll": "",
+        "stopAllConfirm": "",
+        "stopAllServers": "",
+        "stoppingServers": ""
     },
     "datatables": {
         "i18n": {
@@ -208,7 +241,12 @@
         "selfHost": "Pokud Hostujete sami toto uložiště prosím zkontrolujte adresu nebo si přečtěte náš průvodce odstraňováním problémů.",
         "start-error": "Server {} se nepodařilo spustit s kódem chyby: {}",
         "superError": "Pro dokončení této akce musíte být super uživatel.",
-        "terribleFailure": "Jaké strašné selhání!"
+        "terribleFailure": "Jaké strašné selhání!",
+        "duplicateId": "",
+        "experimental": "",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": ""
     },
     "footer": {
         "allRightsReserved": "Všechna práva vyhrazena",
@@ -222,7 +260,20 @@
         "login": "Přihlásit se",
         "password": "Heslo",
         "username": "Uživatelské jméno",
-        "viewStatus": "Podívejte se na statusy systému"
+        "viewStatus": "Podívejte se na statusy systému",
+        "2fa": "",
+        "2faRecovery": "",
+        "accountDisabled": "",
+        "backupCode": "",
+        "backupCodeTitle": "",
+        "burnedBackupCode": "",
+        "cooldown": "",
+        "totp": "",
+        "totpSelect": "",
+        "signInWithPasskey": "",
+        "orSeparator": "",
+        "cancel": "",
+        "passwordRecovery": ""
     },
     "notify": {
         "activityLog": "Záznamy o činnosti",
@@ -233,7 +284,13 @@
         "logout": "Odhlásit se",
         "preparingLogs": " Počkejte prosím, než připravíme vaše protokoly... Až budou připraveny, pošleme vám oznámení. U rozsáhlých zavádění to může chvíli trvat.",
         "supportLogs": "Protokoly podpory",
-        "backup_desc": ""
+        "backup_desc": "",
+        "schedule_title": "",
+        "backup_title": "",
+        "schedule_desc": "",
+        "accountSettings": "",
+        "restoreFailed": "",
+        "restoreSuccess": ""
     },
     "offline": {
         "offline": "Offline",
@@ -293,7 +350,8 @@
         "selectManager": "Výběr manažera pro tuto roli",
         "serverAccess": "Přístup?",
         "serverName": "Název serveru",
-        "serversDesc": "servery, ke kterým má tato role přístup"
+        "serversDesc": "servery, ke kterým má tato role přístup",
+        "requireMFA": ""
     },
     "serverBackups": {
         "actions": "Akce",
@@ -338,7 +396,11 @@
         "status": "Stav",
         "storage": "Lokace uložiště",
         "storageLocation": "Umístění úložiště",
-        "storageLocationDesc": "Kam chcete ukládat zálohy?"
+        "storageLocationDesc": "Kam chcete ukládat zálohy?",
+        "radioRequired": "",
+        "replace": "",
+        "inplace": "",
+        "snapshotDisclaimer": ""
     },
     "serverConfig": {
         "bePatientDelete": "Buďte prosím trpěliví, než odstraníme váš server z panelu Crafty. Tato obrazovka se za chvíli zavře.",
@@ -396,7 +458,14 @@
         "timeoutExplain2": "než proces ukončí.",
         "update": "Aktualizovat spustitelný soubor",
         "yesDelete": "Ano, smazat",
-        "yesDeleteFiles": "Ano, smazat soubory"
+        "yesDeleteFiles": "Ano, smazat soubory",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "Zde můžete změnit konfiguraci serveru.",
@@ -427,7 +496,8 @@
         "reset": "Obnovit posuvník",
         "schedule": "Harmonogram",
         "serverDetails": "Podrobnosti o serveru",
-        "terminal": "Terminál"
+        "terminal": "Terminál",
+        "logFile": ""
     },
     "serverFiles": {
         "clickUpload": "Klikněte sem a vyberte své soubory",
@@ -458,7 +528,23 @@
         "upload": "Nahrát",
         "uploadTitle": "Nahrát soubory do: ",
         "waitUpload": "Počkejte prosím, než se vaše soubory nahrají... To může chvíli trvat.",
-        "yesDelete": "Ano, chápu následky"
+        "yesDelete": "Ano, chápu následky",
+        "cancel": "",
+        "changeConflict": "",
+        "copy": "",
+        "copying": "",
+        "moving": "",
+        "name": "",
+        "type": "",
+        "operationStatus": "",
+        "options": "",
+        "overwrite": "",
+        "permissions": "",
+        "repull": "",
+        "serverModified": "",
+        "modified": "",
+        "more": "",
+        "move": ""
     },
     "serverMetrics": {
         "resetZoom": "Reset Zoom",
@@ -468,7 +554,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "Zabanovaní hráči",
         "loadingBannedPlayers": "Načítání zabanovaných hráčů",
-        "players": "Hráči"
+        "players": "Hráči",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "Zálohovat server",
@@ -524,7 +611,13 @@
         "no": "Ne",
         "no-schedule": "Teď tu nejsou žádné úkoly pro tento server. Pro nový úkol klini",
         "scheduledTasks": "Naplánované úlohy",
-        "yes": "Ano"
+        "yes": "Ano",
+        "backupPol": "",
+        "runNow": "",
+        "runNowTitle": "",
+        "confirmRunNow": "",
+        "cascadeChildren": "",
+        "taskQueued": ""
     },
     "serverStats": {
         "cpuUsage": "Využití CPU",
@@ -555,7 +648,11 @@
         "starting": "Zpožděný start",
         "stop": "Zastavit",
         "stopScroll": "Zastavit automatické posouvání",
-        "updating": "Aktualizace..."
+        "updating": "Aktualizace...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "Absolutní cesta k serveru",
@@ -602,7 +699,13 @@
         "unsupported": "Verze Minecraftu nižší než 1.8 nejsou v Crafty podporovány. Přesto si ji můžete nainstalovat. Není zaručena funkčnost",
         "uploadButton": "Nahrát",
         "uploadZip": "Nahrání souboru Zip pro importování serveru",
-        "zipPath": "Cesta k serveru"
+        "zipPath": "Cesta k serveru",
+        "plugins": "",
+        "zipError": "",
+        "authenticate": "",
+        "authenticateAway": "",
+        "experimental": "",
+        "experimentalFeature": ""
     },
     "sidebar": {
         "contribute": "Přispět",
@@ -611,7 +714,8 @@
         "documentation": "Dokumentace",
         "inApp": "V lokalní dokumentaci",
         "newServer": "Vytvořit nový server",
-        "servers": "Servery"
+        "servers": "Servery",
+        "panelSettings": ""
     },
     "startup": {
         "almost": "Dokončuji. Držte se...",
@@ -661,7 +765,15 @@
         "userRolesDesc": "Role, jejichž je tento uživatel členem.",
         "userSettings": "Nastavení uživatele",
         "userTheme": "Motiv UI",
-        "uses": "Počet povolených použití (-1==bez omezení)"
+        "uses": "Počet povolených použití (-1==bez omezení)",
+        "changePass": "",
+        "changeUser": "",
+        "selfDisable": "",
+        "totpHeader": "",
+        "passkeyHeader": "",
+        "totpIdReq": "",
+        "editTOTP": "",
+        "hints": ""
     },
     "webhooks": {
         "areYouSureDel": "Seš si jistý že chceš smazat tento webhook?",
@@ -686,6 +798,159 @@
         "type": "Typ webhooku",
         "url": "Webhook URL",
         "webhook_body": "Webhook Body",
-        "webhooks": "Webhooky"
+        "webhooks": "Webhooky",
+        "documentation": "",
+        "jinja2": ""
+    },
+    "validators": {
+        "passProp": "",
+        "imageTooLarge": "",
+        "invalidImageType": "",
+        "mfaName": "",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": "",
+        "typeEmail": "",
+        "typeEpoch": "",
+        "typeIntMinVal0": "",
+        "typeInteger": "",
+        "2FAerror": "",
+        "additionalProperties": "",
+        "enumErr": "",
+        "filesPageLen": "",
+        "insufficientPerms": "",
+        "roleManager": "",
+        "roleName": "",
+        "roleServerId": "",
+        "roleServerPerms": "",
+        "serverCreateName": "",
+        "serverExeCommand": "",
+        "serverLogPath": "",
+        "taskIntervalType": "",
+        "totp": "",
+        "typeBool": "",
+        "backupName": "",
+        "typeList": "",
+        "typeString": "",
+        "userName": ""
+    },
+    "configJson": {
+        "max_image_upload_size_mb": "",
+        "time_range_presets": "",
+        "sampling_tiers": "",
+        "sampling_fallback_divisor": "",
+        "superMFA": "",
+        "virtual_terminal_lines": "",
+        "enable_passkey_auth": "",
+        "passkey_rp_name": "",
+        "silent_notif_fields": "",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": "",
+        "max_log_lines": "",
+        "miscellaneous": "",
+        "monitoring": "",
+        "reset_secrets_on_next_boot": "",
+        "security": "",
+        "show_contribute_link": "",
+        "show_errors": "",
+        "stats_update_frequency_seconds": "",
+        "delete_default_json": "",
+        "general": "",
+        "history_max_age": "",
+        "https_port": "",
+        "keywords": "",
+        "language": "",
+        "logs": "",
+        "max_audit_entries": "",
+        "max_login_attempts": "",
+        "monitored_mounts": "",
+        "False": "",
+        "True": "",
+        "allow_nsfw_profile_pictures": "",
+        "big_bucket_repo": "",
+        "cookie_expire": "",
+        "crafty_logs_delete_after_days": "",
+        "dir_size_poll_freq_minutes": "",
+        "disabled_language_files": "",
+        "enable_otp_skew": "",
+        "enable_user_self_delete": "",
+        "experimental": "",
+        "submit": ""
+    },
+    "otp": {
+        "confirm2FA": "",
+        "copyBackupCodes": "",
+        "delete": "",
+        "deleteConfirm": "",
+        "goToPage": "",
+        "id": "",
+        "mfaWarn": "",
+        "name": "",
+        "newName": "",
+        "newOTP": "",
+        "no": "",
+        "otpReq": "",
+        "backupCodesMax": "",
+        "backupOtp": "",
+        "config": "",
+        "2faCreate": "",
+        "backupCodes": "",
+        "otpTitle": "",
+        "renewRecovery": "",
+        "saveWarn": "",
+        "verify": "",
+        "verifyTitle": "",
+        "yes": ""
+    },
+    "passkey": {
+        "registerTitle": "",
+        "defaultName": "",
+        "name": "",
+        "deviceType": "",
+        "createdAt": "",
+        "lastUsed": "",
+        "actions": "",
+        "delete": "",
+        "deleteConfirm": "",
+        "yes": "",
+        "title": "",
+        "passkeyTitle": "",
+        "addNew": "",
+        "newPasskey": "",
+        "newName": "",
+        "no": "",
+        "singleDevice": "",
+        "multiDevice": "",
+        "requiresPasskey": "",
+        "passwordAuthDisabled": "",
+        "deleteFailed": "",
+        "updateFailed": "",
+        "verificationFailed": "",
+        "loginFailed": "",
+        "backedUp": "",
+        "never": "",
+        "disabled": "",
+        "browserNotSupported": "",
+        "cancelled": "",
+        "insecureContext": "",
+        "registrationFailed": "",
+        "registrationSuccess": "",
+        "success": "",
+        "disablePasswordAuth": "",
+        "disablePasswordAuthDesc": "",
+        "disablePasswordAuthWarning": "",
+        "authFailed": ""
+    },
+    "serverUpdate": {
+        "newVersion": "",
+        "updateCtr": "",
+        "upToDate": "",
+        "monitorUpdate": ""
+    },
+    "serverFilesEditor": {
+        "saved": "",
+        "save": "",
+        "unsavedChanges": ""
     }
 }

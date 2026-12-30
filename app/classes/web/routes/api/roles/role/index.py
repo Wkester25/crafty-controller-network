@@ -1,5 +1,4 @@
 from jsonschema import ValidationError, validate
-import orjson
 from peewee import DoesNotExist, IntegrityError
 from app.classes.models.crafty_permissions import EnumPermissionsCrafty
 from app.classes.web.base_api_handler import BaseApiHandler
@@ -188,12 +187,9 @@ class ApiRolesRoleIndexHandler(BaseApiHandler):
                 },
             )
 
-        try:
-            data = orjson.loads(self.request.body)
-        except orjson.JSONDecodeError as e:
-            return self.finish_json(
-                400, {"status": "error", "error": "INVALID_JSON", "error_data": str(e)}
-            )
+        valid_json, data = self.parse_json_body()
+        if not valid_json:
+            return
 
         try:
             if self.is_superuser(auth_data):

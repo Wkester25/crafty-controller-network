@@ -32,7 +32,8 @@
         "yes": "Jā"
     },
     "base": {
-        "doesNotWorkWithoutJavascript": "<strong>Brīdinājums: </strong>Crafty nestrādā pareizi, ja nav iespējots JavaScipt!"
+        "doesNotWorkWithoutJavascript": "<strong>Brīdinājums: </strong>Crafty nestrādā pareizi, ja nav iespējots JavaScipt!",
+        "getMFA": ""
     },
     "credits": {
         "developmentTeam": "Izstrādes Komanda",
@@ -65,7 +66,32 @@
         "pageTitle": "Pielāgota Pieteikšanās Lapa",
         "preview": "Priekškatīt",
         "select": "Izvēlēties",
-        "selectImage": "Izvēlies attēlu"
+        "selectImage": "Izvēlies attēlu",
+        "backgroundChooseExisting": "",
+        "backgroundUploadNew": "",
+        "changeApplied": "",
+        "embedChooseExisting": "",
+        "embedColorField": "",
+        "embedDescriptionField": "",
+        "embedEnabled": "",
+        "embedHelp": "",
+        "embedImageDefault": "",
+        "embedImageSelect": "",
+        "embedImageUpload": "",
+        "embedTitle": "",
+        "embedTitleField": "",
+        "embedUploadNew": "",
+        "imageDeleted": "",
+        "logoDefault": "",
+        "logoFull": "",
+        "logoSquare": "",
+        "logoUploadNew": "",
+        "logosTitle": "",
+        "nothingToDelete": "",
+        "recommendedSize": "",
+        "unsavedChanges": "",
+        "uploadImage": "",
+        "logoChooseExisting": ""
     },
     "dashboard": {
         "actions": "Darbības",
@@ -113,7 +139,14 @@
         "stop": "Apturēt",
         "storage": "Glabātuve",
         "version": "Versija",
-        "welcome": "Esiet sveicināts Crafty Controller"
+        "welcome": "Esiet sveicināts Crafty Controller",
+        "columnSettings": "",
+        "stopAll": "",
+        "stopAllConfirm": "",
+        "stopAllServers": "",
+        "stoppingServers": "",
+        "port": "",
+        "serverIcon": ""
     },
     "datatables": {
         "i18n": {
@@ -208,7 +241,12 @@
         "selfHost": "Ja jūs paši uzturat šo repozitoriju, pārbaudiet savu adresi vai apskatiet mūsu kļūdu novēršanas dokumentāciju.",
         "start-error": "Serveris {} neveiskmīgi startējās ar kļūdas kodu: {}",
         "superError": "Jums ir jābūt super lietotājam lai veiktu šo darbību.",
-        "terribleFailure": "Kas par neveiksmi!"
+        "terribleFailure": "Kas par neveiksmi!",
+        "duplicateId": "",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": "",
+        "experimental": ""
     },
     "footer": {
         "allRightsReserved": "Visas tiesības aizsargātas",
@@ -222,7 +260,20 @@
         "login": "Ieiet",
         "password": "Parole",
         "username": "Lietotājvārds",
-        "viewStatus": "Rādīt publisko Statusa Lapu"
+        "viewStatus": "Rādīt publisko Statusa Lapu",
+        "2fa": "",
+        "2faRecovery": "",
+        "accountDisabled": "",
+        "backupCode": "",
+        "backupCodeTitle": "",
+        "burnedBackupCode": "",
+        "cancel": "",
+        "cooldown": "",
+        "passwordRecovery": "",
+        "totp": "",
+        "totpSelect": "",
+        "signInWithPasskey": "",
+        "orSeparator": ""
     },
     "notify": {
         "activityLog": "Aktivitātes Logi",
@@ -236,7 +287,10 @@
         "preparingLogs": " Lūdzu uzgaidiet kamēr mēs sagatavojam jūsu log datnes... Mēs jums nosūtīsim paziņojumu kad tās būs gatavas. Tas var aizņemt kādu laiku priekš lielām instalācijām.",
         "schedule_desc": "Mēs noteicām ka daži vai visi no jūsu darbību grafikiem nebija veiksmīgi pārnesti atjauninājuma laikā. Lūdzu pārskatiet savus grafikus grafiku cilnē.",
         "schedule_title": "Grafiku Migrācijas Brīdinājums",
-        "supportLogs": "Atbalsta Logi"
+        "supportLogs": "Atbalsta Logi",
+        "accountSettings": "",
+        "restoreFailed": "",
+        "restoreSuccess": ""
     },
     "offline": {
         "offline": "Bezsaistē",
@@ -296,7 +350,8 @@
         "selectManager": "Izvēlies pārvaldnieku šai lomai",
         "serverAccess": "Piekļuve?",
         "serverName": "Servera Nosaukums",
-        "serversDesc": "serveri, kuriem šai lomai ir atļauta piekļuve"
+        "serversDesc": "serveri, kuriem šai lomai ir atļauta piekļuve",
+        "requireMFA": ""
     },
     "serverBackups": {
         "actions": "Darbības",
@@ -341,7 +396,11 @@
         "status": "Statuss",
         "storage": "Glabātavas Vieta",
         "storageLocation": "Krātuves Vieta",
-        "storageLocationDesc": "Kur jūs vēlaties saglabāt dublējumus?"
+        "storageLocationDesc": "Kur jūs vēlaties saglabāt dublējumus?",
+        "inplace": "",
+        "radioRequired": "",
+        "replace": "",
+        "snapshotDisclaimer": ""
     },
     "serverConfig": {
         "bePatientDelete": "Lūdzu esiet pacietīgs, kamēr mēs noņemam jūsu serveri no Crafty paneļa. Šis ekrāns aizvērsies pēc maza brītiņa.",
@@ -399,7 +458,14 @@
         "timeoutExplain2": "komandas nosūtīšanas pirms tiks izbeigts process.",
         "update": "Atjaunot Izpildāmo Failu",
         "yesDelete": "Jā, dzēst",
-        "yesDeleteFiles": "Jā, dzēst failus"
+        "yesDeleteFiles": "Jā, dzēst failus",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "Šeit jūs varat izmaninīt servera konfigurāciju",
@@ -430,7 +496,8 @@
         "reset": "Atiestatīt Rullēšanu",
         "schedule": "Grafiks",
         "serverDetails": "Servera Detaļas",
-        "terminal": "Terminālis"
+        "terminal": "Terminālis",
+        "logFile": ""
     },
     "serverFiles": {
         "clickUpload": "Nospied šeit lai izvēlētos savus failus",
@@ -461,7 +528,23 @@
         "upload": "Augšupielādēt",
         "uploadTitle": "Augšupielādēt failus uz: ",
         "waitUpload": "Lūdzu uzgaidiet kamēr mēs augšupielādējam jūsu failus... Tas var aizņemt kādu brīdi.",
-        "yesDelete": "Jā, es saprotu sekas"
+        "yesDelete": "Jā, es saprotu sekas",
+        "copying": "",
+        "moving": "",
+        "copy": "",
+        "cancel": "",
+        "changeConflict": "",
+        "modified": "",
+        "more": "",
+        "move": "",
+        "name": "",
+        "operationStatus": "",
+        "options": "",
+        "overwrite": "",
+        "permissions": "",
+        "repull": "",
+        "serverModified": "",
+        "type": ""
     },
     "serverMetrics": {
         "resetZoom": "Atiestatīt Tuvinājumu",
@@ -471,7 +554,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "Aizliegtie Spēlētāji",
         "loadingBannedPlayers": "Ielādē Aizliegtos (Banned) Spēlētājus",
-        "players": "Spelētāji"
+        "players": "Spelētāji",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "Dublēt Serveri",
@@ -527,7 +611,13 @@
         "no": "Nē",
         "no-schedule": "Pašlaik šim serverim nav grafiku. Lai sāktu, spied",
         "scheduledTasks": "Ieplānotie Notikumi",
-        "yes": "Jā"
+        "yes": "Jā",
+        "runNow": "",
+        "runNowTitle": "",
+        "confirmRunNow": "",
+        "cascadeChildren": "",
+        "taskQueued": "",
+        "backupPol": ""
     },
     "serverStats": {
         "cpuUsage": "CPU Lietojums",
@@ -558,7 +648,11 @@
         "starting": "Aizkavēts-Starts",
         "stop": "Apturēt",
         "stopScroll": "Apturēt Automātisko Ritināšanu",
-        "updating": "Atjauno..."
+        "updating": "Atjauno...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "Absolūtais ceļš uz tavu serveri",
@@ -605,7 +699,13 @@
         "unsupported": "Minecraft versijas zem 1.8 netiek atbalstītas iekš Crafty. Jūs tāpat variet tās instalēt, bet rezultāti atškirsies.",
         "uploadButton": "Augšupielādēt",
         "uploadZip": "Augšupielādē Zip Failu Priekš Serveru Importa",
-        "zipPath": "Servera Ceļš"
+        "zipPath": "Servera Ceļš",
+        "authenticate": "",
+        "authenticateAway": "",
+        "experimental": "",
+        "experimentalFeature": "",
+        "plugins": "",
+        "zipError": ""
     },
     "sidebar": {
         "contribute": "Ieguldi",
@@ -614,7 +714,8 @@
         "documentation": "Dokumentācija",
         "inApp": "Iebūvētā dokumentācija",
         "newServer": "Izveidot Jaunu Serveri",
-        "servers": "Serveri"
+        "servers": "Serveri",
+        "panelSettings": ""
     },
     "startup": {
         "almost": "Pabeidz. Vēl tik nedaudz...",
@@ -664,7 +765,15 @@
         "userRolesDesc": "Lomas, zem kurām šis lietotājs atrodas.",
         "userSettings": "Lietotāju Iestatījumi",
         "userTheme": "UI Tēma",
-        "uses": "Dauzums, cik reizes lietot (-1==Bez Limita)"
+        "uses": "Dauzums, cik reizes lietot (-1==Bez Limita)",
+        "changePass": "",
+        "changeUser": "",
+        "editTOTP": "",
+        "totpHeader": "",
+        "passkeyHeader": "",
+        "totpIdReq": "",
+        "selfDisable": "",
+        "hints": ""
     },
     "validators": {
         "backupName": "Dublējuma nosaukumam jābūt tekstam (string) ar minimālo garumu 3.",
@@ -685,7 +794,17 @@
         "typeIntMinVal0": "jābūt skaitlim (integer) ar minimālo vērtību 0.",
         "typeList": "jābūt tipam saraksts/masīvs (list/array) ",
         "typeString": "jābūt tipam teksts (string).",
-        "userName": " jābūt tipam teksts (string), tikai ar MAZAJIEM BURTIEM, ar 4 rakstzīmju minimālo un 20 rakstzīmju maksimālo garumu"
+        "userName": " jābūt tipam teksts (string), tikai ar MAZAJIEM BURTIEM, ar 4 rakstzīmju minimālo un 20 rakstzīmju maksimālo garumu",
+        "2FAerror": "",
+        "additionalProperties": "",
+        "imageTooLarge": "",
+        "invalidImageType": "",
+        "mfaName": "",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": "",
+        "totp": "",
+        "typeEpoch": "",
+        "passProp": ""
     },
     "webhooks": {
         "areYouSureDel": "Vai tiešām vēlies noņemt šo webhook?",
@@ -710,6 +829,128 @@
         "type": "Webhook Veids",
         "url": "Webhook URL",
         "webhook_body": "Webhook Saturs",
-        "webhooks": "Webhooki"
+        "webhooks": "Webhooki",
+        "documentation": "",
+        "jinja2": ""
+    },
+    "configJson": {
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": "",
+        "False": "",
+        "True": "",
+        "allow_nsfw_profile_pictures": "",
+        "big_bucket_repo": "",
+        "cookie_expire": "",
+        "crafty_logs_delete_after_days": "",
+        "delete_default_json": "",
+        "dir_size_poll_freq_minutes": "",
+        "disabled_language_files": "",
+        "enable_otp_skew": "",
+        "general": "",
+        "history_max_age": "",
+        "https_port": "",
+        "keywords": "",
+        "language": "",
+        "logs": "",
+        "max_audit_entries": "",
+        "max_log_lines": "",
+        "max_login_attempts": "",
+        "miscellaneous": "",
+        "monitored_mounts": "",
+        "monitoring": "",
+        "reset_secrets_on_next_boot": "",
+        "security": "",
+        "show_contribute_link": "",
+        "show_errors": "",
+        "stats_update_frequency_seconds": "",
+        "submit": "",
+        "max_image_upload_size_mb": "",
+        "sampling_fallback_divisor": "",
+        "superMFA": "",
+        "virtual_terminal_lines": "",
+        "enable_passkey_auth": "",
+        "passkey_rp_name": "",
+        "enable_user_self_delete": "",
+        "experimental": "",
+        "time_range_presets": "",
+        "sampling_tiers": "",
+        "silent_notif_fields": ""
+    },
+    "otp": {
+        "no": "",
+        "otpReq": "",
+        "otpTitle": "",
+        "renewRecovery": "",
+        "saveWarn": "",
+        "verify": "",
+        "2faCreate": "",
+        "backupCodes": "",
+        "backupCodesMax": "",
+        "backupOtp": "",
+        "config": "",
+        "confirm2FA": "",
+        "copyBackupCodes": "",
+        "delete": "",
+        "deleteConfirm": "",
+        "goToPage": "",
+        "id": "",
+        "mfaWarn": "",
+        "name": "",
+        "newName": "",
+        "newOTP": "",
+        "verifyTitle": "",
+        "yes": ""
+    },
+    "passkey": {
+        "multiDevice": "",
+        "never": "",
+        "disabled": "",
+        "browserNotSupported": "",
+        "cancelled": "",
+        "insecureContext": "",
+        "registrationFailed": "",
+        "registrationSuccess": "",
+        "success": "",
+        "disablePasswordAuth": "",
+        "disablePasswordAuthDesc": "",
+        "disablePasswordAuthWarning": "",
+        "verificationFailed": "",
+        "loginFailed": "",
+        "authFailed": "",
+        "backedUp": "",
+        "title": "",
+        "passkeyTitle": "",
+        "addNew": "",
+        "newPasskey": "",
+        "newName": "",
+        "registerTitle": "",
+        "defaultName": "",
+        "name": "",
+        "deviceType": "",
+        "createdAt": "",
+        "lastUsed": "",
+        "actions": "",
+        "delete": "",
+        "deleteConfirm": "",
+        "yes": "",
+        "no": "",
+        "singleDevice": "",
+        "requiresPasskey": "",
+        "passwordAuthDisabled": "",
+        "deleteFailed": "",
+        "updateFailed": ""
+    },
+    "serverUpdate": {
+        "monitorUpdate": "",
+        "newVersion": "",
+        "updateCtr": "",
+        "upToDate": ""
+    },
+    "serverFilesEditor": {
+        "saved": "",
+        "save": "",
+        "unsavedChanges": ""
     }
 }

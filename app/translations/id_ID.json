@@ -204,7 +204,10 @@
         "privMsg": "dan ",
         "return": "Kembali ke Dashbor",
         "selfHost": "Jika Anda melakukan hosting sendiri untuk repositori ini, harap periksa alamat Anda atau lihat panduan troubleshooting masalah kami.",
-        "superError": "Anda harus menjadi pengguna super untuk menyelesaikan tindakan ini."
+        "superError": "Anda harus menjadi pengguna super untuk menyelesaikan tindakan ini.",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": ""
     },
     "footer": {
         "allRightsReserved": "Seluruh hak cipta",
@@ -227,7 +230,11 @@
         "defaultPath": "Kata sandi yang Anda masukkan adalah jalur kredensial default, bukan kata sandi sebenarnya. Silakan temukan kata sandi default di lokasi tersebut.",
         "totpSelect": "Aplikasi Otentikator",
         "passwordRecovery": "Pulihkan Kata Sandi",
-        "totp": "Masukkan Kode Otentikator"
+        "totp": "Masukkan Kode Otentikator",
+        "incorrect": "",
+        "viewStatus": "",
+        "signInWithPasskey": "",
+        "orSeparator": ""
     },
     "notify": {
         "activityLog": "Aktifitas Log",
@@ -238,7 +245,13 @@
         "logout": "Keluar",
         "preparingLogs": " Harap tunggu sementara kami menyiapkan log Anda... Kami akan mengirim pemberitahuan ketika mereka siap.Ini mungkin memakan waktu cukup lama untuk penyebaran besar.",
         "supportLogs": "Bantuan Log",
-        "accountSettings": "Pengaturan Akun"
+        "accountSettings": "Pengaturan Akun",
+        "restoreFailed": "",
+        "restoreSuccess": "",
+        "backup_desc": "",
+        "backup_title": "",
+        "schedule_desc": "",
+        "schedule_title": ""
     },
     "panelConfig": {
         "adminControls": "Kontrol Admin",
@@ -259,7 +272,17 @@
         "superConfirm": "Lanjutkan hanya jika Anda ingin pengguna ini memiliki akses ke EVERYTHING (semua akun pengguna, server, pengaturan panel, dll.).Mereka bahkan dapat mencabut hak superuser Anda.",
         "superConfirmTitle": "Aktifkan superuser? Kamu yakin?",
         "user": "Pengguna",
-        "users": "Pengguna"
+        "users": "Pengguna",
+        "enableLang": "",
+        "apply": "",
+        "custom": "",
+        "globalExplain": "",
+        "globalServer": "",
+        "json": "",
+        "match": "",
+        "noMounts": "",
+        "select": "",
+        "title": ""
     },
     "rolesConfig": {
         "config": "Configurasi Peran",
@@ -283,7 +306,9 @@
         "roleUsers": "Peran Pengguna: ",
         "serverAccess": "Akses?",
         "serverName": "Nama Server",
-        "serversDesc": "server peran ini diizinkan untuk mengakses"
+        "serversDesc": "server peran ini diizinkan untuk mengakses",
+        "requireMFA": "",
+        "selectManager": ""
     },
     "serverBackups": {
         "backupAtMidnight": "Mencadangkan Otomatis Pada Tengah Malam?",
@@ -314,7 +339,25 @@
         "storageLocationDesc": "Di mana Anda ingin menyimpan cadangan?",
         "inplace": "Pulihkan file cadangan di tempatnya - file yang tidak ada di dalam file zip cadangan akan tetap berada di direktori server",
         "radioRequired": "Anda harus memilih opsi untuk memulihkan backup anda",
-        "replace": " Pulihkan file cadangan dan atur ulang direktori server agar memiliki struktur yang persis sama dengan file cadangan"
+        "replace": " Pulihkan file cadangan dan atur ulang direktori server agar memiliki struktur yang persis sama dengan file cadangan",
+        "backups": "",
+        "before": "",
+        "actions": "",
+        "after": "",
+        "default": "",
+        "defaultExplain": "",
+        "edit": "",
+        "enabled": "",
+        "myBackup": "",
+        "name": "",
+        "newBackup": "",
+        "no-backup": "",
+        "run": "",
+        "snapshotDisclaimer": "",
+        "storage": "",
+        "failed": "",
+        "standby": "",
+        "status": ""
     },
     "serverConfig": {
         "bePatientDelete": "Harap bersabar saat kami menghapus server Anda dari panel Crafty.Layar ini akan ditutup dalam beberapa saat.",
@@ -363,7 +406,23 @@
         "stopBeforeDeleting": "Mohon Matikan Server Sebelum Menghapus",
         "update": "Update Eksekusi",
         "yesDelete": "Ya, Hapus",
-        "yesDeleteFiles": "Ya, Hapus File"
+        "yesDeleteFiles": "Ya, Hapus File",
+        "showStatus": "",
+        "shutdownTimeout": "",
+        "statsHint1": "",
+        "statsHint2": "",
+        "ignoredExits": "",
+        "ignoredExitsExplain": "",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": "",
+        "timeoutExplain1": "",
+        "countPlayers": "",
+        "timeoutExplain2": ""
     },
     "serverConfigHelp": {
         "desc": "Di sinilah Anda dapat mengubah konfigurasi server Anda",
@@ -390,7 +449,12 @@
         "playerControls": "Managemen Pemain",
         "schedule": "Jadwal",
         "serverDetails": "Detail Server",
-        "terminal": "Terminal"
+        "terminal": "Terminal",
+        "filter": "",
+        "filterList": "",
+        "logFile": "",
+        "reset": "",
+        "metrics": ""
     },
     "serverFiles": {
         "clickUpload": "Click Disini Untuk Memilih File Mu",
@@ -421,12 +485,29 @@
         "upload": "Unggah",
         "uploadTitle": "Unggah File ke: ",
         "waitUpload": "Harap tunggu saat kami mengunggah file Anda... Ini mungkin memakan waktu cukup lama.",
-        "yesDelete": "Ya, saya mengerti konsekuensinya"
+        "yesDelete": "Ya, saya mengerti konsekuensinya",
+        "cancel": "",
+        "changeConflict": "",
+        "copy": "",
+        "copying": "",
+        "name": "",
+        "repull": "",
+        "modified": "",
+        "more": "",
+        "move": "",
+        "moving": "",
+        "serverModified": "",
+        "type": "",
+        "operationStatus": "",
+        "options": "",
+        "overwrite": "",
+        "permissions": ""
     },
     "serverPlayerManagement": {
         "bannedPlayers": "Pemain Yang Dilarang",
         "loadingBannedPlayers": "Loading Player Yang Dilarang",
-        "players": "Pemain"
+        "players": "Pemain",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "Server Cadangan",
@@ -482,7 +563,13 @@
         "no-schedule": "Saat ini belum ada jadwal untuk server ini. Untuk memulai, klik di sini",
         "scheduledTasks": "Tugas Terjadwal",
         "yes": "Ya",
-        "backupPol": "Kebijakan Backup"
+        "backupPol": "Kebijakan Backup",
+        "runNow": "",
+        "runNowTitle": "",
+        "confirmRunNow": "",
+        "cascadeChildren": "",
+        "taskQueued": "",
+        "actionId": ""
     },
     "serverStats": {
         "cpuUsage": "Pemakaian CPU",
@@ -513,7 +600,11 @@
         "stopScroll": "Berhenti Scroll Otomatis",
         "updating": "Memperbaharui...",
         "importing": "Mengimpor...",
-        "installing": "Menginstal..."
+        "installing": "Menginstal...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "Jalur mutlak ke server Anda",
@@ -560,7 +651,13 @@
         "serverUpload": "Upload File Zip Server",
         "unsupported": "Versi Minecraft di bawah 1.8 tidak didukung oleh Crafty. Anda tetap dapat menginstalnya. Hasilnya mungkin bervariasi.",
         "uploadButton": "Upload",
-        "uploadZip": "Upload Arsip Zip"
+        "uploadZip": "Upload Arsip Zip",
+        "authenticate": "",
+        "authenticateAway": "",
+        "experimental": "",
+        "experimentalFeature": "",
+        "plugins": "",
+        "zipError": ""
     },
     "sidebar": {
         "contribute": "Menyumbang",
@@ -568,7 +665,9 @@
         "dashboard": "Dasbor",
         "documentation": "Documentasi",
         "newServer": "Membuat Server Baru",
-        "servers": "Server"
+        "servers": "Server",
+        "inApp": "",
+        "panelSettings": ""
     },
     "userConfig": {
         "apiKey": "Kunci API",
@@ -608,7 +707,15 @@
         "uses": "Jumlah penggunaan yang diizinkan (-1==No Limit)",
         "hints": "Aktifkan petunjuk?",
         "totpIdReq": "ID MFA diperlukan untuk permintaan",
-        "totpHeader": "Otentikasi Multi-Faktor"
+        "totpHeader": "Otentikasi Multi-Faktor",
+        "selfDisable": "",
+        "editTOTP": "",
+        "selectManager": "",
+        "passkeyHeader": "",
+        "userTheme": "",
+        "manager": "",
+        "changePass": "",
+        "changeUser": ""
     },
     "configJson": {
         "False": "Salah",
@@ -649,7 +756,11 @@
         "enable_passkey_auth": "Aktifkan autentikasi passkey (WebAuthn)",
         "passkey_rp_name": "Nama relying party passkey (ditampilkan pada info autentikator)",
         "silent_notif_fields": "Kolom pengguna yang mencatat perubahan secara diam-diam (tanpa notifikasi pop-up)",
-        "max_image_upload_size_mb": "Ukuran maksimal yang diizinkan untuk gambar panel, seperti logo dan latar belakang (MB)"
+        "max_image_upload_size_mb": "Ukuran maksimal yang diizinkan untuk gambar panel, seperti logo dan latar belakang (MB)",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": ""
     },
     "customLogin": {
         "apply": "Terapkan",
@@ -679,7 +790,16 @@
         "embedTitleField": "Sematkan judul",
         "imageDeleted": "Foto dihapus",
         "logoDefault": "Default (logo Crafty)",
-        "logoFull": "logo full (lebar)"
+        "logoFull": "logo full (lebar)",
+        "unsavedChanges": "",
+        "uploadImage": "",
+        "embedUploadNew": "",
+        "logoChooseExisting": "",
+        "logoSquare": "",
+        "logoUploadNew": "",
+        "logosTitle": "",
+        "nothingToDelete": "",
+        "recommendedSize": ""
     },
     "serverMetrics": {
         "resetZoom": "Atur Ulang Zoom",
@@ -707,7 +827,15 @@
         "filesPageLen": "Panjang harus lebih besar dari 1 agar properti tersebut berlaku",
         "insufficientPerms": "Kesalahan Izin: Izin untuk resource ini hilang",
         "2FAerror": "Kode autentikasi multi-faktor harus terdiri dari 6 digit (misalnya 000000) atau kode cadangan yang terdiri dari 16 karakter, dipisahkan setiap 4 karakter dengan tanda \"-\" (misalnya ABCD-EFGH-IJKL-MNOP)",
-        "totp": "Kode MFA harus terdiri dari 6 angka"
+        "totp": "Kode MFA harus terdiri dari 6 angka",
+        "additionalProperties": "",
+        "imageTooLarge": "",
+        "invalidImageType": "",
+        "mfaName": "",
+        "passProp": "",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": "",
+        "typeEpoch": ""
     },
     "otp": {
         "name": "Nama",
@@ -719,12 +847,110 @@
         "yes": "Ya",
         "no": "Tidak",
         "2faCreate": "Tambahkan Metode MFA Baru",
-        "otpReq": "MFA (Multi-Factor Authentication) diperlukan untuk pengguna ini. Anda tidak dapat menghapus satu-satunya metode MFA Anda."
+        "otpReq": "MFA (Multi-Factor Authentication) diperlukan untuk pengguna ini. Anda tidak dapat menghapus satu-satunya metode MFA Anda.",
+        "backupCodes": "",
+        "backupCodesMax": "",
+        "mfaWarn": "",
+        "newName": "",
+        "newOTP": "",
+        "verifyTitle": "",
+        "backupOtp": "",
+        "confirm2FA": "",
+        "otpTitle": "",
+        "renewRecovery": "",
+        "saveWarn": "",
+        "verify": "",
+        "goToPage": ""
     },
     "webhooks": {
         "type": "Tipe Webhook",
         "url": "URL Webhook",
         "webhook_body": "Isi Webhook",
-        "webhooks": "Webhook"
+        "webhooks": "Webhook",
+        "enabled": "",
+        "run": "",
+        "newWebhook": "",
+        "areYouSureRun": "",
+        "backup_server": "",
+        "color": "",
+        "crash_detected": "",
+        "documentation": "",
+        "edit": "",
+        "bot_name": "",
+        "areYouSureDel": "",
+        "jar_update": "",
+        "jinja2": "",
+        "kill": "",
+        "name": "",
+        "new": "",
+        "no-webhook": "",
+        "send_command": "",
+        "start_server": "",
+        "stop_server": "",
+        "trigger": ""
+    },
+    "passkey": {
+        "title": "",
+        "passkeyTitle": "",
+        "addNew": "",
+        "newPasskey": "",
+        "defaultName": "",
+        "name": "",
+        "deviceType": "",
+        "newName": "",
+        "registerTitle": "",
+        "createdAt": "",
+        "lastUsed": "",
+        "actions": "",
+        "delete": "",
+        "deleteConfirm": "",
+        "yes": "",
+        "no": "",
+        "singleDevice": "",
+        "multiDevice": "",
+        "never": "",
+        "disabled": "",
+        "browserNotSupported": "",
+        "cancelled": "",
+        "insecureContext": "",
+        "registrationFailed": "",
+        "registrationSuccess": "",
+        "success": "",
+        "disablePasswordAuth": "",
+        "disablePasswordAuthDesc": "",
+        "disablePasswordAuthWarning": "",
+        "requiresPasskey": "",
+        "passwordAuthDisabled": "",
+        "deleteFailed": "",
+        "authFailed": "",
+        "backedUp": "",
+        "updateFailed": "",
+        "verificationFailed": "",
+        "loginFailed": ""
+    },
+    "offline": {
+        "pleaseConnect": "",
+        "offline": ""
+    },
+    "serverFilesEditor": {
+        "saved": "",
+        "save": "",
+        "unsavedChanges": ""
+    },
+    "serverUpdate": {
+        "updateCtr": "",
+        "upToDate": "",
+        "monitorUpdate": "",
+        "newVersion": ""
+    },
+    "startup": {
+        "almost": "",
+        "cache": "",
+        "internals": "",
+        "internet": "",
+        "server": "",
+        "serverInit": "",
+        "starting": "",
+        "tasks": ""
     }
 }

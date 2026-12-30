@@ -57,7 +57,7 @@
     "customLogin": {
         "apply": "Appliquer",
         "backgroundUpload": "Charger l'arrière plan",
-        "customLoginPage": "Personnaliser la page de Connexion",
+        "customLoginPage": "Apparence & identité visuelle",
         "delete": "Supprimer",
         "labelLoginImage": "Choisir l'arrière plan de connexion",
         "loginBackground": "Image d'arrière plan de connexion",
@@ -66,7 +66,32 @@
         "pageTitle": "Page de connexion personnalisée",
         "preview": "Aperçu",
         "select": "Sélectionner",
-        "selectImage": "Sélectionner une image"
+        "selectImage": "Sélectionner une image",
+        "backgroundChooseExisting": "Choisir un élément existant",
+        "backgroundUploadNew": "Envoyer un nouvel arrière-plan",
+        "changeApplied": "Modification appliquée",
+        "embedChooseExisting": "Choisir un élément existant",
+        "embedColorField": "Couleur d'accentuation",
+        "embedDescriptionField": "Description du contenu intégré",
+        "embedEnabled": "Activer le contenu intégré",
+        "embedHelp": "Personnalisez l'aperçu des liens de votre panneau lors du partage sur Discord et d'autres plateformes.",
+        "embedImageDefault": "Par défaut (logo Crafty)",
+        "embedImageSelect": "Image d'aperçu",
+        "embedImageUpload": "Importer l'image d'aperçu",
+        "embedTitle": "Aperçu des liens",
+        "embedTitleField": "Titre de l'aperçu",
+        "embedUploadNew": "Importer un nouveau",
+        "imageDeleted": "Image supprimée",
+        "logoChooseExisting": "Choisir un élément existant",
+        "logoDefault": "Par défaut (logo Crafty)",
+        "logoFull": "Logo complet (format large)",
+        "logoSquare": "Logo carré (icône)",
+        "logoUploadNew": "Importer un nouveau logo",
+        "logosTitle": "Importez des logos personnalisés pour votre interface.",
+        "nothingToDelete": "C'est l'image par défaut — il n'y a rien à supprimer.",
+        "recommendedSize": "Taille recommandée :",
+        "unsavedChanges": "Pas encore appliqué. Cliquez sur Appliquer pour enregistrer.",
+        "uploadImage": "Importer un nouveau"
     },
     "dashboard": {
         "actions": "Actions",
@@ -218,7 +243,10 @@
         "superError": "Vous devez être un super-utilisateur pour effectuer cette action.",
         "terribleFailure": "Quelle grave erreur !",
         "duplicateId": "Les tokens de requête doivent spécifier soit session_id, soit token_id, mais pas les deux.",
-        "experimental": "Vous devez activer les fonctionnalités expérimentales pour accéder à cette ressource"
+        "experimental": "Vous devez activer les fonctionnalités expérimentales pour accéder à cette ressource",
+        "hytaleAuthExpired": "Le téléchargement de Hytale a échoué car les identifiants enregistrés ont expiré et n'ont pas pu être renouvelés. Veuillez réessayer de vous connecter.",
+        "hytaleAuthNotCompleted": "La connexion à Hytale n'a pas été effectuée, le téléchargement a donc été annulé. Veuillez réessayer et cliquer sur le lien de vérification.",
+        "hytaleDownloadFailed": "Le téléchargement d'Hytale a échoué. Consultez le terminal du serveur et le journal de Crafty pour plus de détails."
     },
     "footer": {
         "allRightsReserved": "Tous droits réservés",
@@ -430,7 +458,14 @@
         "timeoutExplain2": "commande avant de forcer la fin du processus.",
         "update": "Mettre à jour le serveur",
         "yesDelete": "Oui, supprimer",
-        "yesDeleteFiles": "Oui, supprimer les fichiers"
+        "yesDeleteFiles": "Oui, supprimer les fichiers",
+        "pingMode": "Mode Ping des statistiques",
+        "pingModeAuto": "Automatique (en fonction du type de serveur)",
+        "pingModeDesc": "Protocole utilisé par Crafty pour demander des statistiques à votre serveur",
+        "pingModeJava": "Java (status TCP)",
+        "pingModeNethernet": "Bedrock NetherNet (HTTP)",
+        "pingModeNitrado": "Hytale (plugin de requêtes Nitrado)",
+        "pingModeRaknet": "Bedrock RakNet (UDP)"
     },
     "serverConfigHelp": {
         "desc": "C'est ici que vous pouvez modifier la configuration de votre serveur",
@@ -461,7 +496,8 @@
         "reset": "Réinitialiser le défilement",
         "schedule": "Tâches planifiées",
         "serverDetails": "Détails du serveur",
-        "terminal": "Terminal"
+        "terminal": "Terminal",
+        "logFile": "Fichier journal"
     },
     "serverFiles": {
         "clickUpload": "Cliquez ici pour sélectionner vos fichiers",
@@ -512,13 +548,14 @@
     },
     "serverMetrics": {
         "resetZoom": "Réinitialiser le zoom",
-        "zoomHint1": "Pour zoomer sur le graphique, maintenir la touche SHIFT enfoncée et utiliser la molette de la souris.",
-        "zoomHint2": "Sinon, maintenez la touche SHIFT enfoncée, puis cliquez et faites glisser la zone que vous souhaitez agrandir."
+        "zoomHint1": "Pour zoomer sur le graphique, maintenir la touche shift enfoncée et utiliser la molette de la souris.",
+        "zoomHint2": "Sinon, maintenez la touche shift enfoncée, puis cliquez et faites glisser la zone que vous souhaitez agrandir."
     },
     "serverPlayerManagement": {
         "bannedPlayers": "Joueurs bannis",
         "loadingBannedPlayers": "Chargement des joueurs bannis",
-        "players": "Joueurs"
+        "players": "Joueurs",
+        "reasonPrompt": "Motif (facultatif)"
     },
     "serverScheduleConfig": {
         "backup": "Sauvegarder le serveur",
@@ -611,7 +648,11 @@
         "starting": "Démarrage retardé",
         "stop": "Arrêter",
         "stopScroll": "Stopper le défilement automatique",
-        "updating": "Mise à jour..."
+        "updating": "Mise à jour...",
+        "externalLinkCancel": "Annuler",
+        "externalLinkMsg": "Ce lien provient des données générées par votre serveur et ouvre un site extérieur à Crafty. Ne continuez que si vous lui faites confiance.",
+        "externalLinkOpen": "Ouvrir le lien",
+        "externalLinkTitle": "Quitter Crafty"
     },
     "serverWizard": {
         "absoluteServerPath": "Chemin absolu de votre serveur",
@@ -759,7 +800,11 @@
         "insufficientPerms": "Erreur de permission : permissions manquantes pour cette ressource",
         "mfaName": "La saisie doit être une chaîne de caractères d'au moins 3 caractères pour ce champ",
         "passProp": "Le mot de passe doit être une chaîne d'au moins 8 caractères.",
-        "typeEpoch": "doit être une valeur temporelle"
+        "typeEpoch": "doit être une valeur temporelle",
+        "imageTooLarge": "L'image est trop volumineuse. La taille maximale d'importation est de {} Mo.",
+        "invalidImageType": "Type de fichier invalide. Veuillez importer une image (PNG, JPG, GIF, WebP, BMP ou TIFF).",
+        "sessionOnly": "Erreur d'autorisation : les clés API ne peuvent pas gérer d'autres clés API. Connectez-vous au panneau de configuration ou utilisez un jeton de session obtenu via /api/v2/auth/login.",
+        "sessionOnlyCredentials": "Erreur d'autorisation : les clés API ne peuvent pas modifier le mot de passe, les paramètres de connexion par mot de passe, l'authentification multifactorielle (MFA) ni les clés d'accès de leur propre compte. Connectez-vous au panneau de configuration ou utilisez un jeton de session obtenu via /api/v2/auth/login."
     },
     "webhooks": {
         "areYouSureDel": "Êtes-vous sûr de vouloir supprimer ce webhook ?",
@@ -851,7 +896,12 @@
         "sampling_fallback_divisor": "Diviseur d'échantillonnage de secours (utilisé pour les plages horaires au-delà du dernier niveau)",
         "enable_passkey_auth": "Activer l'authentification par clé d'accès (WebAuthn)",
         "passkey_rp_name": "Nom de la partie utilisateur de la clé d'accès (affiché dans les invites de l'authentificateur)",
-        "silent_notif_fields": "Champs utilisateur qui enregistrent les modifications silencieusement (sans notification contextuelle)"
+        "silent_notif_fields": "Champs utilisateur qui enregistrent les modifications silencieusement (sans notification contextuelle)",
+        "max_image_upload_size_mb": "Taille maximale autorisée pour l'envoi d'images du panneau, telles que les logos et les arrière-plans (Mo)",
+        "trusted_proxies": "Adresses des proxy de confiance (liste de chaînes séparées par des virgules) - (Laisser vide pour accepter tous les en-têtes)",
+        "ansi_terminal_colors": "Afficher les couleurs de terminal du serveur (ANSI)",
+        "ansi_terminal_prefix_colors": "Conserver les couleurs des niveaux de journalisation de Crafty dans le préfixe d'horodatage",
+        "terminal_clickable_links": "Rendre les liens cliquables dans le terminal du serveur"
     },
     "serverFilesEditor": {
         "saved": "Enregistré",

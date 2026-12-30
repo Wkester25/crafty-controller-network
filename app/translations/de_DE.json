@@ -66,7 +66,32 @@
         "pageTitle": "Benutzerdefinierte Anmeldeseite",
         "preview": "Vorschau",
         "select": "Auswählen",
-        "selectImage": "Bild auswählen"
+        "selectImage": "Bild auswählen",
+        "embedTitle": "",
+        "embedTitleField": "",
+        "embedUploadNew": "",
+        "imageDeleted": "",
+        "logoChooseExisting": "",
+        "logoDefault": "",
+        "logoFull": "",
+        "logoSquare": "",
+        "logoUploadNew": "",
+        "logosTitle": "",
+        "nothingToDelete": "",
+        "recommendedSize": "",
+        "unsavedChanges": "",
+        "uploadImage": "",
+        "backgroundChooseExisting": "",
+        "backgroundUploadNew": "",
+        "changeApplied": "",
+        "embedChooseExisting": "",
+        "embedColorField": "",
+        "embedDescriptionField": "",
+        "embedEnabled": "",
+        "embedHelp": "",
+        "embedImageDefault": "",
+        "embedImageSelect": "",
+        "embedImageUpload": ""
     },
     "dashboard": {
         "actions": "Aktionen",
@@ -218,7 +243,10 @@
         "superError": "Du musst Super-Benutzer sein, um diese Aktion durchzuführen.",
         "terribleFailure": "Was für ein furchtbarer Fehler!",
         "duplicateId": "Anfrage-Tokens dürfen nur session_id ODER token_id angeben, nicht beides.",
-        "experimental": "Du musst experimentelle Funktionen aktivieren, um auf diese Ressource zuzugreifen"
+        "experimental": "Du musst experimentelle Funktionen aktivieren, um auf diese Ressource zuzugreifen",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": ""
     },
     "footer": {
         "allRightsReserved": "Alle Rechte vorbehalten",
@@ -430,7 +458,14 @@
         "timeoutExplain2": "Befehl ausgeführt wurde, bevor der Prozess zwangsweise beendet wird.",
         "update": "Server aktualisieren",
         "yesDelete": "Ja, löschen",
-        "yesDeleteFiles": "Ja, Dateien löschen"
+        "yesDeleteFiles": "Ja, Dateien löschen",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "Hier kannst du die Konfiguration deines Servers ändern",
@@ -461,7 +496,8 @@
         "reset": "Scroll zurücksetzen",
         "schedule": "Zeitplan",
         "serverDetails": "Server-Details",
-        "terminal": "Terminal"
+        "terminal": "Terminal",
+        "logFile": ""
     },
     "serverFiles": {
         "clickUpload": "Klicke hier, um deine Dateien auszuwählen",
@@ -518,7 +554,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "Gebannte Spieler",
         "loadingBannedPlayers": "Gebannte Spieler werden geladen",
-        "players": "Spieler"
+        "players": "Spieler",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "Server sichern",
@@ -611,7 +648,11 @@
         "starting": "Verzögerter Start",
         "stop": "Stoppen",
         "stopScroll": "Auto-Scroll stoppen",
-        "updating": "Wird aktualisiert …"
+        "updating": "Wird aktualisiert …",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "Absoluter Pfad zu deinem Server",
@@ -759,7 +800,11 @@
         "mfaName": "Eingabe muss vom Typ String und mindestens 3 Zeichen lang sein für die Eigenschaft",
         "passProp": "Passwort muss eine Zeichenkette mit mindestens 8 Zeichen sein.",
         "totp": "MFA-Code muss aus 6 Zahlen bestehen",
-        "typeEpoch": "muss ein Epoch-Wert sein"
+        "typeEpoch": "muss ein Epoch-Wert sein",
+        "imageTooLarge": "",
+        "invalidImageType": "",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": ""
     },
     "webhooks": {
         "areYouSureDel": "Möchtest du diesen Webhook wirklich löschen?",
@@ -826,7 +871,12 @@
         "virtual_terminal_lines": "Wie viele Zeilen wir im Server-Terminal-Puffer erlauben",
         "enable_passkey_auth": "Passkey-Authentifizierung (WebAuthn) aktivieren",
         "passkey_rp_name": "Passkey-Relying-Party-Name (wird in Authenticator-Aufforderungen angezeigt)",
-        "silent_notif_fields": "Benutzerfelder, deren Änderungen still protokolliert werden (kein Benachrichtigungs-Popup)"
+        "silent_notif_fields": "Benutzerfelder, deren Änderungen still protokolliert werden (kein Benachrichtigungs-Popup)",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": "",
+        "max_image_upload_size_mb": ""
     },
     "otp": {
         "2faCreate": "Neue MFA-Methode hinzufügen",

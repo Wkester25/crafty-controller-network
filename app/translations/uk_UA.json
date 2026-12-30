@@ -66,7 +66,32 @@
         "pageTitle": "Кастомна сторінка входу",
         "preview": "Попередній перегляд",
         "select": "Вибрати",
-        "selectImage": "Вибрати зображення"
+        "selectImage": "Вибрати зображення",
+        "backgroundChooseExisting": "",
+        "backgroundUploadNew": "",
+        "changeApplied": "",
+        "embedChooseExisting": "",
+        "embedColorField": "",
+        "embedDescriptionField": "",
+        "embedEnabled": "",
+        "embedHelp": "",
+        "embedImageDefault": "",
+        "embedImageSelect": "",
+        "embedImageUpload": "",
+        "embedTitle": "",
+        "embedTitleField": "",
+        "embedUploadNew": "",
+        "imageDeleted": "",
+        "logoChooseExisting": "",
+        "logoDefault": "",
+        "logoFull": "",
+        "logoSquare": "",
+        "logoUploadNew": "",
+        "logosTitle": "",
+        "nothingToDelete": "",
+        "recommendedSize": "",
+        "unsavedChanges": "",
+        "uploadImage": ""
     },
     "dashboard": {
         "actions": "Дії",
@@ -218,7 +243,10 @@
         "superError": "Ви маєте мати права суперюзера для виконання даного завдання.",
         "terribleFailure": "Яка Жахлива Невдача!",
         "duplicateId": "Токени запиту повинні вказувати тільки session_id або token_id, але не обидва.",
-        "experimental": "Ви повинні увімкнути експериментальні функції, для доступу до цього ресурсу"
+        "experimental": "Ви повинні увімкнути експериментальні функції, для доступу до цього ресурсу",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": ""
     },
     "footer": {
         "allRightsReserved": "Всі права захищено",
@@ -430,7 +458,14 @@
         "timeoutExplain2": "команди перед тим як примусово його вимкнути.",
         "update": "Оновити Сервер",
         "yesDelete": "Так, видалити",
-        "yesDeleteFiles": "Так, видалити файли"
+        "yesDeleteFiles": "Так, видалити файли",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "Тут можна змінити конфігурацію вашого сервера",
@@ -461,7 +496,8 @@
         "reset": "Вниз",
         "schedule": "Розклад",
         "serverDetails": "Деталі сервера",
-        "terminal": "Термінал"
+        "terminal": "Термінал",
+        "logFile": ""
     },
     "serverFiles": {
         "clickUpload": "Натисність тут щоб обрати ваші файли",
@@ -518,7 +554,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "Заблоковані користувачі",
         "loadingBannedPlayers": "Завантаження заблокованих користувачів",
-        "players": "Гравці"
+        "players": "Гравці",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "Бекап серверу",
@@ -611,7 +648,11 @@
         "starting": "Відкладений старт",
         "stop": "Стоп",
         "stopScroll": "Зупинити автоматичне прокручування",
-        "updating": "Оновлення..."
+        "updating": "Оновлення...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "Повний шлях до папки сервера",
@@ -759,7 +800,11 @@
         "additionalProperties": "Додаткові властивості не можна передавати",
         "mfaName": "Вхідні дані повинні мати тип string і мінімум 3 символи для властивості",
         "passProp": "Пароль повинен бути рядком довжиною не менше 8 символів.",
-        "typeEpoch": "має бути значенням epoch"
+        "typeEpoch": "має бути значенням epoch",
+        "imageTooLarge": "",
+        "invalidImageType": "",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": ""
     },
     "webhooks": {
         "areYouSureDel": "Ви впевнені, що хочете видалити цей Вебхук?",
@@ -851,7 +896,12 @@
         "sampling_fallback_divisor": "Резервний дільник вибірки (використовується для часових діапазонів, що виходять за межі останнього рівня)",
         "enable_passkey_auth": "Увімкнути аутентифікацію за допомогою ключа (WebAuth)",
         "silent_notif_fields": "Поля, зміни в яких реєструються без попередження (без спливаючого вікна з повідомленням)",
-        "passkey_rp_name": "Назва сторони, що покладається на ключ доступу (відображається у запитах аутентифікатора)"
+        "passkey_rp_name": "Назва сторони, що покладається на ключ доступу (відображається у запитах аутентифікатора)",
+        "max_image_upload_size_mb": "",
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": ""
     },
     "serverFilesEditor": {
         "saved": "Збережено",

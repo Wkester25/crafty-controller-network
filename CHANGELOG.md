@@ -1,4 +1,14 @@
 # Changelog
+## --- [4.11.2] - 2026/12/16
+### Bug fixes
+- Bump Crafty deps to resolve upstream CVEs ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1124))
+- Fall back to English for empty translation strings ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1131))
+### Tweaks
+- Add Shared Test Fixtures and Update Contributing Policy ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1125))
+- Replace Patreon widget with a static button ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1123))
+- Replace orjson with built-in python module json ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1132))
+<br><br>
+
 ## --- [4.11.1] - 2026/11/18
 ### New features
 - Add a per-server ping mode selector (Auto, Java, RakNet, NetherNet, Nitrado) to the server config tab ([Merge Request](https://gitlab.com/crafty-controller/crafty-4/-/merge_requests/1103))

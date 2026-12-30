@@ -32,7 +32,8 @@
         "yes": "YESH!"
     },
     "base": {
-        "doesNotWorkWithoutJavascript": "<strong>WARNING: </strong>CWAFTY NO WORKY WEN JAFARSCWIPT OFF, TURN IT ON PLZ"
+        "doesNotWorkWithoutJavascript": "<strong>WARNING: </strong>CWAFTY NO WORKY WEN JAFARSCWIPT OFF, TURN IT ON PLZ",
+        "getMFA": ""
     },
     "credits": {
         "developmentTeam": "VRY VRY NICE HOOMANZ SUM OV TEH BEST",
@@ -65,7 +66,32 @@
         "pageTitle": "CUSTOMZ LOGINZ PAEG",
         "preview": "SNEEK PEEKZ",
         "select": "CHOOSIE",
-        "selectImage": "PICK A PICTUREZ"
+        "selectImage": "PICK A PICTUREZ",
+        "backgroundChooseExisting": "",
+        "backgroundUploadNew": "",
+        "changeApplied": "",
+        "embedChooseExisting": "",
+        "embedColorField": "",
+        "embedDescriptionField": "",
+        "embedEnabled": "",
+        "embedHelp": "",
+        "embedImageDefault": "",
+        "embedImageSelect": "",
+        "embedImageUpload": "",
+        "embedTitle": "",
+        "embedTitleField": "",
+        "embedUploadNew": "",
+        "imageDeleted": "",
+        "logoChooseExisting": "",
+        "logoDefault": "",
+        "logoFull": "",
+        "logoSquare": "",
+        "logoUploadNew": "",
+        "logosTitle": "",
+        "nothingToDelete": "",
+        "recommendedSize": "",
+        "unsavedChanges": "",
+        "uploadImage": ""
     },
     "dashboard": {
         "actions": "ACSHUNS",
@@ -113,7 +139,14 @@
         "stop": "STAHP PLZ",
         "storage": "STASH BOX",
         "version": "VERZHUN",
-        "welcome": "WELCOM 2 CWAFTY CONTROLLR"
+        "welcome": "WELCOM 2 CWAFTY CONTROLLR",
+        "columnSettings": "",
+        "stopAll": "",
+        "stopAllConfirm": "",
+        "stopAllServers": "",
+        "stoppingServers": "",
+        "port": "",
+        "serverIcon": ""
     },
     "datatables": {
         "i18n": {
@@ -208,7 +241,12 @@
         "selfHost": "If u iz self-hostin' dis repo, check ur addy or peep our fix-it guide.",
         "start-error": "CHAIR {} FAILD 2 START WIF OOF CODE: {}",
         "superError": "U MUST BE A BIG CAT TO DO DIS.",
-        "terribleFailure": "SUMTIN DUN BWOKE"
+        "terribleFailure": "SUMTIN DUN BWOKE",
+        "experimental": "",
+        "hytaleAuthExpired": "",
+        "hytaleAuthNotCompleted": "",
+        "hytaleDownloadFailed": "",
+        "duplicateId": ""
     },
     "footer": {
         "allRightsReserved": "ALL FISH MINEZ",
@@ -222,7 +260,20 @@
         "login": "WOG INZ",
         "password": "SEEKRET",
         "username": "USERNAEM",
-        "viewStatus": "PEEK AT PUBLIC STATUSZ PAEG"
+        "viewStatus": "PEEK AT PUBLIC STATUSZ PAEG",
+        "2fa": "",
+        "2faRecovery": "",
+        "accountDisabled": "",
+        "backupCode": "",
+        "backupCodeTitle": "",
+        "burnedBackupCode": "",
+        "cancel": "",
+        "cooldown": "",
+        "passwordRecovery": "",
+        "totp": "",
+        "totpSelect": "",
+        "signInWithPasskey": "",
+        "orSeparator": ""
     },
     "notify": {
         "activityLog": "THINGS I HAS HERD",
@@ -236,7 +287,10 @@
         "schedule_desc": "WE NOTICED SOME OR ALL UR SCHEDULED FISH DIDN’T MOVE RIGHT DURING DA UPGRADE. PLS CONFIRM ALL UR FISH IN DA SCHEDULES TAB.",
         "backup_desc": "WE NOTICED DA BACKUP MIGRASHUN MIGHTA GONE BOOM. PLS CHECK UR BACKUP RECORDZ ON DA BACKUP TAB.",
         "backup_title": "BACKUP MIGRASHUN OOPSIE",
-        "schedule_title": "SCHEDULES MIGRASHUN OOPSIE"
+        "schedule_title": "SCHEDULES MIGRASHUN OOPSIE",
+        "accountSettings": "",
+        "restoreFailed": "",
+        "restoreSuccess": ""
     },
     "offline": {
         "offline": "NOT HEREZ",
@@ -296,7 +350,8 @@
         "selectManager": "PICKZ A MANAGR FOR DIS ROLE",
         "serverAccess": "ACCESS?",
         "serverName": "SERVR NAME",
-        "serversDesc": "SERVRS DIS ROLE IZ ALLOWD 2 ACCES"
+        "serversDesc": "SERVRS DIS ROLE IZ ALLOWD 2 ACCES",
+        "requireMFA": ""
     },
     "serverBackups": {
         "actions": "DO-STUFFZ",
@@ -341,7 +396,11 @@
         "status": "WHAT'S UP",
         "storage": "HIDING SPOT",
         "storageLocation": "SHINY STASH OV HINGZ",
-        "storageLocationDesc": "WER DO U WANTS 2 STASH BAKUPS?"
+        "storageLocationDesc": "WER DO U WANTS 2 STASH BAKUPS?",
+        "inplace": "",
+        "radioRequired": "",
+        "replace": "",
+        "snapshotDisclaimer": ""
     },
     "serverConfig": {
         "bePatientDelete": "PLZ BE PAITENT I EAT UR SERVR. DIS SCRIEN WILL REFRESH SOONZ",
@@ -399,7 +458,14 @@
         "timeoutExplain2": "COMMANDZ BEFORE IT FORCEZ DA PROCESS DOWN.",
         "update": "UPDATE EGGS-CUTA-BLE",
         "yesDelete": "YIS, EAT IT",
-        "yesDeleteFiles": "YIS, EAT DEM FISHIES"
+        "yesDeleteFiles": "YIS, EAT DEM FISHIES",
+        "pingMode": "",
+        "pingModeAuto": "",
+        "pingModeDesc": "",
+        "pingModeJava": "",
+        "pingModeNethernet": "",
+        "pingModeNitrado": "",
+        "pingModeRaknet": ""
     },
     "serverConfigHelp": {
         "desc": "HERE IZ WHERE U CAN CHANGE TEH CONFIGURATION OF YOUR SERVER (CHARACTER BREAK DIS IMPORTANTZ)",
@@ -430,7 +496,8 @@
         "reset": "RESETZ SCROLL",
         "schedule": "SCHDULEZ",
         "serverDetails": "SERVR INFOZ",
-        "terminal": "CMDS GO HERE"
+        "terminal": "CMDS GO HERE",
+        "logFile": ""
     },
     "serverFiles": {
         "clickUpload": "CLICK HER 2 SELECT UR FISH",
@@ -461,7 +528,23 @@
         "upload": "GIVE FISH",
         "uploadTitle": "UPLOAD FISH 2: ",
         "waitUpload": "PLZ BE PAITENTZ WE GIB UR FISH 2 DE SERVR... DIS MAY TAKE A WHILE.",
-        "yesDelete": "YIS, I PROMIZE I UNDERSTANTH TEH CONSEQUENCEZ"
+        "yesDelete": "YIS, I PROMIZE I UNDERSTANTH TEH CONSEQUENCEZ",
+        "cancel": "",
+        "changeConflict": "",
+        "copy": "",
+        "copying": "",
+        "operationStatus": "",
+        "options": "",
+        "overwrite": "",
+        "repull": "",
+        "serverModified": "",
+        "type": "",
+        "modified": "",
+        "more": "",
+        "move": "",
+        "moving": "",
+        "name": "",
+        "permissions": ""
     },
     "serverMetrics": {
         "resetZoom": "RESETZ ZOOM",
@@ -471,7 +554,8 @@
     "serverPlayerManagement": {
         "bannedPlayers": "BAD HOOMANZ",
         "loadingBannedPlayers": "PLZ WAIT, I TELZ U ABOT TEH BAD HOOMANZ",
-        "players": "HOOMANS"
+        "players": "HOOMANS",
+        "reasonPrompt": ""
     },
     "serverScheduleConfig": {
         "backup": "BAKUP SERVR",
@@ -528,7 +612,12 @@
         "no-schedule": "THER BE NO SCHEDULEZ FOR DIS SERVER RIGHT MEOW. 2 GET STARTD, BOOP",
         "scheduledTasks": "SCHEDULED TASKZ",
         "yes": "YESH",
-        "backupPol": "BAKUPS RULEZ"
+        "backupPol": "BAKUPS RULEZ",
+        "runNow": "",
+        "runNowTitle": "",
+        "confirmRunNow": "",
+        "cascadeChildren": "",
+        "taskQueued": ""
     },
     "serverStats": {
         "cpuUsage": "CPU USAGE",
@@ -559,7 +648,11 @@
         "starting": "I WAITZ B4 I START",
         "stop": "STAHP PLS",
         "stopScroll": "STAHP TEH SCROLIN",
-        "updating": "PLZ WAITZ..."
+        "updating": "PLZ WAITZ...",
+        "externalLinkCancel": "",
+        "externalLinkMsg": "",
+        "externalLinkOpen": "",
+        "externalLinkTitle": ""
     },
     "serverWizard": {
         "absoluteServerPath": "WER IZ SERVR? (ABSOLUTE PETH)",
@@ -606,7 +699,13 @@
         "unsupported": "MINECRAFTZ OLDR THAN 1.8 NOT FRENDS WIF CWAFTY. U CAN STILL TRY INSTALLIN'. IT MIGHT WORKS, MIGHT NOT.",
         "uploadButton": "UPLOADZ",
         "uploadZip": "UPLOADZ ZIP FISH FOR SERVR BRING IN",
-        "zipPath": "WER IZ ZIP FISH (PETH)"
+        "zipPath": "WER IZ ZIP FISH (PETH)",
+        "authenticateAway": "",
+        "plugins": "",
+        "zipError": "",
+        "experimental": "",
+        "experimentalFeature": "",
+        "authenticate": ""
     },
     "sidebar": {
         "contribute": "THROW MONZ",
@@ -615,7 +714,8 @@
         "documentation": "DOCUMENTASHUN",
         "inApp": "IN APPZ DOCS",
         "newServer": "CONSTWUCT A SERVR",
-        "servers": "SERVRS"
+        "servers": "SERVRS",
+        "panelSettings": ""
     },
     "startup": {
         "almost": "ALMOST DUN. HOLD ON TO YER WHISKERS...",
@@ -665,7 +765,15 @@
         "userRolesDesc": "ROLES DIS HOOMAN IS A MEMBER OV.",
         "userSettings": "HOOMAN THINGZ",
         "userTheme": "THEMEZ",
-        "uses": "NUMBER OV USES ALLOWED (-1==NO LIMIT)"
+        "uses": "NUMBER OV USES ALLOWED (-1==NO LIMIT)",
+        "changePass": "",
+        "changeUser": "",
+        "editTOTP": "",
+        "hints": "",
+        "selfDisable": "",
+        "totpHeader": "",
+        "passkeyHeader": "",
+        "totpIdReq": ""
     },
     "validators": {
         "backupName": "BACKUP NAME GOTTA BE WURDZ, AT LEAST 3 FISH.",
@@ -686,7 +794,17 @@
         "typeString": "GOTTA BE STRINGY THINGY.",
         "roleName": "ROLE NAME GOTTA BE WURDZ, MORE THAN 1 FISH. CAN’T HAVE THESE: [ ] , ",
         "serverLogPath": "SERVER LOG PATH GOTTA BE WURDZ, AT LEAST 1 FISH LONG",
-        "userName": " GOTTA BE STRINGY THINGY, ALL LOW, AT LEAST 4 FISH, MAX 20 FISHIES"
+        "userName": " GOTTA BE STRINGY THINGY, ALL LOW, AT LEAST 4 FISH, MAX 20 FISHIES",
+        "2FAerror": "",
+        "additionalProperties": "",
+        "imageTooLarge": "",
+        "invalidImageType": "",
+        "mfaName": "",
+        "passProp": "",
+        "sessionOnly": "",
+        "sessionOnlyCredentials": "",
+        "typeEpoch": "",
+        "totp": ""
     },
     "webhooks": {
         "areYouSureDel": "U SURE U WANTZ TO EATZ DIS WEBHOOK?",
@@ -711,6 +829,128 @@
         "type": "WEBHOOK KIND",
         "url": "WEBHOOK LINKZ",
         "webhook_body": "WEBHOOK FISH",
-        "webhooks": "WEBHOOKZ"
+        "webhooks": "WEBHOOKZ",
+        "documentation": "",
+        "jinja2": ""
+    },
+    "configJson": {
+        "trusted_proxies": "",
+        "ansi_terminal_colors": "",
+        "ansi_terminal_prefix_colors": "",
+        "terminal_clickable_links": "",
+        "monitoring": "",
+        "security": "",
+        "show_errors": "",
+        "stats_update_frequency_seconds": "",
+        "language": "",
+        "max_audit_entries": "",
+        "max_log_lines": "",
+        "max_login_attempts": "",
+        "monitored_mounts": "",
+        "reset_secrets_on_next_boot": "",
+        "show_contribute_link": "",
+        "general": "",
+        "history_max_age": "",
+        "https_port": "",
+        "keywords": "",
+        "logs": "",
+        "miscellaneous": "",
+        "max_image_upload_size_mb": "",
+        "time_range_presets": "",
+        "sampling_tiers": "",
+        "sampling_fallback_divisor": "",
+        "submit": "",
+        "superMFA": "",
+        "virtual_terminal_lines": "",
+        "enable_passkey_auth": "",
+        "passkey_rp_name": "",
+        "silent_notif_fields": "",
+        "False": "",
+        "True": "",
+        "allow_nsfw_profile_pictures": "",
+        "big_bucket_repo": "",
+        "cookie_expire": "",
+        "crafty_logs_delete_after_days": "",
+        "delete_default_json": "",
+        "dir_size_poll_freq_minutes": "",
+        "disabled_language_files": "",
+        "enable_otp_skew": "",
+        "enable_user_self_delete": "",
+        "experimental": ""
+    },
+    "otp": {
+        "copyBackupCodes": "",
+        "delete": "",
+        "goToPage": "",
+        "id": "",
+        "mfaWarn": "",
+        "name": "",
+        "newName": "",
+        "newOTP": "",
+        "no": "",
+        "otpReq": "",
+        "otpTitle": "",
+        "2faCreate": "",
+        "backupCodes": "",
+        "backupCodesMax": "",
+        "backupOtp": "",
+        "config": "",
+        "confirm2FA": "",
+        "deleteConfirm": "",
+        "renewRecovery": "",
+        "saveWarn": "",
+        "verify": "",
+        "verifyTitle": "",
+        "yes": ""
+    },
+    "passkey": {
+        "deleteConfirm": "",
+        "yes": "",
+        "no": "",
+        "singleDevice": "",
+        "multiDevice": "",
+        "backedUp": "",
+        "never": "",
+        "disabled": "",
+        "browserNotSupported": "",
+        "cancelled": "",
+        "insecureContext": "",
+        "registrationFailed": "",
+        "registrationSuccess": "",
+        "success": "",
+        "disablePasswordAuth": "",
+        "loginFailed": "",
+        "authFailed": "",
+        "deviceType": "",
+        "createdAt": "",
+        "lastUsed": "",
+        "actions": "",
+        "delete": "",
+        "title": "",
+        "passkeyTitle": "",
+        "addNew": "",
+        "newPasskey": "",
+        "newName": "",
+        "registerTitle": "",
+        "defaultName": "",
+        "name": "",
+        "disablePasswordAuthDesc": "",
+        "disablePasswordAuthWarning": "",
+        "requiresPasskey": "",
+        "passwordAuthDisabled": "",
+        "deleteFailed": "",
+        "updateFailed": "",
+        "verificationFailed": ""
+    },
+    "serverFilesEditor": {
+        "unsavedChanges": "",
+        "saved": "",
+        "save": ""
+    },
+    "serverUpdate": {
+        "monitorUpdate": "",
+        "newVersion": "",
+        "updateCtr": "",
+        "upToDate": ""
     }
 }
