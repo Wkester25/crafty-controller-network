@@ -1045,12 +1045,12 @@ class PanelHandler(BaseHandler):
                 template = "panel/config_json.html"
 
         elif page == "updates":
-            if exec_user["superuser"]:
+            if superuser:
                 page_data["active_link"] = "updates"
                 template = "panel/updates.html"
 
         elif page == "network":
-            if exec_user["superuser"]:
+            if superuser:
                 page_data["active_link"] = "network"
                 template = "panel/network.html"
 

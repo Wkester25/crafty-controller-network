@@ -1,7 +1,5 @@
 import logging
 
-import orjson
-from jsonschema import ValidationError, validate
 from tornado.ioloop import IOLoop
 
 from app.classes.network.cloudflare_api import CloudflareError
@@ -68,17 +66,7 @@ class _NetworkBase(BaseApiHandler):
         auth_data = self.authenticate_user()
         if not auth_data:
             return None
-        if not auth_data[4]["superuser"]:
-            self.finish_json(
-                400,
-                {
-                    "status": "error",
-                    "error": "NOT_AUTHORIZED",
-                    "error_data": self.helper.translation.translate(
-                        "validators", "insufficientPerms", auth_data[4]["lang"]
-                    ),
-                },
-            )
+        if not self.require_superuser(auth_data):
             return None
         return auth_data
 
@@ -103,22 +91,9 @@ class ApiCraftyNetworkHandler(_NetworkBase):
         auth_data = self._superuser_auth()
         if not auth_data:
             return
-        try:
-            data = orjson.loads(self.request.body)
-            validate(data, network_patch_schema)
-        except orjson.JSONDecodeError as why:
-            return self.finish_json(
-                400, {"status": "error", "error": "INVALID_JSON", "error_data": str(why)}
-            )
-        except ValidationError as why:
-            return self.finish_json(
-                400,
-                {
-                    "status": "error",
-                    "error": "INVALID_JSON_SCHEMA",
-                    "error_data": why.message,
-                },
-            )
+        data = self.load_and_validate(network_patch_schema)
+        if data is None:
+            return
 
         try:
             self.controller.network.update_config(data)
