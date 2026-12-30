@@ -8,7 +8,9 @@
 <div class="content-wrapper" id="creation-wrapper"
   data-importing="{{translate('serverWizard', 'importing', data['lang'])}}"
   data-downloading="{{translate('serverWizard', 'downloading', data['lang'])}}"
-  data-bePatient="{{translate('serverWizard', 'bePatient', data['lang'])}}">
+  data-bePatient="{{translate('serverWizard', 'bePatient', data['lang'])}}"
+  data-portchangedtitle="{{translate('serverWizard', 'portChangedTitle', data['lang'])}}"
+  data-portchanged="{{translate('serverWizard', 'portChanged', data['lang'])}}">
   <ul class="nav nav-pills tab-simple-styled">
     <li class="nav-item term-nav-item">
       <a class="nav-link active" href="/server/step1" role="tab" aria-selected="false">
@@ -88,7 +90,7 @@
                     <div class="form-group">
                       <label for="port1">{{ translate('serverWizard', 'serverPort', data['lang']) }} <small> - {{
                           translate('serverWizard', 'defaultPort', data['lang']) }}</small></label>
-                      <input type="number" class="form-control" id="port1" name="port" value="25565" step="1" min="1"
+                      <input type="number" class="form-control" id="port1" name="port" value="{{ data['suggested_port'] }}" step="1" min="1"
                         max="65535 " required>
                     </div>
                   </div>
@@ -196,7 +198,7 @@
               <div class="form-group">
                 <label for="port3">{{ translate('serverWizard', 'serverPort', data['lang']) }} <small> - {{
                     translate('serverWizard', 'defaultPort', data['lang']) }}</small></label>
-                <input type="number" class="form-control" id="port3" name="port" value="25565" step="1" min="1"
+                <input type="number" class="form-control" id="port3" name="port" value="{{ data['suggested_port'] }}" step="1" min="1"
                   max="65535" required>
               </div>
 
@@ -260,6 +262,7 @@
 {% block js %}
 <script src="../../static/assets/js/shared/upload.js"></script>
 <script type="text/javascript" src="../../static/assets/js/shared/root-dir.js"></script>
+<script type="text/javascript" src="../../static/assets/js/shared/port-notice.js"></script>
 
 <script>
   $("#steam_link").mouseenter(function () {
@@ -306,7 +309,9 @@
     });
     let responseData = await res.json();
     if (responseData.status === "ok") {
-      window.location.href = '/panel/dashboard';
+      show_port_notice(responseData.data, () => {
+        window.location.href = '/panel/dashboard';
+      });
     } else {
       var classList = $('.waitMsg').first().attr('class').split(/\s+/);
 
