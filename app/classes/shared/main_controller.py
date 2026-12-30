@@ -8,6 +8,7 @@ import time
 import json
 import logging
 import threading
+import typing as t
 from zoneinfo import ZoneInfoNotFoundError
 from peewee import DoesNotExist
 
@@ -38,6 +39,14 @@ from app.classes.helpers.brand_helpers import resolve_brand_paths
 from app.classes.helpers.helpers import Helpers, TERMINAL_ANSI_ARGS
 from app.classes.helpers.file_helpers import FileHelpers
 from app.classes.shared.import_helper import ImportHelpers
+from app.classes.shared.server_ports import (
+    DEFAULT_PORTS,
+    HYTALE_BIND_RE,
+    HYTALE_QUERY_OFFSET,
+    PortAssignment,
+    next_free_port,
+    ports_in_use,
+)
 from app.classes.big_bucket.bigbucket import BigBucket
 from app.classes.shared.websocket_manager import WebSocketManager
 from app.classes.network.network_manager import NetworkManager
@@ -402,7 +411,64 @@ class Controller:
         except:
             return {"percent": 0, "total_files": 0}
 
-    def create_api_server(self, data: dict, user_id):
+    def suggest_port(self, server_type: str) -> int:
+        """The port a new server of this type gets if the user has no preference."""
+        return next_free_port(
+            server_type,
+            DEFAULT_PORTS[server_type],
+            ports_in_use(self.servers.get_all_defined_servers()),
+        )
+
+    def assign_server_port(self, data: dict) -> t.Optional[PortAssignment]:
+        """Move a new server to the next free port if its port is taken.
+
+        Args:
+            data: Server creation request. Its ports are updated in place.
+
+        Returns:
+            The requested and assigned port, or None if the server type has no port
+            that Crafty sets.
+
+        Raises:
+            NoFreePortError: If there is no free port left above the requested one.
+        """
+        create_type = data["create_type"]
+        server_type = create_type.replace("_", "-")
+        if server_type not in DEFAULT_PORTS:
+            return None
+
+        monitoring = None
+        if data["monitoring_type"] == create_type:
+            monitoring = data[f"{create_type}_monitoring_data"]
+
+        requested = monitoring["port"] if monitoring else DEFAULT_PORTS[server_type]
+        root_create_data = data[f"{create_type}_create_data"]
+        create_data = root_create_data[root_create_data["create_type"] + "_create_data"]
+        if create_type == "minecraft_java":
+            requested = create_data["server_properties_port"]
+
+        port = next_free_port(
+            server_type,
+            requested,
+            ports_in_use(self.servers.get_all_defined_servers()),
+        )
+        if create_type == "minecraft_java":
+            create_data["server_properties_port"] = port
+        if monitoring and monitoring["port"] == requested:
+            monitoring["port"] = port
+        if create_type == "hytale" and "command" in create_data:
+            # A custom command carries its own copy of the port
+            create_data["command"] = HYTALE_BIND_RE.sub(
+                lambda match: (
+                    f"{match[1]}{port}" if int(match[2]) == requested else match[0]
+                ),
+                create_data["command"],
+            )
+        if port != requested:
+            logger.info(f"Port {requested} is taken, new server gets port {port}")
+        return PortAssignment(requested, port)
+
+    def create_api_server(self, data: dict, user_id, port_assignment=None):
         # Disable pylint. This is a constant variable
         IMPORT_PATH = Path(  # pylint: disable=invalid-name
             self.project_root, "import", "upload"
@@ -456,7 +522,9 @@ class Controller:
             monitoring_host = data["minecraft_bedrock_monitoring_data"]["host"]
             monitoring_type = "minecraft-bedrock"
         elif data["monitoring_type"] == "hytale":
-            monitoring_port = data["hytale_monitoring_data"]["port"] + 3
+            monitoring_port = (
+                data["hytale_monitoring_data"]["port"] + HYTALE_QUERY_OFFSET
+            )
             monitoring_host = data["hytale_monitoring_data"]["host"]
             monitoring_type = "hytale"
         elif data["monitoring_type"] == "steam_cmd":
@@ -672,13 +740,14 @@ class Controller:
                     monitoring_port,
                     new_server_id,
                     data["create_type"],
+                    port_assignment=port_assignment,
                 )
 
         elif data["create_type"] == "minecraft_bedrock":
             if root_create_data["create_type"] == "download_exe":
                 ServersController.set_import(new_server_id)
                 self.import_helper.download_threaded_bedrock_server(
-                    new_server_path, new_server_id
+                    new_server_path, new_server_id, port_assignment
                 )
             elif root_create_data["create_type"] == "import_server":
                 ServersController.set_import(new_server_id)
@@ -698,6 +767,7 @@ class Controller:
                     new_server_id,
                     data["create_type"],
                     full_exe_path,
+                    port_assignment=port_assignment,
                 )
 
         elif data["create_type"] == "hytale":

@@ -8,6 +8,8 @@
   data-importing="{{translate('serverWizard', 'importing', data['lang'])}}"
   data-downloading="{{translate('serverWizard', 'downloading', data['lang'])}}"
   data-bePatient="{{translate('serverWizard', 'bePatient', data['lang'])}}"
+  data-portchangedtitle="{{translate('serverWizard', 'portChangedTitle', data['lang'])}}"
+  data-portchanged="{{translate('serverWizard', 'portChanged', data['lang'])}}"
   data-eulaTitle="{{translate('error', 'eulaTitle', data['lang'])}}"
   data-eulaMsg="{{translate('error', 'eulaMsg', data['lang'])}}"
   data-privMsg="{{translate('error', 'privMsg', data['lang'])}}"
@@ -82,7 +84,7 @@
                   <div class="col-sm-4">
                     <div class="form-group">
                       <label for="port">{{ translate('serverWizard', 'serverPort', data['lang']) }}</label>
-                      <input type="number" class="form-control" id="port" name="port" value="5520" step="1" min="1"
+                      <input type="number" class="form-control" id="port" name="port" value="{{ data['suggested_port'] }}" step="1" min="1"
                         max="65535 " required>
                     </div>
                   </div>
@@ -214,7 +216,7 @@
                 <div class="col-sm-4">
                   <div class="form-group">
                     <label for="port1">{{ translate('serverWizard', 'serverPort', data['lang']) }}</label>
-                    <input type="number" class="form-control" id="port1" name="port" value="5520" step="1" min="1"
+                    <input type="number" class="form-control" id="port1" name="port" value="{{ data['suggested_port'] }}" step="1" min="1"
                       max="65535 " required>
                   </div>
                 </div>
@@ -375,8 +377,13 @@
       body: data,
     });
     let responseData = await res.json();
-    if (responseData.status === "ok" && create_type != "download_exe") {
-      globalThis.location.href = `/panel/server_detail?id=${responseData.data.new_server_id}&subpage=term`;
+    if (responseData.status === "ok") {
+      show_port_notice(responseData.data, () => {
+        // A new download stays on this page until its install finishes
+        if (create_type != "download_exe") {
+          globalThis.location.href = `/panel/server_detail?id=${responseData.data.new_server_id}&subpage=term`;
+        }
+      });
     } else if (responseData.status === "error") {
       // Close the "be patient..." dialogue box
       $('.bootbox-close-button').click();
@@ -471,5 +478,6 @@
   });
 </script>
 <script type="text/javascript" src="../../static/assets/js/shared/root-dir.js"></script>
+<script type="text/javascript" src="../../static/assets/js/shared/port-notice.js"></script>
 <script src="../../static/assets/js/shared/bootstrap-select-1.13.18.js"></script>
 {% end %}
