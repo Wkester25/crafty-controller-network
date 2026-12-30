@@ -47,16 +47,37 @@ class FakeGateway:
     def __init__(self, external_ip="203.0.113.7"):
         self.external_ip = external_ip
         self.mappings = {}
+        # (port, proto) -> IP of the device the router forwards to
+        self.clients = {}
+        self.lookup_error = None
 
     def get_external_ip(self):
         return self.external_ip
 
     def add_mapping(self, port, proto, internal_port, description, lease):
+        # Overwrites like some routers do, instead of failing with error 718
         self.mappings[(port, proto)] = description
+        self.clients[(port, proto)] = self.local_ip
         return lease
+
+    def get_mapping(self, port, proto):
+        if self.lookup_error:
+            raise self.lookup_error
+        if (port, proto) not in self.clients:
+            return None
+        return {
+            "internal_client": self.clients[(port, proto)],
+            "internal_port": str(port),
+            "description": self.mappings.get((port, proto)),
+        }
+
+    def give_to(self, port, proto, client):
+        self.mappings[(port, proto)] = "Other device"
+        self.clients[(port, proto)] = client
 
     def delete_mapping(self, port, proto):
         self.mappings.pop((port, proto), None)
+        self.clients.pop((port, proto), None)
 
 
 class FakeApi:
@@ -168,6 +189,156 @@ def test_upnp_opens_only_running_servers_and_closes(env):
     manager.update_config({"upnp": {"enabled": False}})
     manager.sync()
     assert gateway.mappings == {}
+    assert manager.config["state"]["upnp"] == []
+
+
+GAME = (25565, "TCP")
+OTHER_DEVICE = "192.168.1.99"
+
+
+def server_errors(manager, server_id):
+    return manager.status["servers"][server_id]["errors"]
+
+
+def enable_upnp(manager, *server_ids):
+    manager.update_config(
+        {"upnp": {"enabled": True}, "servers": {s: {"upnp": True} for s in server_ids}}
+    )
+
+
+@pytest.fixture
+def two_java(env):
+    """java1 and java2 both want 25565/TCP; java1 is first in the settings."""
+    manager, gateway, servers = env
+    servers["java2"] = FakeServer("Creative", "minecraft-java", 25565)
+    manager.controller = make_controller(servers)
+    return manager, gateway, servers
+
+
+def test_upnp_port_conflict_between_servers(two_java):
+    manager, gateway, _ = two_java
+    enable_upnp(manager, "java1", "java2")
+    for _ in range(2):
+        manager.sync()
+        assert gateway.mappings == {GAME: "Crafty Survival"}
+        assert server_errors(manager, "java1") == []
+        (error,) = server_errors(manager, "java2")
+        assert "25565/TCP" in error and "Creative" in error and "Survival" in error
+
+
+def test_upnp_conflict_does_not_depend_on_server_list_order(two_java):
+    manager, gateway, servers = two_java
+    manager.controller = make_controller(dict(reversed(servers.items())))
+    enable_upnp(manager, "java1", "java2")
+    manager.sync()
+    assert gateway.mappings == {GAME: "Crafty Survival"}
+
+
+def test_upnp_holder_keeps_port_until_it_stops(two_java):
+    manager, gateway, servers = two_java
+    servers["java1"].running = False
+    enable_upnp(manager, "java1", "java2")
+    manager.sync()
+    assert gateway.mappings == {GAME: "Crafty Creative"}
+
+    # java1 comes first in the settings, but must not push java2 out
+    servers["java1"].running = True
+    manager.sync()
+    assert gateway.mappings == {GAME: "Crafty Creative"}
+    assert len(server_errors(manager, "java1")) == 1
+
+    servers["java2"].running = False
+    manager.sync()
+    assert gateway.mappings == {GAME: "Crafty Survival"}
+    assert server_errors(manager, "java1") == []
+    (mapping,) = manager.config["state"]["upnp"]
+    assert mapping["server_id"] == "java1"
+
+
+def test_upnp_same_port_listed_twice_on_one_server(env):
+    manager, gateway, _ = env
+    manager.update_config({"servers": {"java1": {"extra_ports": "25565"}}})
+    enable_upnp(manager, "java1")
+    manager.sync()
+    assert GAME in gateway.mappings
+    assert server_errors(manager, "java1") == []
+
+
+def test_upnp_does_not_replace_another_device(env):
+    manager, gateway, _ = env
+    gateway.give_to(*GAME, OTHER_DEVICE)
+    enable_upnp(manager, "java1")
+    manager.sync()
+    assert gateway.clients[GAME] == OTHER_DEVICE
+    assert manager.config["state"]["upnp"] == []
+    (error,) = server_errors(manager, "java1")
+    assert OTHER_DEVICE in error
+
+    # Opens normally once the other device lets go
+    gateway.delete_mapping(*GAME)
+    manager.sync()
+    assert gateway.clients[GAME] == gateway.local_ip
+    assert server_errors(manager, "java1") == []
+
+
+@pytest.mark.parametrize("client", ["192.168.1.50", "", "0.0.0.0", None])
+def test_upnp_opens_over_own_or_blank_entry(env, client):
+    manager, gateway, _ = env
+    gateway.give_to(*GAME, client)
+    enable_upnp(manager, "java1")
+    manager.sync()
+    assert gateway.mappings[GAME] == "Crafty Survival"
+    assert server_errors(manager, "java1") == []
+
+
+def test_upnp_works_without_lookup_support(env):
+    manager, gateway, servers = env
+    gateway.lookup_error = upnp.UpnpError("Invalid Action", "401")
+    enable_upnp(manager, "java1")
+    manager.sync()
+    assert GAME in gateway.mappings
+    assert server_errors(manager, "java1") == []
+    servers["java1"].running = False
+    manager.sync()
+    assert gateway.mappings == {}
+
+
+def test_upnp_refreshes_own_forward_after_ip_change(env):
+    manager, gateway, _ = env
+    enable_upnp(manager, "java1")
+    manager.sync()
+    manager.config["state"]["upnp"][0]["refreshed"] = 0
+    gateway.local_ip = "192.168.1.51"
+    manager.sync()
+    assert gateway.clients[GAME] == "192.168.1.51"
+    assert manager.config["state"]["upnp"][0]["refreshed"] > 0
+    assert server_errors(manager, "java1") == []
+
+
+def test_upnp_refresh_does_not_take_port_back(env):
+    manager, gateway, _ = env
+    enable_upnp(manager, "java1")
+    manager.sync()
+    manager.config["state"]["upnp"][0]["refreshed"] = 0
+    gateway.give_to(*GAME, OTHER_DEVICE)
+    manager.sync()
+    assert gateway.clients[GAME] == OTHER_DEVICE
+    assert manager.config["state"]["upnp"] == []
+    assert len(server_errors(manager, "java1")) == 1
+
+
+@pytest.mark.parametrize("how", ["stop", "shutdown"])
+def test_upnp_close_leaves_other_devices_forward(env, how):
+    manager, gateway, servers = env
+    enable_upnp(manager, "java1")
+    manager.sync()
+    gateway.give_to(*GAME, OTHER_DEVICE)
+    if how == "stop":
+        servers["java1"].running = False
+        manager.sync()
+    else:
+        manager.shutdown()
+    assert gateway.clients[GAME] == OTHER_DEVICE
     assert manager.config["state"]["upnp"] == []
 
 

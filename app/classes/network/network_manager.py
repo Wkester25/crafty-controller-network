@@ -17,6 +17,7 @@ tracked in ``network.json`` so it can be removed again cleanly.
 
 import copy
 import hashlib
+import ipaddress
 import json
 import logging
 import os
@@ -228,7 +229,7 @@ class NetworkManager:
                 try:
                     gateway = self.gateway or discover()
                     for mapping in self.config["state"]["upnp"]:
-                        gateway.delete_mapping(mapping["port"], mapping["proto"])
+                        self._close_mapping(gateway, mapping)
                     self.config["state"]["upnp"] = []
                     self._save()
                 except (UpnpError, OSError) as e:
@@ -292,10 +293,77 @@ class NetworkManager:
         self.status["servers"][server_id]["errors"].append(message)
 
     # ------------------------------------------------------------------ UPnP
+    def _resolve_port_owners(
+        self,
+        servers: t.Dict[str, dict],
+        wanted: t.Dict[t.Tuple[int, str], t.List[str]],
+    ) -> t.Dict[t.Tuple[int, str], str]:
+        """Picks one server per port and reports an error on the others.
+
+        The server that already has the port open keeps it. Otherwise it goes to
+        the server that comes first in the saved network settings.
+        """
+        holders = {
+            (m["port"], m["proto"]): m.get("server_id")
+            for m in self.config["state"]["upnp"]
+        }
+        priority = {sid: i for i, sid in enumerate(self.config["servers"])}
+        owners = {}
+        for (port, proto), candidates in wanted.items():
+            owner = holders.get((port, proto))
+            if owner not in candidates:
+                owner = min(candidates, key=priority.__getitem__)
+            owners[(port, proto)] = owner
+            # A server can list the same port twice; that is not a conflict
+            for server_id in dict.fromkeys(candidates):
+                if server_id != owner:
+                    self._server_error(
+                        server_id,
+                        f"UPnP {port}/{proto}: {servers[server_id]['name']} can't use "
+                        f"this port, it is already used by {servers[owner]['name']}",
+                    )
+        return owners
+
+    @staticmethod
+    def _other_device(
+        gateway: UpnpGateway, port: int, proto: str, mapping: t.Optional[dict] = None
+    ) -> t.Optional[str]:
+        """IP of another device this port is forwarded to, or None.
+
+        ``mapping`` is Crafty's own record of the forward, if it has one. None is
+        also returned when the router can't tell, so that routers without the
+        lookup keep working (they may still refuse the port themselves).
+        """
+        try:
+            existing = gateway.get_mapping(port, proto)
+        except UpnpError as e:
+            logger.debug(f"UPnP: could not look up {port}/{proto}: {e}")
+            return None
+        client = (existing or {}).get("internal_client")
+        try:
+            if ipaddress.ip_address(client or "").is_unspecified:
+                return None
+        except ValueError:
+            return None  # empty, or a host name that can't be compared
+        # This machine's IP may have changed since Crafty made the forward
+        if client in (gateway.local_ip, (mapping or {}).get("client")):
+            return None
+        return client
+
+    def _close_mapping(self, gateway: UpnpGateway, mapping: dict) -> None:
+        """Removes a forward Crafty made, unless another device has it now."""
+        port, proto = mapping["port"], mapping["proto"]
+        other = self._other_device(gateway, port, proto, mapping)
+        if other:
+            logger.info(f"UPnP: left {port}/{proto} alone, it now goes to {other}")
+            return
+        gateway.delete_mapping(port, proto)
+        logger.info(f"UPnP: closed {port}/{proto}")
+
     def _sync_upnp(self, servers: t.Dict[str, dict]) -> None:
         upnp_cfg = self.config["upnp"]
         tracked: t.List[dict] = self.config["state"]["upnp"]
-        desired: t.Dict[t.Tuple[int, str], str] = {}
+        wanted: t.Dict[t.Tuple[int, str], t.List[str]] = {}
         if upnp_cfg["enabled"]:
             for server_id, info in servers.items():
                 if not info["settings"]["upnp"]:
@@ -303,7 +371,8 @@ class NetworkManager:
                 if upnp_cfg["only_while_running"] and not info["running"]:
                     continue
                 for port, proto in info["ports"]:
-                    desired[(int(port), proto)] = server_id
+                    wanted.setdefault((int(port), proto), []).append(server_id)
+        desired = self._resolve_port_owners(servers, wanted)
 
         if not desired and not tracked:
             self.status["upnp"] = {"enabled": upnp_cfg["enabled"], "error": None}
@@ -334,8 +403,7 @@ class NetworkManager:
                 keep.append(mapping)
                 continue
             try:
-                self.gateway.delete_mapping(mapping["port"], mapping["proto"])
-                logger.info(f"UPnP: closed {mapping['port']}/{mapping['proto']}")
+                self._close_mapping(self.gateway, mapping)
             except UpnpError as e:
                 logger.warning(f"UPnP: could not remove {mapping}: {e}")
                 keep.append(mapping)
@@ -346,9 +414,24 @@ class NetworkManager:
         by_key = {(m["port"], m["proto"]): m for m in tracked}
         for (port, proto), server_id in desired.items():
             mapping = by_key.get((port, proto))
-            if mapping and (
-                mapping["lease"] == 0 or now - mapping["refreshed"] < mapping["lease"] / 2
+            if (
+                mapping
+                and mapping["server_id"] == server_id
+                and (
+                    mapping["lease"] == 0
+                    or now - mapping["refreshed"] < mapping["lease"] / 2
+                )
             ):
+                continue
+            other = self._other_device(self.gateway, port, proto, mapping)
+            if other:
+                self._server_error(
+                    server_id,
+                    f"UPnP {port}/{proto}: {servers[server_id]['name']} can't use this "
+                    f"port, the router already forwards it to another device ({other})",
+                )
+                if mapping:
+                    tracked.remove(mapping)  # no longer Crafty's to refresh or close
                 continue
             try:
                 lease = self.gateway.add_mapping(
@@ -362,7 +445,12 @@ class NetworkManager:
                 self._server_error(server_id, f"UPnP {port}/{proto}: {e}")
                 continue
             if mapping:
-                mapping.update(lease=lease, refreshed=now)
+                mapping.update(
+                    server_id=server_id,
+                    client=self.gateway.local_ip,
+                    lease=lease,
+                    refreshed=now,
+                )
             else:
                 logger.info(f"UPnP: opened {port}/{proto} -> {self.gateway.local_ip}")
                 tracked.append(
@@ -370,6 +458,7 @@ class NetworkManager:
                         "port": port,
                         "proto": proto,
                         "server_id": server_id,
+                        "client": self.gateway.local_ip,
                         "lease": lease,
                         "refreshed": now,
                     }
