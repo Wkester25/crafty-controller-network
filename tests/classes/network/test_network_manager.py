@@ -342,6 +342,28 @@ def test_upnp_close_leaves_other_devices_forward(env, how):
     assert manager.config["state"]["upnp"] == []
 
 
+def test_upnp_reports_router_without_ports_to_open(env, monkeypatch):
+    manager, gateway, servers = env
+    servers["java1"].running = False
+    manager.update_config({"servers": {"java1": {"upnp": True}}})
+    manager.sync()
+    assert manager.status["upnp"] == {"enabled": False, "error": None}
+
+    manager.update_config({"upnp": {"enabled": True}})
+    manager.sync()
+    assert manager.status["upnp"]["router"] == gateway.host
+    assert manager.status["upnp"]["error"] is None
+    assert gateway.mappings == {}
+
+    def not_found():
+        raise upnp.UpnpError("No UPnP router found")
+
+    monkeypatch.setattr(nm, "discover", not_found)
+    manager.gateway = None
+    manager.sync()
+    assert manager.status["upnp"] == {"enabled": True, "error": "No UPnP router found"}
+
+
 def test_cgnat_is_flagged(env):
     manager, gateway, _ = env
     gateway.external_ip = "100.72.1.2"
